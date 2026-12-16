@@ -1,0 +1,12 @@
+---
+interface Props { name: string; file: string; title: string; length?: string }
+const { name, file, title, length } = Astro.props;
+---
+<div class="video">
+  <video controls preload="none" playsinline poster={`/media/${file}.jpg`} width="1920" height="1080">
+    <source src={`/media/${file}.mp4`} type="video/mp4">
+    <track kind="captions" src={`/media/${file}.vtt`} srclang="en" label="English">
+    <a href={`/media/${file}.mp4`}>Download the {name} {title.toLowerCase()} video</a>
+  </video>
+  <p class="label"><span>{title}</span>{length && <span class="muted">{length}</span>}</p>
+</div>

@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.400
+Agent Control Tower.
+
+00:00:02.400 --> 00:00:08.200
+One gateway for AI agents: budgets, PII redaction, verified results.
+
+00:00:08.200 --> 00:00:11.933
+A lab build by Habib Ahmed, with VulnFox.
+
+00:00:12.600 --> 00:00:17.067
+Who spent what? Agents call models with no budget or hard stop.
+
+00:00:17.067 --> 00:00:21.200
+What left the building? Emails and card numbers go to cloud models.
+
+00:00:21.200 --> 00:00:26.033
+Was "done" actually done? Agents report success with no file.
+
+00:00:26.667 --> 00:00:28.633
+Agents call one gateway.
+
+00:00:28.633 --> 00:00:36.400
+It checks keys and budgets, redacts personal data, routes to a model, and verifies the work before it counts as done.
+
+00:00:38.667 --> 00:00:45.900
+Built with Python, Postgres, Redis, OpenAI-compatible API, OpenTelemetry and Tempo.
+
+00:00:46.533 --> 00:00:49.267
+Results from real lab and CI runs.
+
+00:00:49.267 --> 00:00:51.833
+30 of 30 end-to-end checks pass.
+
+00:00:51.833 --> 00:00:58.633
+40 parallel calls on a small budget: 11 ok, 29 refused, never overspent.
+
+00:00:58.633 --> 00:01:03.833
+0 lying agents accepted: no file or wrong shape is rejected.
+
+00:01:03.833 --> 00:01:06.333
+27 unit tests pass.
+
+00:01:06.967 --> 00:01:09.500
+Honest limits, straight from the README.
+
+00:01:09.500 --> 00:01:13.933
+Uses stand-in models, never a real Ollama or paid provider.
+
+00:01:13.933 --> 00:01:20.467
+LiteLLM and Langfuse were dropped for its own ~250-line gateway.
+
+00:01:21.100 --> 00:01:24.500
+Habib Ahmed, in collaboration with VulnFox.
+
+00:01:24.500 --> 00:01:27.600
+Cloud, network and security engineering.

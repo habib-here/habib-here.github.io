@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:01.933
+Exit Ramp.
+
+00:00:01.933 --> 00:00:05.533
+Off Heroku for less, and survives losing a provider.
+
+00:00:05.533 --> 00:00:08.600
+A personal lab build by Habib Ahmed.
+
+00:00:09.267 --> 00:00:15.567
+About $190 a month on Heroku for two dynos, a worker, Postgres and Redis.
+
+00:00:15.567 --> 00:00:18.033
+Backups are whatever the platform keeps.
+
+00:00:18.033 --> 00:00:21.633
+If the platform has a bad day, so does the business.
+
+00:00:22.267 --> 00:00:30.433
+The edge sends traffic to site A, writes replicate to site B, B takes over when A fails, and backups go to two stores.
+
+00:00:34.267 --> 00:00:42.767
+Built with PostgreSQL, Docker Compose, HAProxy, restic and Terraform for Hetzner, OCI, Cloudflare, not applied.
+
+00:00:43.400 --> 00:00:46.133
+Results from real lab and CI runs.
+
+00:00:46.133 --> 00:00:49.000
+22 of 22 game day checks pass.
+
+00:00:49.000 --> 00:00:55.600
+After site A is killed, reads are back in 5.1 s and writes in 15.6 s.
+
+00:00:55.600 --> 00:00:57.800
+0 acknowledged writes lost.
+
+00:00:57.800 --> 00:01:04.200
+$190 to $12.51 a month, a list-price estimate.
+
+00:01:04.833 --> 00:01:07.367
+Honest limits, straight from the README.
+
+00:01:07.367 --> 00:01:12.033
+Both sites run with plain Docker Compose on one machine, not Coolify.
+
+00:01:12.033 --> 00:01:15.200
+HAProxy stands in for Cloudflare in the lab.
+
+00:01:15.200 --> 00:01:19.633
+Provider Terraform is validated in CI, not applied.
+
+00:01:20.267 --> 00:01:21.633
+Habib Ahmed.
+
+00:01:21.633 --> 00:01:24.167
+Cloud and platform engineering.

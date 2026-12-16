@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:01.867
+Meshgate.
+
+00:00:01.867 --> 00:00:08.367
+Zero trust access across office, AWS and OCI with no VPN box.
+
+00:00:08.367 --> 00:00:12.100
+A lab build by Habib Ahmed, with VulnFox.
+
+00:00:12.733 --> 00:00:17.400
+An office NAS, an app on AWS and a database on OCI.
+
+00:00:17.400 --> 00:00:21.333
+One shared VPN gave everyone access to everything.
+
+00:00:21.333 --> 00:00:24.867
+Offboarding someone meant hoping their key was really gone.
+
+00:00:25.500 --> 00:00:28.133
+People sign in through one control plane.
+
+00:00:28.133 --> 00:00:33.333
+A WireGuard mesh joins the sites, and policy decides who reaches what.
+
+00:00:37.500 --> 00:00:44.433
+Built with WireGuard, Headscale, Tailscale, nftables, SSH CA and Prometheus.
+
+00:00:45.067 --> 00:00:47.800
+Results from real lab and CI runs.
+
+00:00:47.800 --> 00:00:52.533
+30 of 30 access checks: allowed and denied as written.
+
+00:00:52.533 --> 00:00:55.167
+8 of 8 split DNS checks pass.
+
+00:00:55.167 --> 00:01:00.533
+6 of 6 SSH certificate checks, expired certs refused.
+
+00:01:00.533 --> 00:01:04.667
+1.1 seconds to lock out an offboarded laptop.
+
+00:01:05.300 --> 00:01:07.833
+Honest limits, straight from the README.
+
+00:01:07.833 --> 00:01:10.933
+The three sites are Docker networks on one host.
+
+00:01:10.933 --> 00:01:15.333
+Cloud Terraform is validated, not applied to a paid account.
+
+00:01:15.967 --> 00:01:19.367
+Habib Ahmed, in collaboration with VulnFox.
+
+00:01:19.367 --> 00:01:22.467
+Cloud, network and security engineering.

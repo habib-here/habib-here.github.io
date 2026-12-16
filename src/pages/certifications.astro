@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Band from '../components/Band.astro';
+import { CERTS } from '../data/site';
+---
+<Base title="Certifications" description="Habib Ahmed's degree and certifications: BS Computer Science in cyber security at FAST-NUCES, CJMAP 2.0 and OCI Foundations Associate.">
+  <PageHero kicker="Certifications" title="Degree and certifications" lead="What I've studied and passed. The projects show what I can do with it." />
+  <section aria-label="Certifications">
+    <div class="wrap">
+      <ul class="list" data-reveal-group>
+        {CERTS.map((c) => (
+          <li><div><h2 class="h3">{c.name}</h2><p class="muted">{c.issuer}</p>{c.note && <p>{c.note}</p>}</div><span class="label when">{c.year}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Band />
+</Base>

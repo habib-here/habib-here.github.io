@@ -1,0 +1,9 @@
+---
+interface Props { stats: { value: string; label: string }[] }
+const { stats } = Astro.props;
+---
+{stats.length > 0 && (
+  <dl class="stats" data-reveal-group>
+    {stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+  </dl>
+)}

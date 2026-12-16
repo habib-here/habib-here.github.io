@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, LINKS } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  published?: Date;
+  jsonld?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description = SITE.description, image = '/img/og.png', type = 'website', published, jsonld = [], noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · Habib Ahmed` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${SITE.url}/#person`,
+  name: 'Habib Ahmed',
+  url: `${SITE.url}/`,
+  jobTitle: SITE.role,
+  worksFor: { '@type': 'Organization', name: 'VulnFox', url: LINKS.vulnfox },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad' },
+  address: { '@type': 'PostalAddress', addressCountry: 'PK' },
+  knowsAbout: ['WireGuard', 'Zero trust networking', 'Linux server hardening', 'Docker', 'Cloudflare', 'Network security', 'Cloud security', 'PostgreSQL high availability', 'Prometheus', 'Email deliverability'],
+  sameAs: [LINKS.linkedin, LINKS.github, LINKS.upwork],
+};
+const graph = [person, ...jsonld];
+---
+<!doctype html>
+<html lang="en" class="motion-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script is:inline>
+  // Hide animated blocks only until the motion script runs, and never for longer than 2.5 s.
+  (function(){var r=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.remove('motion-pending');return;}setTimeout(function(){r.classList.remove('motion-pending')},2500);})();
+</script>
+<noscript><style>html.motion-pending [data-enter],html.motion-pending [data-reveal],html.motion-pending [data-reveal-group]>*{visibility:visible}</style></noscript>
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta name="author" content="Habib Ahmed">
+<meta name="theme-color" content="#F7F7F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0C0B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content={type}>
+<meta property="og:site_name" content="Habib Ahmed">
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Habib Ahmed, cloud and network security engineer">
+{published && <meta property="article:published_time" content={published.toISOString()}>}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Habib Ahmed, writing" href="/rss.xml">
+<link rel="sitemap" href="/sitemap-index.xml">
+<link rel="preload" href="/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : { '@context': 'https://schema.org', '@graph': graph.map(({ ['@context']: _c, ...rest }) => rest) })}></script>
+<slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<Header />
+<main id="main">
+  <slot />
+</main>
+<Footer />
+<script>
+  import '../scripts/motion';
+</script>
+</body>
+</html>

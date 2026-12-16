@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.167
+Lighthouse demo.
+
+00:00:02.167 --> 00:00:07.100
+Every clip is real output from the lab or from CI, and names its source.
+
+00:00:07.100 --> 00:00:10.833
+A lab build by Habib Ahmed, with VulnFox.
+
+00:00:11.967 --> 00:00:20.567
+promtool and amtool validate every rule file, run the rule unit tests and prove each alert lands on the right receiver.
+
+00:00:34.333 --> 00:00:41.667
+CI starts the full demo stack with Docker Compose and waits until Prometheus sees every target as up.
+
+00:00:46.633 --> 00:00:53.033
+The custom Go exporter that checks SPF, DKIM and DMARC records, tested live.
+
+00:00:58.100 --> 00:01:02.533
+Demo site taken down, fake SSH brute force, fake updates.
+
+00:01:02.533 --> 00:01:05.767
+Three alerts fire, then clear after recovery.
+
+00:01:05.767 --> 00:01:09.533
+The slow-burn SLO warning stays up on purpose.
+
+00:01:10.167 --> 00:01:12.900
+Results from real lab and CI runs.
+
+00:01:12.900 --> 00:01:17.200
+26 alert and recording rules pass promtool in CI.
+
+00:01:17.200 --> 00:01:19.733
+3 of 3 alert routing tests pass.
+
+00:01:19.733 --> 00:01:23.033
+Every scrape target is up in the CI smoke run.
+
+00:01:23.033 --> 00:01:27.633
+In the lab chaos run, all 3 alerts cleared after recovery.
+
+00:01:28.267 --> 00:01:30.800
+Honest limits, straight from the README.
+
+00:01:30.800 --> 00:01:34.300
+Runs on one Docker host with a fake Slack receiver.
+
+00:01:34.300 --> 00:01:39.267
+The email receiver fails on purpose in the lab (no real SMTP).
+
+00:01:39.267 --> 00:01:45.000
+Ansible host rollout is syntax-checked in CI, not run on real servers.
+
+00:01:45.633 --> 00:01:49.033
+Habib Ahmed, in collaboration with VulnFox.
+
+00:01:49.033 --> 00:01:52.133
+Cloud, network and security engineering.

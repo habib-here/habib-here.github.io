@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Band from '../components/Band.astro';
+import { LINKS } from '../data/site';
+import { projects, work, posts, services, fmtDate } from '../data/content';
+import { render } from 'astro:content';
+
+const all = await projects();
+const featured = all.filter((p) => p.data.featured);
+const clientWork = (await work()).slice(0, 3);
+const latest = (await posts()).slice(0, 3);
+const svc = await services();
+const rendered = await Promise.all(clientWork.map((w) => render(w)));
+---
+<Base>
+  <div class="hero">
+    <div class="hero-fx" data-hero-fx aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="dash" data-enter aria-hidden="true"></div>
+      <h1 data-enter>Habib Ahmed</h1>
+      <p class="lead" data-enter>I build and fix the network and server side of cloud setups.</p>
+      <p class="sub" data-enter>WireGuard VPNs, firewalls, routing, monitoring, and hardened Linux servers running Docker behind Cloudflare. If traffic isn't going where it should, a server is exposed when it shouldn't be, or you only hear something broke when a customer emails, that's my lane.</p>
+      <div class="actions" data-enter>
+        <a class="btn solid" href={LINKS.upwork} rel="me">Hire me on Upwork</a>
+        <a class="btn" href="/projects/">See the projects</a>
+      </div>
+      <ul class="facts" data-enter>
+        <li><span class="label muted">Role</span><br>Cloud and network security engineer</li>
+        <li><span class="label muted">Company</span><br>Co-founder, <a href={LINKS.vulnfox}>VulnFox</a></li>
+        <li><span class="label muted">Based in</span><br>Pakistan, UTC+5</li>
+        <li><span class="label muted">Replies</span><br>Usually within 4 hours</li>
+      </ul>
+    </div>
+  </div>
+
+  <section aria-labelledby="svc-h">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="kicker label">What I do</p>
+        <h2 id="svc-h">Networks, servers and the alerts that watch them</h2>
+      </div>
+      <div class="grid three" data-reveal-group>
+        {svc.slice(0, 3).map((s) => (
+          <article class="card">
+            <h3><a href={`/services/#${s.id}`}>{s.data.title}</a></h3>
+            <p>{s.data.summary}</p>
+            <p class="stackline">{s.data.tools.slice(0, 5).join(' · ')}</p>
+          </article>
+        ))}
+      </div>
+      <a class="more" href="/services/" style="margin-top:24px">All services</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="kicker label">Selected projects</p>
+          <h2 id="feat-h">Systems built and tested, with the limits written down</h2>
+        </div>
+        <a class="more" href="/projects/">All {all.length} projects</a>
+      </div>
+      <div class="grid" data-reveal-group>
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <p class="note">Lab builds are personal projects run in Docker, not client work. Every number comes from a real lab or CI run.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="client-h">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="kicker label">Client work</p>
+        <h2 id="client-h">Recent fixes for real clients</h2>
+        <p class="intro">Freelance jobs, mostly through Upwork. I leave client names out of the stories.</p>
+      </div>
+      <ul class="rows" data-reveal-group>
+        {clientWork.map((w, i) => {
+          const Content = rendered[i].Content;
+          return (
+            <li><span class="num">{w.data.result}</span><div><h3>{w.data.title}</h3><Content /></div></li>
+          );
+        })}
+      </ul>
+      <a class="more" href="/projects/#client-work" style="margin-top:24px">More client work</a>
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section aria-labelledby="writing-h">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="kicker label">Writing</p>
+            <h2 id="writing-h">Notes from the lab</h2>
+          </div>
+          <a class="more" href="/writing/">All writing</a>
+        </div>
+        <ul class="list posts" data-reveal-group>
+          {latest.map((p) => (
+            <li><a href={`/writing/${p.id}/`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a><span class="label when">{fmtDate(p.data.date)}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <Band />
+</Base>
+<script>
+  import '../scripts/hero-fx';
+</script>

@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.233
+Postmaster demo.
+
+00:00:02.233 --> 00:00:07.200
+Every clip is real output from the lab or from CI, and names its source.
+
+00:00:07.200 --> 00:00:10.933
+A lab build by Habib Ahmed, with VulnFox.
+
+00:00:12.067 --> 00:00:19.933
+Per-tenant DKIM, bounces, suppression lists, MX safety, IMAP isolation, DKIM rotation and rate limits.
+
+00:00:19.933 --> 00:00:22.300
+25 of 25.
+
+00:00:29.400 --> 00:00:35.500
+A kind cluster comes up, the platform is deployed, and the same 25 checks pass.
+
+00:00:45.067 --> 00:00:47.300
+33 unit tests.
+
+00:00:55.567 --> 00:00:58.300
+Results from real lab and CI runs.
+
+00:00:58.300 --> 00:01:02.667
+25 of 25 end-to-end checks on Docker Compose.
+
+00:01:02.667 --> 00:01:07.133
+25 of 25 again on a kind Kubernetes cluster.
+
+00:01:07.133 --> 00:01:09.200
+33 unit tests pass.
+
+00:01:09.200 --> 00:01:14.300
+0 open relay, backscatter or cross-tenant logins.
+
+00:01:14.933 --> 00:01:17.467
+Honest limits, straight from the README.
+
+00:01:17.467 --> 00:01:21.533
+The "internet" is a lab container playing the receiving servers.
+
+00:01:21.533 --> 00:01:27.533
+IPs are documentation addresses, not real sending IPs.
+
+00:01:28.167 --> 00:01:31.567
+Habib Ahmed, in collaboration with VulnFox.
+
+00:01:31.567 --> 00:01:34.667
+Cloud, network and security engineering.

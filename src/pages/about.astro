@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Band from '../components/Band.astro';
+import { LINKS, TOOLS } from '../data/site';
+---
+<Base title="About" description="Habib Ahmed is a cloud and network security engineer in Pakistan and co-founder of VulnFox. Final year cyber security student at FAST-NUCES.">
+  <PageHero kicker="About" title="I'm Habib" lead="Cloud and network security engineer in Pakistan, co-founder of VulnFox, and a final year cyber security student." />
+  <section>
+    <div class="wrap split">
+      <div data-reveal>
+        <p>Most of my work sits where networking meets servers. WireGuard tunnels between offices and clouds, firewalls that only let in what should get in, Linux boxes that are locked down before they go live, and monitoring that tells you something broke before a customer does.</p>
+        <p>I co-founded <a href={LINKS.vulnfox}>VulnFox</a>. I also run production servers myself, including dibase.store, which I built on my own with Django, Cloudflare R2, Oracle Cloud and NGINX.</p>
+        <p>On Upwork I take on fixes and builds: a VPN that keeps dropping, a server that's slow or exposed, mail that lands in spam, a router that needs to tunnel out. I'd rather tell you a job isn't a fit than take it and guess.</p>
+        <p>The lab builds on this site are personal projects. I built them to solve problems I kept seeing in job posts, and each one says what I tested and where it stops. I'd rather show you the limits than oversell.</p>
+      </div>
+      <div data-reveal>
+        <div class="box">
+          <p class="kicker label">How I work</p>
+          <ul>
+            <li>I read your setup before I touch it.</li>
+            <li>I write down what I changed and why.</li>
+            <li>I test the failure, not just the happy path.</li>
+            <li>I tell you what I didn't check.</li>
+          </ul>
+        </div>
+        <div class="box tint" style="margin-top:20px">
+          <p class="kicker label">Tools I use most</p>
+          <ul class="chips">{TOOLS.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Band />
+</Base>

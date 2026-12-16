@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.433
+Sentinel Sweep demo.
+
+00:00:02.433 --> 00:00:07.367
+Every clip is real output from the lab or from CI, and names its source.
+
+00:00:07.367 --> 00:00:11.100
+A lab build by Habib Ahmed, with VulnFox.
+
+00:00:12.267 --> 00:00:16.300
+Prowler runs 153 checks against LocalStack.
+
+00:00:16.300 --> 00:00:19.567
+Hundreds of raw results, mostly repeats.
+
+00:00:23.267 --> 00:00:29.767
+726 raw results become 144 findings and 5 attack paths.
+
+00:00:29.767 --> 00:00:34.167
+5 fixes break all 5, and the patches apply cleanly.
+
+00:00:35.300 --> 00:00:39.133
+Each attack path, step by step, and which fix breaks it.
+
+00:00:58.100 --> 00:01:01.033
+25 unit tests, run live.
+
+00:01:18.300 --> 00:01:21.033
+Results from real lab and CI runs.
+
+00:01:21.033 --> 00:01:27.233
+726 raw scanner results become 144 real findings.
+
+00:01:27.233 --> 00:01:29.867
+5 attack paths from the internet found.
+
+00:01:29.867 --> 00:01:33.233
+5 recommended fixes break 5 of 5 paths.
+
+00:01:33.233 --> 00:01:35.733
+25 unit tests pass.
+
+00:01:36.367 --> 00:01:38.900
+Honest limits, straight from the README.
+
+00:01:38.900 --> 00:01:44.033
+Scans LocalStack, a throwaway kind cluster and deliberately weak lab code.
+
+00:01:44.033 --> 00:01:48.833
+Path scores use hand-set weights, so they rank paths, not predict odds.
+
+00:01:49.467 --> 00:01:52.867
+Habib Ahmed, in collaboration with VulnFox.
+
+00:01:52.867 --> 00:01:55.967
+Cloud, network and security engineering.

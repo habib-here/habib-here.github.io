@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.300
+Exit Ramp demo.
+
+00:00:02.300 --> 00:00:07.267
+Every clip is real output from the lab or from CI, and names its source.
+
+00:00:07.267 --> 00:00:10.333
+A personal lab build by Habib Ahmed.
+
+00:00:11.467 --> 00:00:17.233
+Traffic goes to site A, writes replicate to B, and backups restore from both stores.
+
+00:00:17.233 --> 00:00:20.233
+The append-only store refuses deletes.
+
+00:00:22.500 --> 00:00:24.367
+Site B promotes itself.
+
+00:00:24.367 --> 00:00:32.167
+Reads back in 5 s, writes in 16 s, nothing acknowledged is lost, and the old primary fences itself.
+
+00:00:33.533 --> 00:00:40.533
+Same workload: about $177 a month less, before the time it takes to run it yourself.
+
+00:00:45.333 --> 00:00:48.067
+Results from real lab and CI runs.
+
+00:00:48.067 --> 00:00:50.933
+22 of 22 game day checks pass.
+
+00:00:50.933 --> 00:00:57.533
+After site A is killed, reads are back in 5.1 s and writes in 15.6 s.
+
+00:00:57.533 --> 00:00:59.733
+0 acknowledged writes lost.
+
+00:00:59.733 --> 00:01:06.133
+$190 to $12.51 a month, a list-price estimate.
+
+00:01:06.767 --> 00:01:09.300
+Honest limits, straight from the README.
+
+00:01:09.300 --> 00:01:13.967
+Both sites run with plain Docker Compose on one machine, not Coolify.
+
+00:01:13.967 --> 00:01:17.133
+HAProxy stands in for Cloudflare in the lab.
+
+00:01:17.133 --> 00:01:21.567
+Provider Terraform is validated in CI, not applied.
+
+00:01:22.200 --> 00:01:23.567
+Habib Ahmed.
+
+00:01:23.567 --> 00:01:26.100
+Cloud and platform engineering.

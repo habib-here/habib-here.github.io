@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { posts, fmtDate } from '../../data/content';
+const all = await posts();
+---
+<Base title="Writing" description="Notes from Habib Ahmed's labs and client work: networking, Linux, failover and the things that broke along the way.">
+  <PageHero kicker="Writing" title="Notes from the lab" lead="Short write-ups of things I tested, broke or got wrong. Subscribe with RSS if that's your thing.">
+    <p data-enter><a class="more" href="/rss.xml">RSS feed</a></p>
+  </PageHero>
+  <section aria-label="Posts">
+    <div class="wrap">
+      <ul class="list posts" data-reveal-group>
+        {all.map((p) => (
+          <li><a href={`/writing/${p.id}/`}><h2 class="h3">{p.data.title}</h2><p>{p.data.description}</p></a><span class="label when">{fmtDate(p.data.date)}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.000
+Postmaster.
+
+00:00:02.000 --> 00:00:06.100
+One shared mail platform instead of one VM per customer.
+
+00:00:06.100 --> 00:00:09.833
+A lab build by Habib Ahmed, with VulnFox.
+
+00:00:10.467 --> 00:00:14.067
+An email SaaS ran every customer on their own VM.
+
+00:00:14.067 --> 00:00:19.167
+DKIM keys never got rotated: that meant logging into fifty boxes.
+
+00:00:19.167 --> 00:00:23.100
+One customer's bad list could hurt everyone's IP.
+
+00:00:23.733 --> 00:00:32.533
+Tenants submit mail, it is signed with their own DKIM key, and it leaves from its own sending pool, so one bad list stays contained.
+
+00:00:35.733 --> 00:00:40.967
+Built with Kubernetes, kind, Postfix, Dovecot, Rspamd and Redis.
+
+00:00:41.600 --> 00:00:44.333
+Results from real lab and CI runs.
+
+00:00:44.333 --> 00:00:48.700
+25 of 25 end-to-end checks on Docker Compose.
+
+00:00:48.700 --> 00:00:53.167
+25 of 25 again on a kind Kubernetes cluster.
+
+00:00:53.167 --> 00:00:55.233
+33 unit tests pass.
+
+00:00:55.233 --> 00:01:00.333
+0 open relay, backscatter or cross-tenant logins.
+
+00:01:00.967 --> 00:01:03.500
+Honest limits, straight from the README.
+
+00:01:03.500 --> 00:01:07.567
+The "internet" is a lab container playing the receiving servers.
+
+00:01:07.567 --> 00:01:13.567
+IPs are documentation addresses, not real sending IPs.
+
+00:01:14.200 --> 00:01:17.600
+Habib Ahmed, in collaboration with VulnFox.
+
+00:01:17.600 --> 00:01:20.700
+Cloud, network and security engineering.

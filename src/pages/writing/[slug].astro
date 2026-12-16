@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Band from '../../components/Band.astro';
+import { SITE } from '../../data/site';
+import { posts, fmtDate } from '../../data/content';
+import { getEntry, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await posts()).map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const related = d.related ? await getEntry('projects', d.related) : undefined;
+const jsonld = [{
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString().slice(0, 10),
+  url: `${SITE.url}/writing/${post.id}/`,
+  author: { '@type': 'Person', name: SITE.name, url: SITE.url },
+}];
+---
+<Base title={d.title} description={d.description} type="article" published={d.date} jsonld={jsonld}>
+  <PageHero kicker={fmtDate(d.date)} title={d.title} lead={d.description} crumbs={[{ href: '/writing/', label: 'Writing' }]}>
+    {d.tags.length > 0 && <ul class="tags" data-enter>{d.tags.map((t) => <li class="tag outline">{t}</li>)}</ul>}
+  </PageHero>
+  <section>
+    <div class="wrap">
+      <div class="layout">
+        <article class="prose" data-reveal><Content /></article>
+        <aside class="aside">
+          {related && (
+            <div class="box tint" data-reveal>
+              <p class="kicker label">From the project</p>
+              <p><a href={`/projects/${related.id}/`}><strong>{related.data.title}</strong></a></p>
+              <p class="muted">{related.data.summary}</p>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+  <Band />
+</Base>

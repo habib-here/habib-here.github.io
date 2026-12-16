@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.033
+Inkflow demo.
+
+00:00:02.033 --> 00:00:07.000
+Every clip is real output from the lab or from CI, and names its source.
+
+00:00:07.000 --> 00:00:10.067
+A personal lab build by Habib Ahmed.
+
+00:00:11.200 --> 00:00:17.100
+Duplicate events, wrong file types, missing objects, replays and signed URLs.
+
+00:00:17.100 --> 00:00:19.333
+All 7 checks pass.
+
+00:00:22.200 --> 00:00:27.033
+1,000 docs, none failed, none processed twice, every word correct.
+
+00:00:27.033 --> 00:00:30.033
+Cost is an estimate from list prices.
+
+00:00:40.800 --> 00:00:50.333
+On kind with KEDA and Calico: 0 workers idle, egress locked down, 300 docs, then 0 to 10 to 0 workers.
+
+00:00:53.933 --> 00:00:56.833
+23 unit tests, run live.
+
+00:01:13.300 --> 00:01:16.033
+Results from real lab and CI runs.
+
+00:01:16.033 --> 00:01:20.967
+1,000 docs processed, 0 duplicates, accuracy 1.0.
+
+00:01:20.967 --> 00:01:25.133
+Workers scale 0 to 10 and back to 0 on kind.
+
+00:01:25.133 --> 00:01:27.867
+7 of 7 failure-mode checks pass.
+
+00:01:27.867 --> 00:01:35.167
+About $0.0074 per 1,000 docs, estimated from Cloud Run list prices.
+
+00:01:35.800 --> 00:01:38.333
+Honest limits, straight from the README.
+
+00:01:38.333 --> 00:01:42.700
+Runs on LocalStack and kind, not a real AWS account.
+
+00:01:42.700 --> 00:01:46.567
+The GCP version has no Pub/Sub handler yet.
+
+00:01:46.567 --> 00:01:50.800
+Test documents are clean renders, not real-world scans.
+
+00:01:51.433 --> 00:01:52.800
+Habib Ahmed.
+
+00:01:52.800 --> 00:01:55.333
+Cloud and platform engineering.

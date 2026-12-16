@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:01.800
+Quorum.
+
+00:00:01.800 --> 00:00:04.633
+HA Postgres that proves it keeps your writes.
+
+00:00:04.633 --> 00:00:07.700
+A personal lab build by Habib Ahmed.
+
+00:00:08.367 --> 00:00:11.267
+Plenty of teams say they have HA Postgres.
+
+00:00:11.267 --> 00:00:15.800
+Then the primary dies and nobody knows if the last orders survived.
+
+00:00:15.800 --> 00:00:19.800
+The failover was never tested, so the answer is a guess.
+
+00:00:20.467 --> 00:00:29.000
+Apps write through one floating address to the Patroni leader, with Redis Sentinel for the cache and archived WAL as the safety net.
+
+00:00:32.467 --> 00:00:38.800
+Built with PostgreSQL, Patroni, etcd, HAProxy, keepalived and Redis Sentinel.
+
+00:00:39.433 --> 00:00:42.167
+Results from real lab and CI runs.
+
+00:00:42.167 --> 00:00:46.067
+0 acknowledged writes lost across 6 failure drills.
+
+00:00:46.067 --> 00:00:49.133
+3.0 second write gap on a planned switchover.
+
+00:00:49.133 --> 00:00:55.567
+21.2 second write gap when the leader is killed.
+
+00:00:55.567 --> 00:00:59.833
+6 second point-in-time restore, right rows kept.
+
+00:01:00.467 --> 00:01:03.000
+Honest limits, straight from the README.
+
+00:01:03.000 --> 00:01:05.767
+Everything runs in Docker on one machine.
+
+00:01:05.767 --> 00:01:10.767
+WAL archiving uses the repo's own archiver, not a managed service.
+
+00:01:11.400 --> 00:01:12.767
+Habib Ahmed.
+
+00:01:12.767 --> 00:01:15.300
+Cloud and platform engineering.

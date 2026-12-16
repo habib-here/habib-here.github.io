@@ -1,0 +1,16 @@
+---
+import { LINKS } from '../data/site';
+interface Props { title?: string; intro?: string }
+const { title = "Send me what's broken", intro = "Or what you want built. I'll tell you straight whether I'm the right fit." } = Astro.props;
+---
+<section class="band" aria-labelledby="band-h">
+  <div class="wrap" data-reveal>
+    <p class="kicker label">Work with me</p>
+    <h2 id="band-h">{title}</h2>
+    <p class="intro">{intro}</p>
+    <div class="actions">
+      <a class="btn solid" href={LINKS.upwork} rel="me">Hire me on Upwork</a>
+      <a class="btn" href="/contact/">Other ways to reach me</a>
+    </div>
+  </div>
+</section>

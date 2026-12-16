@@ -1,0 +1,20 @@
+---
+import { LINKS, NAV } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap label muted">
+    <ul>
+      {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+    <ul>
+      <li><a href={LINKS.upwork} rel="me">Upwork</a></li>
+      <li><a href={LINKS.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={LINKS.github} rel="me">GitHub</a></li>
+      <li><a href={LINKS.vulnfox}>VulnFox</a></li>
+    </ul>
+    <span>© {year} Habib Ahmed</span>
+    <span>Lab builds are personal projects, not client work</span>
+  </div>
+</footer>

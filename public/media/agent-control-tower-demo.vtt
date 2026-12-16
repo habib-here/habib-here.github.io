@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.733
+Agent Control Tower demo.
+
+00:00:02.733 --> 00:00:07.700
+Every clip is real output from the lab or from CI, and names its source.
+
+00:00:07.700 --> 00:00:11.433
+A lab build by Habib Ahmed, with VulnFox.
+
+00:00:12.567 --> 00:00:14.467
+Bad keys get 401.
+
+00:00:14.467 --> 00:00:17.533
+Hard work goes to the cloud model and is billed.
+
+00:00:17.533 --> 00:00:21.300
+PII is redacted and keeps the call local.
+
+00:00:25.300 --> 00:00:28.300
+A team hits its budget and gets 402.
+
+00:00:28.300 --> 00:00:31.100
+40 parallel calls cannot overspend.
+
+00:00:31.100 --> 00:00:33.967
+Ledger and budgets agree to the cent.
+
+00:00:36.300 --> 00:00:40.900
+Done without a file, or the wrong shape: rejected, and the owner is told.
+
+00:00:40.900 --> 00:00:43.300
+Quiet agents are marked stuck.
+
+00:00:47.267 --> 00:00:50.000
+Results from real lab and CI runs.
+
+00:00:50.000 --> 00:00:52.567
+30 of 30 end-to-end checks pass.
+
+00:00:52.567 --> 00:00:59.367
+40 parallel calls on a small budget: 11 ok, 29 refused, never overspent.
+
+00:00:59.367 --> 00:01:04.567
+0 lying agents accepted: no file or wrong shape is rejected.
+
+00:01:04.567 --> 00:01:07.067
+27 unit tests pass.
+
+00:01:07.700 --> 00:01:10.233
+Honest limits, straight from the README.
+
+00:01:10.233 --> 00:01:14.667
+Uses stand-in models, never a real Ollama or paid provider.
+
+00:01:14.667 --> 00:01:21.200
+LiteLLM and Langfuse were dropped for its own ~250-line gateway.
+
+00:01:21.833 --> 00:01:25.233
+Habib Ahmed, in collaboration with VulnFox.
+
+00:01:25.233 --> 00:01:28.333
+Cloud, network and security engineering.

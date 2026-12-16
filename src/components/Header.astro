@@ -1,0 +1,17 @@
+---
+import { NAV } from '../data/site';
+const path = Astro.url.pathname;
+const current = (href: string) => path === href || path.startsWith(href);
+---
+<header class="bar">
+  <div class="wrap">
+    <a class="brand label" href="/">Habib Ahmed · VulnFox</a>
+    <nav aria-label="Main">
+      <ul class="nav label">
+        {NAV.map((item) => (
+          <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

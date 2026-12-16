@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Band from '../../components/Band.astro';
+import { KINDS } from '../../data/site';
+import { projects, work } from '../../data/content';
+import { render } from 'astro:content';
+
+const all = await projects();
+const groups = (['lab', 'learning', 'research', 'open-source'] as const).map((k) => ({ key: k, ...KINDS[k], items: all.filter((p) => p.data.kind === k) }));
+const jobs = await work();
+const rendered = await Promise.all(jobs.map((w) => render(w)));
+const PROD = [
+  { host: 'vulnfox.com', href: 'https://vulnfox.com', what: "VulnFox's site" },
+  { host: 'dibase.store', href: 'https://dibase.store', what: 'My solo build: Django, Cloudflare R2, Oracle Cloud, NGINX with hardened TLS' },
+  { host: 'app.iostorrent.com', href: 'https://app.iostorrent.com', what: 'Production server' },
+  { host: 'Jammu Softwares', href: '', what: 'Production infrastructure' },
+];
+---
+<Base title="Projects" description="Client work, lab builds, research and open source from Habib Ahmed. Every project says what was tested and what it doesn't cover.">
+  <PageHero kicker="Projects" title="Work, labs and research" lead="Client fixes first, then the systems I built to show how I work. Each project page says what I tested and where it stops.">
+    <ul class="jump" data-enter>
+      <li><a href="#client-work">Client work</a></li>
+      {groups.map((g) => <li><a href={`#${g.key}`}>{g.label}</a></li>)}
+    </ul>
+  </PageHero>
+
+  <section id="client-work" aria-labelledby="client-h">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="kicker label">Client work</p>
+        <h2 id="client-h">Real jobs, names left out</h2>
+      </div>
+      <ul class="rows" data-reveal-group>
+        {jobs.map((w, i) => {
+          const Content = rendered[i].Content;
+          return (
+            <li><span class="num">{w.data.result}</span><div><h3>{w.data.title}</h3><Content /><p class="stackline">{w.data.stack.join(' · ')}</p></div></li>
+          );
+        })}
+      </ul>
+      <div class="prod" data-reveal>
+        <p class="kicker label">Production I look after</p>
+        <ul>
+          {PROD.map((p) => (
+            <li><strong>{p.href ? <a href={p.href}>{p.host}</a> : p.host}</strong><br><span class="muted">{p.what}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((g) => g.items.length > 0 && (
+    <section id={g.key} aria-labelledby={`${g.key}-h`}>
+      <div class="wrap">
+        <div data-reveal>
+          <p class="kicker label">{g.label}</p>
+          <h2 id={`${g.key}-h`}>{g.label}</h2>
+          <p class="intro">{g.blurb}</p>
+        </div>
+        <div class="grid" data-reveal-group>
+          {g.items.map((p) => <ProjectCard project={p} />)}
+        </div>
+        {g.key === 'lab' && <p class="note">The lab videos use an AI text to speech voice, music generated from code, and captions burned in.</p>}
+      </div>
+    </section>
+  ))}
+
+  <Band />
+</Base>
