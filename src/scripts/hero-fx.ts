@@ -1,6 +1,6 @@
 // Vanta NET behind the home hero, in the site's own greys. Loaded late, only on
 // devices that can afford it. Phones, low-memory devices, Save-Data and reduced
-// motion all keep the static grid instead.
+// motion keep a plain hero instead.
 type Nav = Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
 
 const el = document.querySelector<HTMLElement>('[data-hero-fx]');

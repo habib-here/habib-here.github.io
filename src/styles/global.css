@@ -1,4 +1,4 @@
-/* Habib Ahmed · personal site
+/* Habib Ahmed, personal site
    Black and white. One accent hue (ochre) in flat tints and shades, used only for measured results,
    status marks and focus. No gradients, shadows, blur, transparency or rounded corners.
    Type: Archivo Black (display), IBM Plex Sans (body), IBM Plex Mono (labels). SIL OFL. */
@@ -17,8 +17,8 @@
   --tint-2: #E0E0E0;
   --lines: #C8C8C8;
   --text-2: #555555;
-  --ink: #0C0C0B;
-  --on-ink: #F7F7F4;
+  --ink: #0A0A0A;
+  --on-ink: #FFFFFF;
   /* the one hue: ochre, base #B98316 */
   --accent: #825C0F;
   --accent-ink: #5C420B;
