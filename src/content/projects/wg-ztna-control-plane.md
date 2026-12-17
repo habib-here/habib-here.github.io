@@ -1,6 +1,6 @@
 ---
 title: Zero trust WireGuard control plane
-summary: An API-driven control plane that provisions and revokes WireGuard peers, with an audit log you can't quietly edit.
+summary: An API-driven control plane that provisions and revokes WireGuard peers, with a tamper-evident audit log.
 kind: open-source
 order: 40
 status: Open source

@@ -5,14 +5,13 @@ const { kicker, title, lead, crumbs = [] } = Astro.props;
 <div class="page-hero">
   <div class="wrap">
     {crumbs.length > 0 && (
-      <nav aria-label="Breadcrumb"><ol class="crumbs label muted" data-enter>
+      <nav aria-label="Breadcrumb"><ol class="crumbs label muted">
         <li><a href="/">Home</a></li>
         {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
       </ol></nav>
     )}
-    {kicker && <p class="kicker label" data-enter>{kicker}</p>}
-    <h1 data-enter>{title}</h1>
-    {lead && <p class="lead" data-enter>{lead}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
     <slot />
   </div>
 </div>

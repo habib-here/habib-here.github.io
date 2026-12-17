@@ -14,7 +14,7 @@ stats:
   - { value: "$190 to $12.51", label: a month, a list-price estimate, not a bill }
 limits:
   - Both sites run with plain Docker Compose on one machine.
-  - HAProxy stands in for Cloudflare in the lab. Cloudflare's own health checks run less often on lower plans, so real failover is slower.
+  - HAProxy stands in for Cloudflare in the lab. Cloudflare's own health checks run less often on lower plans, so failover in production is slower.
   - The provider Terraform is validated in CI, not applied.
   - Replication is asynchronous, so a kill can lose the last moment of writes. This run lost none.
 videos: { promo: exit-ramp-promo, promoLength: "1:24", demo: exit-ramp-demo, demoLength: "1:26" }
@@ -38,7 +38,7 @@ The app runs on a Hetzner server, a warm standby runs on Oracle Cloud's free tie
 5. **Backups the backup host can't delete.** One dump, taken from the standby, goes to two restic repositories. The second is append-only, so a stolen key can add snapshots but not remove them.
 6. **Restore tests** that restore the newest snapshot from each store and check the row count.
 7. **Secrets in one place**, encrypted with SOPS and age.
-8. **Locked-down origins.** Each firewall allows 443 from Cloudflare's ranges only, WireGuard from the other site only, SSH from operators only.
+8. Origins are locked down. Each firewall allows 443 from Cloudflare's ranges only, WireGuard from the other site only, SSH from operators only.
 9. **Cloud-init with no secrets**, because provider metadata is readable from the instance.
 10. **A game day** that kills site A with SIGKILL under live traffic and measures what happens.
 
@@ -48,4 +48,4 @@ A writer posts every 50 ms through the edge while site A is killed. Reads come b
 
 ## What I'd change for production
 
-The promoter reads HAProxy's stats in the lab. In production it needs to read Cloudflare's pool health, and I haven't written that reader because I can't test it without a real account. A shared fencing record in object storage would also close the last gap in the fence.
+The promoter reads HAProxy's stats in the lab. In production it needs to read Cloudflare's pool health, and I haven't written that reader because I can't test it without a Cloudflare account to test against. A shared fencing record in object storage would also close the last gap in the fence.

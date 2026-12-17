@@ -21,8 +21,8 @@ function webgl(): boolean {
 }
 
 const palette = () => (dark.matches
-  ? { color: 0x3a3a36, backgroundColor: 0x0c0c0b }
-  : { color: 0xbdbdb6, backgroundColor: 0xf7f7f4 });
+  ? { color: 0x2e2e2e, backgroundColor: 0x0a0a0a }
+  : { color: 0xd9d9d9, backgroundColor: 0xffffff });
 
 async function start(target: HTMLElement) {
   const [THREE, { default: NET }] = await Promise.all([import('three'), import('vanta/src/vanta.net.js')]);

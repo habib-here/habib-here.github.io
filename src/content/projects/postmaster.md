@@ -13,8 +13,8 @@ stats:
   - { value: "33", label: unit tests pass }
   - { value: "0", label: open relay, backscatter or cross-tenant logins }
 limits:
-  - The lab has no real internet. One container plays every receiving mail provider, so no real provider has judged this setup.
-  - Pool IPs are documentation addresses. Binding real sending IPs per pool is the main production step, and it's described, not built.
+  - The lab has no internet access. One container plays every receiving mail provider, so no live provider has judged this setup.
+  - Pool IPs are documentation addresses. Binding live sending IPs per pool is the main production step, and it's described, not built.
   - Submission trusts the sender address. Production needs per-tenant logins checked against the sender domain.
 videos: { promo: postmaster-promo, promoLength: "1:21", demo: postmaster-demo, demoLength: "1:35" }
 updated: 2026-12-16

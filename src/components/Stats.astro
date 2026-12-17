@@ -3,7 +3,10 @@ interface Props { stats: { value: string; label: string }[] }
 const { stats } = Astro.props;
 ---
 {stats.length > 0 && (
-  <dl class="stats" data-reveal-group>
-    {stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
-  </dl>
+  <table class="results">
+    <caption>What the tests showed</caption>
+    <tbody>
+      {stats.map((s) => <tr><th scope="row">{s.value}</th><td>{s.label}</td></tr>)}
+    </tbody>
+  </table>
 )}

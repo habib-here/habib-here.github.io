@@ -40,7 +40,7 @@ Nobody could say who could reach the database. Offboarding meant hoping the pers
 
 ## How I tested it
 
-Every check runs real TCP connects through the mesh on one Docker host. The access matrix covers 30 allow and deny cases. The SSH tests try the right user, the wrong user, a certificate that's too long, an expired one and a bare key. Then the drills: stop the control plane and existing traffic keeps working, restart a subnet router and the app comes back, remove a policy rule and the developer is cut off, expire a laptop and it's locked out until an admin issues a new key.
+Every check makes actual TCP connections through the mesh on one Docker host. The access matrix covers 30 allow and deny cases. The SSH tests try the right user, the wrong user, a certificate that's too long, an expired one and a bare key. Then the drills: stop the control plane and existing traffic keeps working, restart a subnet router and the app comes back, remove a policy rule and the developer is cut off, expire a laptop and it's locked out until an admin issues a new key.
 
 ## Worth asking me about
 

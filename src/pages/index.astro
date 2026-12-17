@@ -17,15 +17,14 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
   <div class="hero">
     <div class="hero-fx" data-hero-fx aria-hidden="true"></div>
     <div class="wrap">
-      <div class="dash" data-enter aria-hidden="true"></div>
-      <h1 data-enter>Habib Ahmed</h1>
-      <p class="lead" data-enter>I build and fix the network and server side of cloud setups.</p>
-      <p class="sub" data-enter>WireGuard VPNs, firewalls, routing, monitoring, and hardened Linux servers running Docker behind Cloudflare. If traffic isn't going where it should, a server is exposed when it shouldn't be, or you only hear something broke when a customer emails, that's my lane.</p>
-      <div class="actions" data-enter>
+      <h1>Habib Ahmed</h1>
+      <p class="lead">I build and fix the network and server side of cloud setups.</p>
+      <p class="sub">WireGuard VPNs, firewalls, routing, monitoring, and hardened Linux servers running Docker behind Cloudflare. If traffic isn't going where it should, a server is exposed when it shouldn't be, or you only hear something broke when a customer emails, that's my lane.</p>
+      <div class="actions">
         <a class="btn solid" href={LINKS.upwork} rel="me">Hire me on Upwork</a>
         <a class="btn" href="/projects/">See the projects</a>
       </div>
-      <ul class="facts" data-enter>
+      <ul class="facts">
         <li><span class="label muted">Role</span><br>Cloud and network security engineer</li>
         <li><span class="label muted">Company</span><br>Co-founder, <a href={LINKS.vulnfox}>VulnFox</a></li>
         <li><span class="label muted">Based in</span><br>Pakistan, UTC+5</li>
@@ -36,47 +35,38 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
 
   <section aria-labelledby="svc-h">
     <div class="wrap">
-      <div data-reveal>
-        <p class="kicker label">What I do</p>
-        <h2 id="svc-h">Networks, servers and the alerts that watch them</h2>
-      </div>
-      <div class="grid three" data-reveal-group>
-        {svc.slice(0, 3).map((s) => (
-          <article class="card">
-            <h3><a href={`/services/#${s.id}`}>{s.data.title}</a></h3>
-            <p>{s.data.summary}</p>
-            <p class="stackline">{s.data.tools.slice(0, 5).join(' · ')}</p>
-          </article>
+      <h2 id="svc-h">Networks, servers and the alerts that watch them</h2>
+      <ul class="rows plain">
+        {svc.map((s) => (
+          <li><div><h3><a href={`/services/#${s.id}`}>{s.data.title}</a></h3><p>{s.data.summary}</p></div></li>
         ))}
-      </div>
+      </ul>
       <a class="more" href="/services/" style="margin-top:24px">All services</a>
     </div>
   </section>
 
   <section aria-labelledby="feat-h">
     <div class="wrap">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <div>
-          <p class="kicker label">Selected projects</p>
           <h2 id="feat-h">Systems built and tested, with the limits written down</h2>
         </div>
         <a class="more" href="/projects/">All {all.length} projects</a>
       </div>
-      <div class="grid" data-reveal-group>
+      <div class="grid">
         {featured.map((p) => <ProjectCard project={p} />)}
       </div>
-      <p class="note">Lab builds are personal projects run in Docker, not client work. Every number comes from a real lab or CI run.</p>
+      <p class="note">Lab builds are personal projects run in Docker, not client work. Every number on these pages comes from a lab or CI run.</p>
     </div>
   </section>
 
   <section aria-labelledby="client-h">
     <div class="wrap">
-      <div data-reveal>
-        <p class="kicker label">Client work</p>
-        <h2 id="client-h">Recent fixes for real clients</h2>
+      <div>
+        <h2 id="client-h">Recent client work</h2>
         <p class="intro">Freelance jobs, mostly through Upwork. I leave client names out of the stories.</p>
       </div>
-      <ul class="rows" data-reveal-group>
+      <ul class="rows">
         {clientWork.map((w, i) => {
           const Content = rendered[i].Content;
           return (
@@ -91,14 +81,13 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
   {latest.length > 0 && (
     <section aria-labelledby="writing-h">
       <div class="wrap">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <div>
-            <p class="kicker label">Writing</p>
             <h2 id="writing-h">Notes from the lab</h2>
           </div>
           <a class="more" href="/writing/">All writing</a>
         </div>
-        <ul class="list posts" data-reveal-group>
+        <ul class="list posts">
           {latest.map((p) => (
             <li><a href={`/writing/${p.id}/`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a><span class="label when">{fmtDate(p.data.date)}</span></li>
           ))}

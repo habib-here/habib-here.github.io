@@ -12,7 +12,7 @@ In my Sentinel Sweep lab, that would have sent me straight to "SSH open to 0.0.0
 
 ## It broke nothing
 
-On its own, closing SSH to the world broke zero of the five attack paths in the lab. Port 443 still reaches the web app, and the app is where the real problem lives: an SSRF bug that can read the instance role's credentials through IMDSv1. From there the role leads to account admin.
+On its own, closing SSH to the world broke zero of the five attack paths in the lab. Port 443 still reaches the web app, and the app is where the actual problem lives: an SSRF bug that can read the instance role's credentials through IMDSv1. From there the role leads to account admin.
 
 The chain is three rows in three different reports. An open port from one tool. IMDSv1 from another. An over-broad role from a third. Nobody looking at a sorted list would connect them.
 

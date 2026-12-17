@@ -23,17 +23,17 @@ const jsonld = [{
 }];
 ---
 <Base title={d.title} description={d.description} type="article" published={d.date} jsonld={jsonld}>
-  <PageHero kicker={fmtDate(d.date)} title={d.title} lead={d.description} crumbs={[{ href: '/writing/', label: 'Writing' }]}>
-    {d.tags.length > 0 && <ul class="tags" data-enter>{d.tags.map((t) => <li class="tag outline">{t}</li>)}</ul>}
+  <PageHero title={d.title} lead={d.description} crumbs={[{ href: '/writing/', label: 'Writing' }]}>
+    <p class="muted">{fmtDate(d.date)}{d.tags.length > 0 && <>, on {d.tags.join(', ')}</>}</p>
   </PageHero>
   <section>
     <div class="wrap">
       <div class="layout">
-        <article class="prose" data-reveal><Content /></article>
+        <article class="prose"><Content /></article>
         <aside class="aside">
           {related && (
-            <div class="box tint" data-reveal>
-              <p class="kicker label">From the project</p>
+            <div class="box">
+              <h2>From the project</h2>
               <p><a href={`/projects/${related.id}/`}><strong>{related.data.title}</strong></a></p>
               <p class="muted">{related.data.summary}</p>
             </div>

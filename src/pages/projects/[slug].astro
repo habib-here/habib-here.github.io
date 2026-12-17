@@ -26,10 +26,10 @@ const jsonld = [{
 }];
 ---
 <Base title={d.title} description={d.summary} type="article" jsonld={jsonld}>
-  <PageHero kicker={`${d.number ? d.number + ' · ' : ''}${KINDS[d.kind].tag}`} title={d.title} lead={d.summary} crumbs={[{ href: '/projects/', label: 'Projects' }, { href: `/projects/#${d.kind}`, label: KINDS[d.kind].label }]}>
-    <dl class="meta" data-enter>
+  <PageHero title={d.title} lead={d.summary} crumbs={[{ href: '/projects/', label: 'Projects' }, { href: `/projects/#${d.kind}`, label: KINDS[d.kind].label }]}>
+    <dl class="meta">
       <dt class="label">Status</dt><dd>{d.kind === 'research' ? <span class="tag status">{d.status}</span> : d.status}</dd>
-      <dt class="label">Stack</dt><dd>{d.stack.join(' · ')}</dd>
+      <dt class="label">Stack</dt><dd>{d.stack.join(', ')}</dd>
       {d.withVulnfox && (<><dt class="label">Built with</dt><dd>VulnFox</dd></>)}
       {d.repo && (<><dt class="label">Code</dt><dd><a href={d.repo}>{d.repo.replace('https://', '')}</a></dd></>)}
     </dl>
@@ -39,20 +39,20 @@ const jsonld = [{
     <div class="wrap">
       <Stats stats={d.stats} />
       <div class="layout">
-        <div class="prose" data-reveal>
+        <div class="prose">
           <Content />
         </div>
         <aside class="aside">
           {d.limits.length > 0 && (
-            <div class="box" data-reveal>
-              <p class="kicker label">What this doesn't cover</p>
+            <div class="box">
+              <h2>What this doesn't cover</h2>
               <ul>{d.limits.map((l) => <li>{l}</li>)}</ul>
             </div>
           )}
         </aside>
       </div>
       {d.figure && (
-        <figure data-reveal>
+        <figure>
           <picture>
             <source srcset={d.figure.webp} type="image/webp">
             <img src={d.figure.src} width={d.figure.width} height={d.figure.height} alt={d.figure.alt} loading="lazy" decoding="async">
@@ -66,12 +66,11 @@ const jsonld = [{
   {d.videos && (
     <section aria-labelledby="vid-h">
       <div class="wrap">
-        <div data-reveal>
-          <p class="kicker label">Videos</p>
+        <div>
           <h2 id="vid-h">Watch it run</h2>
-          <p class="intro">A short overview, then the full demo with the real terminal output. AI text to speech voice, captions included.</p>
+          <p class="intro">A short overview, then the full demo with the terminal output as it ran. The voice is AI text to speech, and captions are included.</p>
         </div>
-        <div class="videos" data-reveal-group>
+        <div class="videos">
           <Video name={d.title} file={d.videos.promo} title="Overview" length={d.videos.promoLength} />
           <Video name={d.title} file={d.videos.demo} title="Full demo" length={d.videos.demoLength} />
         </div>
@@ -81,8 +80,8 @@ const jsonld = [{
 
   <nav class="wrap" aria-label="More projects">
     <div class="pager">
-      {prev ? <a href={`/projects/${prev.id}/`}><span class="label muted">Previous</span><strong>{prev.data.title}</strong></a> : <span></span>}
-      {next ? <a class="next" href={`/projects/${next.id}/`}><span class="label muted">Next</span><strong>{next.data.title}</strong></a> : <span></span>}
+      {prev ? <a href={`/projects/${prev.id}/`}><span class="muted">Previous project</span><strong>{prev.data.title}</strong></a> : <span></span>}
+      {next ? <a class="next" href={`/projects/${next.id}/`}><span class="muted">Next project</span><strong>{next.data.title}</strong></a> : <span></span>}
     </div>
   </nav>
 

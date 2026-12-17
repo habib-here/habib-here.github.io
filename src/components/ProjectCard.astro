@@ -1,19 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { KINDS } from '../data/site';
-interface Props { project: CollectionEntry<'projects'>; headingLevel?: 'h2' | 'h3' }
+interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const d = project.data;
 const lead = d.stats[0];
-const isStatus = d.kind === 'research';
 ---
 <article class="card">
-  <div class="top">
-    <span class="label muted">{d.number ?? KINDS[d.kind].tag}</span>
-    <span class={isStatus ? 'tag status' : d.kind === 'open-source' ? 'tag outline' : 'tag'}>{d.status}</span>
-  </div>
   <h3><a href={`/projects/${project.id}/`}>{d.title}</a></h3>
   <p>{d.summary}</p>
-  {lead && <p class="figure">{lead.value}<small>{lead.label}</small></p>}
-  <p class="stackline">{d.stack.slice(0, 5).join(' · ')}</p>
+  <p class="stackline">{d.kind === 'research' ? <span class="tag status">{d.status}. </span> : null}{d.stack.slice(0, 5).join(', ')}</p>
+  {lead && <p class="side figure">{lead.value}<small>{lead.label}</small></p>}
 </article>

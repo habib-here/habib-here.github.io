@@ -1,7 +1,7 @@
 export const SITE = {
   url: 'https://habib-here.github.io',
   name: 'Habib Ahmed',
-  title: 'Habib Ahmed · Cloud and network security engineer',
+  title: 'Habib Ahmed, cloud and network security engineer',
   description:
     'Habib Ahmed is a cloud and network security engineer in Pakistan. WireGuard and zero trust networking, hardened Linux servers, Docker behind Cloudflare, monitoring and HA Postgres.',
   role: 'Cloud and network security engineer',

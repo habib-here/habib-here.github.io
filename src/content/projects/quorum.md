@@ -13,7 +13,7 @@ stats:
   - { value: "21.2 s", label: write gap when the leader is killed }
   - { value: "6 s", label: point-in-time restore, the right rows kept }
 limits:
-  - Everything runs in Docker on one machine. Real HA needs three hosts in three zones.
+  - Everything runs in Docker on one machine. Production HA needs three hosts in three zones.
   - WAL archiving uses the repo's own small archiver so the backup path is readable end to end. In production I'd use WAL-G or pgBackRest.
   - No watchdog in containers, etcd without TLS and simple VRRP auth. Fine for a lab, each one listed with its production fix.
   - Clients see errors during the gap. The fix is retries in the app or PgBouncer, left out here to keep the measurement honest.
@@ -35,7 +35,7 @@ Then a chaos script that breaks each piece while a probe writes through the fron
 
 Each probe write carries a unique sequence number, and the probe records every number the database acknowledged. After the drill it reads the table back from the new leader.
 
-Acknowledged but missing is the real data loss. Errored on the client but committed anyway is expected around a failover, and it's why apps need idempotent retries.
+Acknowledged but missing is the data loss that counts. Errored on the client but committed anyway is expected around a failover, and it's why apps need idempotent retries.
 
 ## The drills
 

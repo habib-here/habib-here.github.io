@@ -13,22 +13,22 @@ const items = await Promise.all(all.map(async (s) => ({
 })));
 ---
 <Base title="Services" description="What Habib Ahmed does: VPNs and zero trust access, hardened Linux servers, monitoring and failover, email deliverability and technical security reviews.">
-  <PageHero kicker="Services" title="What I can take off your plate" lead="Technical work on networks and servers. I don't do compliance paperwork. Each service links to a project where I did the same kind of thing." />
+  <PageHero title="What I can take off your plate" lead="Technical work on networks and servers. I don't do compliance paperwork. Each service links to a project where I did the same kind of thing." />
   <section aria-label="Services">
     <div class="wrap">
       <div class="services-list">
         {items.map(({ s, Content, proof }) => (
-          <article class="service" id={s.id} data-reveal>
+          <article class="service" id={s.id}>
             <div>
               <h2>{s.data.title}</h2>
               <p>{s.data.summary}</p>
               <Content />
-              <p class="stackline muted">{s.data.tools.join(' · ')}</p>
+              <p class="stackline muted">{s.data.tools.join(', ')}</p>
             </div>
             <div>
-              <span class="label muted">Where I've done it</span>
+              <h3 class="label">Where I've done it</h3>
               <ul class="proof">
-                {proof.map((p) => p && <li><a href={`/projects/${p.id}/`}>{p.data.title}</a> <span class="muted">· {p.data.status}</span></li>)}
+                {proof.map((p) => p && <li><a href={`/projects/${p.id}/`}>{p.data.title}</a> <span class="muted">({p.data.status.toLowerCase()})</span></li>)}
               </ul>
             </div>
           </article>

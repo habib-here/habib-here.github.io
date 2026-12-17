@@ -16,8 +16,8 @@ In my Quorum lab, a probe writes through the front door every 50 ms while a chao
 
 When the drill is over, it reads the table back from the new leader and compares.
 
-1. **Acknowledged but missing.** This is real data loss. The app was told "saved" and it wasn't. This number should be zero, and CI fails the build if it isn't.
-2. **Errored but kept.** The client got an error, but the write committed anyway. This is normal around a failover, and it's why apps need retries that are safe to repeat.
+1. **Acknowledged but missing:** this is data loss. The app was told "saved" and it wasn't. This number should be zero, and CI fails the build if it isn't.
+2. **Errored but kept:** the client got an error, but the write committed anyway. This is normal around a failover, and it's why apps need retries that are safe to repeat.
 
 ## What the drills showed
 
@@ -25,4 +25,4 @@ Across six drills, including killing the leader with SIGKILL and cutting it off 
 
 ## The honest part
 
-It all runs in Docker on one machine, and real HA needs three hosts in three zones. Clients do see errors during the gap. But the method carries over as is: if you can't count what you lost, you haven't tested your failover yet.
+It all runs in Docker on one machine, and production HA needs three hosts in three zones. Clients do see errors during the gap. But the method carries over as is: if you can't count what you lost, you haven't tested your failover yet.

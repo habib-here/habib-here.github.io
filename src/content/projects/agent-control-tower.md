@@ -1,6 +1,6 @@
 ---
 title: Agent Control Tower
-summary: One gateway for AI agents, with budgets, PII redaction, and checks that a finished job really produced something.
+summary: One gateway for AI agents, with budgets, PII redaction, and checks that a finished job produced the file it promised.
 kind: lab
 number: "09"
 order: 7
@@ -13,7 +13,7 @@ stats:
   - { value: "0", label: fake completions accepted, a missing file or the wrong shape is rejected }
   - { value: "27", label: unit tests pass }
 limits:
-  - Uses stand-in models. It has never called a real Ollama node or a paid provider.
+  - Uses stand-in models. It has never called a live Ollama node or a paid provider.
   - PII detection is pattern based. Names and street addresses get through.
   - The verifier checks shape, not truth. It can prove a CSV has the promised columns, not that the numbers are right.
   - No streaming yet, and Compose only.
@@ -33,7 +33,7 @@ A self-hosted gateway between a team's agents and the models they call. It answe
 
 **What left the building?** Emails, card numbers, IBANs, phone numbers and API keys are swapped for placeholders before any model sees the prompt. Requests with PII stay on the local model. Text that tries to take over the model is flagged or blocked.
 
-**Was "done" actually done?** Agent jobs declare the file they'll produce. When an agent says it's finished, a verifier checks the file exists, was written during this job, and has the promised shape. Agents that lie, write the wrong thing or go quiet are caught, and their owner is told.
+**Was "done" actually done?** Agent jobs declare the file they'll produce. When an agent says it's finished, a verifier checks the file exists, was written during this job, and has the promised shape. Agents that lie, write the wrong thing or stop responding are caught, and their owner is told.
 
 ## Why not LiteLLM or Langfuse
 

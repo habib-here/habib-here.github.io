@@ -15,8 +15,8 @@ stats:
   - { value: "3 cleared", label: chaos run alerts resolved after recovery }
 limits:
   - Runs on one Docker host with a fake Slack receiver.
-  - The email receiver fails on purpose in the lab, because there's no real SMTP server.
-  - The Ansible rollout is syntax checked in CI, not run on real servers.
+  - The email receiver fails on purpose in the lab, because the lab has no SMTP server.
+  - The Ansible rollout is syntax checked in CI, not run on production servers.
 videos: { promo: lighthouse-promo, promoLength: "1:26", demo: lighthouse-demo, demoLength: "1:52" }
 updated: 2026-12-16
 ---
@@ -44,7 +44,7 @@ Every alert rule has a promtool unit test and every route has an amtool test, so
 
 ## What a chaos run looks like
 
-The chaos script takes the demo site down, fakes four security updates and fakes an SSH brute force. Three alerts fire and reach the fake Slack. After recovery they resolve, and one slow-burn SLO warning stays up on purpose: the site is back, but the outage ate a real chunk of the month's error budget. That's the SLO doing its job.
+The chaos script takes the demo site down, fakes four security updates and fakes an SSH brute force. Three alerts fire and reach the fake Slack. After recovery they resolve, and one slow-burn SLO warning stays up on purpose: the site is back, but the outage used up a large share of the month's error budget. That's the SLO doing its job.
 
 ## Worth asking me about
 

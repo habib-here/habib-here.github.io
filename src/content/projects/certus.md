@@ -20,4 +20,4 @@ Each device's behaviour is scored with Isolation Forest and Markov chain models,
 
 ## Where it stands
 
-In progress. It's being evaluated on a synthetic 12-user dataset and the CASAS Aruba dataset. I'll add results here once they're measured.
+The project is still in progress, and it's being evaluated on a synthetic 12-user dataset and the CASAS Aruba dataset. I'll add results here once they're measured.

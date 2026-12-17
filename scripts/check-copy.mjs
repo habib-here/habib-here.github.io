@@ -4,7 +4,7 @@ import { join, extname } from 'node:path';
 
 const ROOTS = ['src'];
 const EXT = new Set(['.md', '.astro', '.ts', '.mjs']);
-const BANNED = [/—/, /–/, /\bpassionate about\b/i, /\bleverag(e|ing)\b/i, /\bseamless(ly)?\b/i, /\bcutting[- ]edge\b/i];
+const BANNED = [/—/, /–/, /\bpassionate about\b/i, /\bleverag(e|ing)\b/i, /\bseamless(ly)?\b/i, /\bcutting[- ]edge\b/i, /\breal(ly)?\b/i, /\bquiet(ly)?\b/i, /·/];
 
 const files = [];
 const walk = (dir) => {

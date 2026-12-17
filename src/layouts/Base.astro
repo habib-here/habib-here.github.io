@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { title, description = SITE.description, image = '/img/og.png', type = 'website', published, jsonld = [], noindex = false } = Astro.props;
-const fullTitle = title ? `${title} · Habib Ahmed` : SITE.title;
+const fullTitle = title ? `${title} | Habib Ahmed` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 
@@ -35,22 +35,17 @@ const person = {
 const graph = [person, ...jsonld];
 ---
 <!doctype html>
-<html lang="en" class="motion-pending">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script is:inline>
-  // Hide animated blocks only until the motion script runs, and never for longer than 2.5 s.
-  (function(){var r=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.remove('motion-pending');return;}setTimeout(function(){r.classList.remove('motion-pending')},2500);})();
-</script>
-<noscript><style>html.motion-pending [data-enter],html.motion-pending [data-reveal],html.motion-pending [data-reveal-group]>*{visibility:visible}</style></noscript>
 <title>{fullTitle}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
 {noindex && <meta name="robots" content="noindex">}
 <meta name="author" content="Habib Ahmed">
-<meta name="theme-color" content="#F7F7F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C0C0B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content={type}>
 <meta property="og:site_name" content="Habib Ahmed">
 <meta property="og:title" content={fullTitle}>

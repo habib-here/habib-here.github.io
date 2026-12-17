@@ -10,15 +10,15 @@ const WAYS = [
 ];
 ---
 <Base title="Contact" description="How to reach Habib Ahmed: Upwork for hiring, LinkedIn, GitHub and VulnFox.">
-  <PageHero kicker="Contact" title="Get in touch" lead="Send me what's broken or what you want built. I usually reply within 4 hours, Pakistan time (UTC+5)." />
+  <PageHero title="Get in touch" lead="Send me what's broken or what you want built. I usually reply within 4 hours, Pakistan time (UTC+5)." />
   <section aria-label="Ways to reach me">
     <div class="wrap">
-      <ul class="list" data-reveal-group>
+      <ul class="list">
         {WAYS.map((w) => (
           <li><div><h2 class="h3"><a href={w.href} rel="me">{w.label}</a></h2><p class="muted">{w.note}</p></div><span class="label when">{w.href.replace('https://', '').replace('www.', '')}</span></li>
         ))}
       </ul>
-      <p class="note" data-reveal>When you write, tell me what you're running, what you expected and what happened instead. A log line or a screenshot saves us both a round trip.</p>
+      <p class="note">When you write, tell me what you're running, what you expected and what happened instead. A log line or a screenshot saves us both a round trip.</p>
     </div>
   </section>
 </Base>

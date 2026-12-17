@@ -12,9 +12,9 @@ stats:
   - { value: "7 / 7", label: failure-mode checks pass }
   - { value: "$0.0074", label: per 1,000 documents, estimated from Cloud Run list prices }
 limits:
-  - Runs on LocalStack and kind, not a real AWS account.
+  - Runs on LocalStack and kind, not an AWS account.
   - The GCP version passes terraform validate, but the worker has no Pub/Sub handler yet, so it's a design target.
-  - Test documents are clean renders, not real scans. Real scans will score lower and cost more.
+  - Test documents are clean renders, not scanned paper. Actual scans will score lower and cost more.
 videos: { promo: inkflow-promo, promoLength: "1:26", demo: inkflow-demo, demoLength: "1:55" }
 updated: 2026-12-16
 ---

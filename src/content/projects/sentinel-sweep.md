@@ -8,7 +8,7 @@ status: Lab build
 withVulnfox: true
 stack: [Python, Prowler, kube-bench, Trivy, Checkov, LocalStack, kind]
 stats:
-  - { value: "726 to 144", label: raw scanner results merged into real findings }
+  - { value: "726 to 144", label: raw scanner results merged into distinct findings }
   - { value: "5", label: attack paths from the internet found }
   - { value: "5 / 5", label: paths broken by the 5 recommended fixes }
   - { value: "25", label: unit tests pass }
@@ -24,7 +24,7 @@ updated: 2026-12-16
 
 A team runs Prowler on AWS, kube-bench on the cluster, and Checkov or Trivy on their Terraform. Each tool is good. Together they produce hundreds of results a week in four formats, half of them the same problem seen twice, and every list sorted by the tool's own severity label.
 
-So people fix the easy highs, the list never gets shorter, and the one chain that really matters (open port, then IMDSv1, then an admin role) sits as three unrelated rows in three reports.
+So people fix the easy highs, the list never gets shorter, and the one chain that matters most (open port, then IMDSv1, then an admin role) sits as three unrelated rows in three reports.
 
 ## What I built
 
