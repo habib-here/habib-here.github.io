@@ -21,7 +21,9 @@ npm run build    # static site in dist/
 
 ## Motion
 
-GSAP and ScrollTrigger handle reveals and page transitions, Lenis handles smooth scrolling, and Vanta NET draws the home page background. All of it is off under `prefers-reduced-motion`. Vanta only loads on wider screens with enough memory and cores, and pauses when it's off screen.
+Lenis handles smooth scrolling, and a small Canvas 2D script (`src/scripts/hero-net.ts`) draws the home page network. Both are off under `prefers-reduced-motion`, and the network pauses when it's off screen. Project and service drawings are inline SVG built at build time, with no script except an overflow check.
+
+After `npm run build`, run `npm run verify` to check links, anchors, headings, metadata, sitemap, RSS and favicons in `dist/`.
 
 ## Deploying
 
