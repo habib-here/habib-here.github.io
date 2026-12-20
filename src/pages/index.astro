@@ -2,10 +2,24 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Band from '../components/Band.astro';
-import Topology from '../components/Topology.astro';
 import { LINKS } from '../data/site';
 import { projects, work, posts, services, fmtDate } from '../data/content';
 import { render } from 'astro:content';
+
+// The five services, placed on the hero network. x and y are fractions of the
+// network area on wide screens; mx and my are the same on phones and tablets.
+const NET = [
+  { key: 'vpn', id: 'networks-vpn', short: 'Zero trust VPN', name: 'VPNs, tunnels and zero trust access', x: .30, y: .22, mx: .14, my: .30,
+    steps: ['Handshake', 'Key checked', 'Tunnel up'], says: 'A WireGuard tunnel comes up and the key is checked before anything passes.' },
+  { key: 'edge', id: 'servers-hardening', short: 'Cloudflare edge', name: 'Linux servers, Docker and Cloudflare', x: .72, y: .16, mx: .62, my: .16,
+    steps: ['Through Cloudflare', 'Direct to origin: dropped'], says: 'Traffic reaches the server through Cloudflare only. A direct hit on the origin is dropped.' },
+  { key: 'failover', id: 'monitoring-reliability', short: 'Failover', name: 'Monitoring, alerting and database failover', x: .80, y: .50, mx: .84, my: .52,
+    steps: ['App 1 not answering', 'Traffic moved to App 2'], says: 'One server stops answering. Monitoring sees it and traffic moves to the standby.' },
+  { key: 'mail', id: 'email-deliverability', short: 'Email auth', name: 'Email deliverability', x: .38, y: .64, mx: .22, my: .78,
+    steps: ['SPF pass', 'DKIM pass', 'DMARC pass'], says: 'Mail leaves signed. SPF, DKIM and DMARC pass, so it lands in the inbox.' },
+  { key: 'review', id: 'security-review', short: 'Security review', name: 'Security reviews of cloud and servers', x: .70, y: .84, mx: .66, my: .86,
+    steps: ['Scanning', 'Port 8080 open to the internet'], says: 'A scan finds a forgotten box open to the internet, and the fix gets written out.' },
+];
 
 const all = await projects();
 const featured = all.filter((p) => p.data.featured);
@@ -15,26 +29,32 @@ const svc = await services();
 const rendered = await Promise.all(clientWork.map((w) => render(w)));
 ---
 <Base>
-  <div class="hero">
-    <div class="wrap">
-      <h1>Habib Ahmed</h1>
-      <div class="hero-body">
-        <div>
-          <p class="lead">I build and fix the network and server side of cloud setups.</p>
-          <p class="sub">WireGuard VPNs, firewalls, routing, monitoring, and hardened Linux servers running Docker behind Cloudflare. If traffic isn't going where it should, a server is exposed when it shouldn't be, or you only hear something broke when a customer emails, that's my lane.</p>
-          <div class="actions">
-            <a class="btn solid" href={LINKS.upwork} rel="me">Hire me on Upwork</a>
-            <a class="btn" href="/projects/">See the projects</a>
-          </div>
-          <ul class="facts">
-            <li><span class="label muted">Role</span><br>Cloud and network security engineer</li>
-            <li><span class="label muted">Company</span><br>Co-founder, <a href={LINKS.vulnfox}>VulnFox</a></li>
-            <li><span class="label muted">Based in</span><br>Pakistan, UTC+5</li>
-            <li><span class="label muted">Replies</span><br>Usually within 4 hours</li>
-          </ul>
+  <div class="hero net-hero" data-net>
+    <canvas class="net-canvas" aria-hidden="true"></canvas>
+    <div class="wrap net-layout">
+      <div class="net-copy">
+        <h1>Habib Ahmed</h1>
+        <p class="lead">I build and fix the network and server side of cloud setups.</p>
+        <p class="sub">WireGuard VPNs, firewalls, routing, monitoring, and hardened Linux servers running Docker behind Cloudflare. If traffic isn't going where it should, a server is exposed when it shouldn't be, or you only hear something broke when a customer emails, that's my lane.</p>
+        <div class="actions">
+          <a class="btn solid" href={LINKS.upwork} rel="me">Hire me on Upwork</a>
+          <a class="btn" href="/projects/">See the projects</a>
         </div>
-        <Topology />
+        <ul class="facts">
+          <li><span class="label muted">Role</span><br>Cloud and network security engineer</li>
+          <li><span class="label muted">Company</span><br>Co-founder, <a href={LINKS.vulnfox}>VulnFox</a></li>
+          <li><span class="label muted">Based in</span><br>Pakistan, UTC+5</li>
+          <li><span class="label muted">Replies</span><br>Usually within 4 hours</li>
+        </ul>
       </div>
+      <nav class="net-stage" aria-label="My services, shown on the network">
+        {NET.map((n) => (
+          <a class="net-node" href={`/services/#${n.id}`} data-s={n.key} data-steps={n.steps.join('|')} data-says={n.says} style={`--x:${n.x};--y:${n.y};--mx:${n.mx};--my:${n.my}`} aria-label={`${n.name}. ${n.says}`}>
+            <span class="net-name">{n.short}</span>
+          </a>
+        ))}
+      </nav>
+      <p class="sr-only" aria-live="polite" data-net-live></p>
     </div>
   </div>
 
@@ -104,5 +124,5 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
   <Band />
 </Base>
 <script>
-  import '../scripts/topology';
+  import '../scripts/hero-net';
 </script>
