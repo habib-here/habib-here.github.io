@@ -1,6 +1,6 @@
 ---
 title: Email deliverability
-summary: SPF, DKIM and DMARC set up and checked, so your mail lands in the inbox and nobody can send as your domain.
+summary: SPF, DKIM and DMARC set up and checked, so your mail has a far better chance of reaching the inbox and it gets much harder for anyone to send as your domain.
 order: 4
 tools: [SPF, DKIM, DMARC, Postfix, Dovecot, Rspamd, DNS]
 proof: [postmaster]

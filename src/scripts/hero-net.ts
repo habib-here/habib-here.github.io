@@ -7,7 +7,7 @@
 // The loop pauses when the hero is off screen or the tab is hidden.
 
 type V3 = { x: number; y: number; z: number };
-type MeshNode = V3 & { fixed?: boolean; cube: boolean; size: number; rx: number; ry: number; X: number; Y: number; s: number };
+type MeshNode = V3 & { fixed?: boolean; near?: boolean; cube: boolean; size: number; rx: number; ry: number; X: number; Y: number; s: number };
 type Packet = { a: number; b: number; t0: number; dur: number };
 type Pt = { x: number; y: number };
 
@@ -39,16 +39,18 @@ if (hero && canvas && ctx) {
   let seed = 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
+  let light = true;
   function readColours() {
     const cs = getComputedStyle(document.documentElement);
     const v = (n: string, f: string) => cs.getPropertyValue(n).trim() || f;
     col = { ink: v('--ink', col.ink), text2: v('--text-2', col.text2), lines: v('--lines', col.lines), paper: v('--paper', col.paper),
       tint1: v('--tint-1', col.tint1), tint2: v('--tint-2', col.tint2), accent: v('--accent', col.accent), accentInk: v('--accent-ink', col.accentInk) };
+    const hex = col.paper.replace('#', ''); light = hex.length >= 6 ? parseInt(hex.slice(0, 2), 16) > 128 : !darkMq.matches;
   }
 
   function project(n: V3): { X: number; Y: number; s: number } {
     const m = (n as MeshNode).fixed ? 0 : 1 - n.z;
-    return { X: n.x + par.x * m * 12, Y: n.y + par.y * m * 8, s: 1 - n.z * 0.45 };
+    return { X: n.x + par.x * m * 9, Y: n.y + par.y * m * 6, s: 1 - n.z * 0.45 };
   }
 
   // The network is built like infrastructure, not a random web: clusters
@@ -94,6 +96,9 @@ if (hero && canvas && ctx) {
           if (!seen.has(key)) { seen.add(key); backbone.push([h, q]); }
         });
     });
+    // A few large boxes in the near layer, faint, so the network has a front as well as a back.
+    const nears: Pt[] = wide ? [{ x: W * 0.99, y: H * 0.18 }, { x: W * 0.9, y: H * 0.97 }, { x: W * 0.58, y: H * 0.05 }] : [{ x: W * 0.97, y: H * 0.62 }];
+    nears.forEach((p) => { const i = add(p.x, p.y, 0, true, 10 + rnd() * 3); mesh[i].near = true; });
     // A sparse far layer for depth.
     const far = wide ? 26 : 14;
     const start = mesh.length;
@@ -159,10 +164,11 @@ if (hero && canvas && ctx) {
   }
 
   function label(text: string, p: Pt, colour: string, alpha: number, align: CanvasTextAlign = 'left', weight = 600) {
-    ctx!.globalAlpha = alpha; ctx!.font = `${weight} 12px "Plex Sans", system-ui, sans-serif`; ctx!.textAlign = align; ctx!.textBaseline = 'middle';
+    ctx!.globalAlpha = alpha; ctx!.font = `${weight} 14px "Plex Sans", system-ui, sans-serif`; ctx!.textAlign = align; ctx!.textBaseline = 'middle';
     // Keep labels inside the canvas.
     const w = ctx!.measureText(text).width;
     if (align === 'left') p = { x: Math.max(8, Math.min(p.x, W - 8 - w)), y: p.y };
+    else if (align === 'right') p = { x: Math.max(8 + w, Math.min(p.x, W - 8)), y: p.y };
     ctx!.lineWidth = 4; ctx!.strokeStyle = col.paper; ctx!.lineJoin = 'round'; ctx!.strokeText(text, p.x, p.y);
     ctx!.fillStyle = colour; ctx!.fillText(text, p.x, p.y);
   }
@@ -180,8 +186,8 @@ if (hero && canvas && ctx) {
       case 'vpn': return { p, peer: o(-80, 70) };
       case 'edge': return { p, client: o(-120, -55), origin: o(60, 80) };
       case 'failover': return { p, up: wide ? o(110, -60) : o(-150, -30), a1: o(-70, -60), a2: o(-60, 50) };
-      case 'mail': return { p, to: o(-90, 95) };
-      case 'review': return { p, a: o(-80, -30), b: o(70, -40), c: o(110, 30) };
+      case 'mail': return { p, to: o(-80, 50) };
+      case 'review': return { p, a: o(-90, -35), b: o(90, -60), c: o(30, 75) };
     }
     return null;
   }
@@ -190,64 +196,112 @@ if (hero && canvas && ctx) {
     if (!active) return;
     const r: any = rig(active.key); if (!r) return;
     const t = reduceMq.matches ? 99 : (now - active.t0) / 1000;
-    const A = col.accent, step = (i: number) => t > i * 0.7;
+    const A = col.accent, at = (s: number) => t >= s;
     const steps = (anchors.find((x) => x.dataset.s === active!.key)?.dataset.steps ?? '').split('|');
-    const pkt = (a: Pt, b: Pt, start: number, dur = 0.8) => {
-      const u = (t - start) / dur; if (u <= 0 || u >= 1) return; dot(lerp(a, b, ease(u)), 3, A, 1);
+    // A packet that runs from a to b between start and start+dur. stopAt < 1 stops it part way.
+    const pkt = (a: Pt, b: Pt, start: number, dur = 0.7, colour = A) => {
+      const u = (t - start) / dur; if (u <= 0 || u >= 1) return;
+      dot(lerp(a, b, ease(u)), 3.2, colour, 1);
     };
+    const LH = 18;
     switch (active.key) {
       case 'vpn': {
-        const d = { x: r.p.x - r.peer.x, y: r.p.y - r.peer.y }, L = Math.hypot(d.x, d.y), n = { x: -d.y / L * 3.5, y: d.x / L * 3.5 };
-        const grow = ease(t / 0.6), end = lerp(r.peer, r.p, grow);
-        line({ x: r.peer.x + n.x, y: r.peer.y + n.y }, { x: end.x + n.x, y: end.y + n.y }, A, 0.9);
-        line({ x: r.peer.x - n.x, y: r.peer.y - n.y }, { x: end.x - n.x, y: end.y - n.y }, A, 0.9);
-        cube(r.peer.x, r.peer.y, 5, 0.6, 1, A);
-        pkt(r.peer, r.p, 0.7); pkt(r.peer, r.p, 1.1);
-        steps.forEach((s, i) => step(i) && label(s, { x: r.peer.x - 12, y: r.peer.y + 20 + i * 16 }, i === steps.length - 1 ? col.accentInk : col.text2, 1, 'left'));
+        // Handshake both ways, key check, then the tunnel comes up and carries traffic.
+        cube(r.peer.x, r.peer.y, 5.5, 0.6, 1, at(1.0) ? A : col.text2);
+        line(r.peer, r.p, col.text2, 0.6, 1, [2, 4]);
+        pkt(r.peer, r.p, 0.05, 0.5, col.ink); pkt(r.p, r.peer, 0.6, 0.5, col.ink);
+        if (at(1.1)) {
+          const d = { x: r.p.x - r.peer.x, y: r.p.y - r.peer.y }, L = Math.hypot(d.x, d.y), n = { x: -d.y / L * 4, y: d.x / L * 4 };
+          const end = lerp(r.peer, r.p, ease((t - 1.1) / 0.5));
+          line({ x: r.peer.x + n.x, y: r.peer.y + n.y }, { x: end.x + n.x, y: end.y + n.y }, A, 0.95, 1.2);
+          line({ x: r.peer.x - n.x, y: r.peer.y - n.y }, { x: end.x - n.x, y: end.y - n.y }, A, 0.95, 1.2);
+        }
+        pkt(r.peer, r.p, 1.7, 0.6); pkt(r.peer, r.p, 2.1, 0.6); pkt(r.p, r.peer, 2.4, 0.6);
+        steps.forEach((s, i) => at([0, 1.0, 1.6][i] ?? 9) && label(s, { x: r.peer.x - 14, y: r.peer.y + 22 + i * LH }, i === steps.length - 1 ? col.accentInk : col.text2, 1));
         break;
       }
       case 'edge': {
-        cube(r.client.x, r.client.y, 5, 0.6, 1, A); cube(r.origin.x, r.origin.y, 6, 0.6, 1, A);
+        // Requests go through Cloudflare to the origin; a direct attempt is stopped at the firewall.
+        cube(r.client.x, r.client.y, 5.5, 0.6, 1, col.text2); cube(r.origin.x, r.origin.y, 6.5, 0.6, 1, A);
         line(r.client, r.p, A, 0.9, 1.4); line(r.p, r.origin, A, 0.9, 1.4);
-        pkt(r.client, r.p, 0.1, 0.5); pkt(r.p, r.origin, 0.6, 0.5); pkt(r.client, r.p, 0.5, 0.5); pkt(r.p, r.origin, 1.0, 0.5);
-        if (step(2)) {
+        pkt(r.client, r.p, 0.05, 0.45); pkt(r.p, r.origin, 0.5, 0.45); pkt(r.client, r.p, 0.45, 0.45); pkt(r.p, r.origin, 0.9, 0.45);
+        if (at(1.4)) {
           line(r.client, r.origin, col.text2, 0.7, 1, [3, 4]);
           const m = lerp(r.client, r.origin, 0.55);
-          ctx!.globalAlpha = 1; ctx!.strokeStyle = A; ctx!.lineWidth = 2;
-          ctx!.beginPath(); ctx!.moveTo(m.x - 5, m.y - 5); ctx!.lineTo(m.x + 5, m.y + 5); ctx!.moveTo(m.x + 5, m.y - 5); ctx!.lineTo(m.x - 5, m.y + 5); ctx!.stroke();
+          const u = Math.min(1, (t - 1.4) / 0.5);
+          if (u < 1) dot(lerp(r.client, m, ease(u)), 3.2, col.ink, 1);
+          if (at(1.9)) {
+            ctx!.globalAlpha = 1; ctx!.strokeStyle = A; ctx!.lineWidth = 2;
+            ctx!.beginPath(); ctx!.moveTo(m.x - 5, m.y - 5); ctx!.lineTo(m.x + 5, m.y + 5); ctx!.moveTo(m.x + 5, m.y - 5); ctx!.lineTo(m.x - 5, m.y + 5); ctx!.stroke();
+          }
         }
-        if (step(0)) label(steps[0], { x: r.client.x, y: r.client.y + 20 }, col.text2, 1, 'left');
-        if (step(2) && steps[1]) label(steps[1], { x: r.origin.x + 14, y: r.origin.y + 18 }, col.accentInk, 1, 'left');
+        if (at(0)) label(steps[0], { x: r.client.x - 14, y: r.client.y - 20 }, col.text2, 1);
+        if (at(1.9) && steps[1]) label(steps[1], { x: r.origin.x + 16, y: r.origin.y + 20 }, col.accentInk, 1);
         break;
       }
       case 'failover': {
-        const down = step(1);
-        cube(r.up.x, r.up.y, 5, 0.6, 1, col.text2);
+        const down = at(0.7);
+        cube(r.up.x, r.up.y, 5.5, 0.6, 1, col.text2);
         cube(r.a1.x, r.a1.y, 7, 0.6, 1, down ? A : col.text2, down);
-        cube(r.a2.x, r.a2.y, 7, 0.6, 1, down ? A : col.text2);
+        cube(r.a2.x, r.a2.y, 7, 0.6, 1, at(1.6) ? A : col.text2);
         line(r.p, r.a1, A, 0.7, 1, [2, 3]); line(r.p, r.a2, A, 0.7, 1, [2, 3]);
         line(r.up, r.a1, down ? col.lines : A, down ? 0.5 : 0.9, 1.2);
-        if (down) line(r.up, r.a2, A, 0.9, 1.4);
-        if (!down) pkt(r.up, r.a1, 0, 0.6); else { pkt(r.up, r.a2, 1.6, 0.6); pkt(r.up, r.a2, 2.0, 0.6); }
-        if (step(1)) label(steps[0], { x: r.a1.x + 14, y: r.a1.y - 14 }, col.text2, 1, 'left');
-        if (step(2.4)) label(steps[1], { x: r.a2.x + 14, y: r.a2.y + 18 }, col.accentInk, 1, 'left');
+        if (at(1.6)) line(r.up, r.a2, A, 0.9, 1.4);
+        pkt(r.up, r.a1, 0, 0.6); pkt(r.p, r.a1, 0.9, 0.4, col.ink); pkt(r.p, r.a2, 1.2, 0.4, col.ink);
+        pkt(r.up, r.a2, 1.7, 0.6); pkt(r.up, r.a2, 2.1, 0.6);
+        if (at(0.7)) label(steps[0], { x: r.a1.x + 16, y: r.a1.y - 16 }, col.text2, 1);
+        if (at(1.7)) label(steps[1], { x: r.a2.x + 16, y: r.a2.y + 20 }, col.accentInk, 1);
         break;
       }
       case 'mail': {
-        line(r.p, r.to, A, 0.9, 1.4); cube(r.to.x, r.to.y, 5, 0.6, 1, A);
-        pkt(r.p, r.to, 0.1, 1.2);
-        steps.forEach((s, i) => step(i + 0.4) && label(s, { x: r.to.x + 14, y: r.to.y - 18 + i * 16 }, i === steps.length - 1 ? col.accentInk : col.text2, 1, 'left'));
+        // The message travels to the receiving server, which checks it one record at a time.
+        line(r.p, r.to, A, 0.9, 1.4);
+        cube(r.to.x, r.to.y, 5.5, 0.6, 1, at(2.0) ? A : col.text2);
+        const u = Math.min(1, t / 0.9);
+        if (u < 1) { const q = lerp(r.p, r.to, ease(u)); ctx!.globalAlpha = 1; ctx!.strokeStyle = A; ctx!.lineWidth = 1.2; ctx!.strokeRect(q.x - 5, q.y - 3.5, 10, 7); ctx!.beginPath(); ctx!.moveTo(q.x - 5, q.y - 3.5); ctx!.lineTo(q.x, q.y + 0.5); ctx!.lineTo(q.x + 5, q.y - 3.5); ctx!.stroke(); }
+        steps.forEach((s, i) => at(1.0 + i * 0.45) && label(s, { x: r.to.x - 14, y: r.to.y - LH + i * LH }, i === steps.length - 1 ? col.accentInk : col.text2, 1, 'right'));
         break;
       }
       case 'review': {
-        const R = 30 + ease(t / 1.2) * 110;
-        if (t < 1.4) { ctx!.globalAlpha = 0.6 * (1 - t / 1.4); ctx!.strokeStyle = A; ctx!.lineWidth = 1; ctx!.beginPath(); ctx!.ellipse(r.p.x, r.p.y, R, R * 0.55, 0, 0, Math.PI * 2); ctx!.stroke(); }
-        [r.a, r.b, r.c].forEach((q: Pt, i: number) => { line(r.p, q, col.lines, 0.7); cube(q.x, q.y, 5, 0.6, 1, i === 2 && step(1.6) ? A : col.text2); });
-        if (step(0)) label(steps[0], { x: r.p.x + 14, y: r.p.y + 22 }, col.text2, 1, 'left', 500);
-        if (step(1.6)) label(steps[1], { x: r.c.x - 6, y: r.c.y + 20 }, col.accentInk, 1, 'left');
+        // A scan sweeps out; each box it passes is checked, and the exposed one stays marked.
+        const R = 24 + ease(t / 1.3) * 130;
+        if (t < 1.5) { ctx!.globalAlpha = 0.7 * (1 - t / 1.5); ctx!.strokeStyle = A; ctx!.lineWidth = 1; ctx!.beginPath(); ctx!.ellipse(r.p.x, r.p.y, R, R * 0.55, 0, 0, Math.PI * 2); ctx!.stroke(); }
+        [r.a, r.b, r.c].forEach((q: Pt, i: number) => {
+          const d = Math.hypot((q.x - r.p.x), (q.y - r.p.y) / 0.55);
+          const reached = R >= d || t >= 1.5;
+          const flagged = i === 2 && reached;
+          line(r.p, q, flagged ? A : col.lines, flagged ? 0.9 : 0.7, flagged ? 1.3 : 1);
+          cube(q.x, q.y, 5.5, 0.6, 1, flagged ? A : reached ? col.ink : col.text2);
+        });
+        if (at(0)) label(steps[0], { x: r.p.x - 16, y: r.p.y + 24 }, col.text2, 1, 'right', 500);
+        if (at(1.5)) label(steps[1], { x: r.c.x + 16, y: r.c.y + 4 }, col.accentInk, 1);
         break;
       }
     }
+  }
+
+  // Service hub: a box on a small base plate, so hubs read as stations.
+  function hub(p: Pt, colour: string, width = 1.3) {
+    const w = 13, h = 6.5;
+    ctx!.globalAlpha = 0.9; ctx!.strokeStyle = colour; ctx!.lineWidth = 1; ctx!.setLineDash([]);
+    ctx!.beginPath(); ctx!.moveTo(p.x - w, p.y + 4); ctx!.lineTo(p.x, p.y + 4 - h); ctx!.lineTo(p.x + w, p.y + 4); ctx!.lineTo(p.x, p.y + 4 + h); ctx!.closePath(); ctx!.stroke();
+    ctx!.lineWidth = width;
+    cube(p.x, p.y, 7.5, 0.785, 1, colour);
+  }
+
+  // One short, once-a-visit hint that the services can be explored.
+  let cue: { t0: number } | null = null;
+  function drawCue(now: number) {
+    if (!cue) return;
+    const keys = Object.keys(svc), t = (now - cue.t0) / 1000;
+    keys.forEach((key, i) => {
+      const u = t - i * 0.18;
+      const a = anchors.find((x) => x.dataset.s === key);
+      const on = u > 0 && u < 0.5;
+      a?.classList.toggle('cue', on);
+      if (on) hub(svc[key], col.accent);
+    });
+    if (t > keys.length * 0.18 + 0.6) { cue = null; anchors.forEach((a) => a.classList.remove('cue')); }
   }
 
   function frame(now: number) {
@@ -257,26 +311,28 @@ if (hero && canvas && ctx) {
     ctx!.clearRect(0, 0, W, H);
     mesh.forEach((n) => { const p = project(n); n.X = p.X; n.Y = p.Y; n.s = p.s; });
 
-    // Links: fine, fogged by depth.
+    // Links: fine, fogged by depth. Far links are thinner and lighter.
     links.forEach(([i, j]) => {
       const a = mesh[i], b = mesh[j];
       const f = Math.min(fade(a.X, a.Y, a.z), fade(b.X, b.Y, b.z));
-      line({ x: a.X, y: a.Y }, { x: b.X, y: b.Y }, col.lines, 0.55 * f, 0.8);
+      const far = Math.max(a.z, b.z) > 0.7;
+      line({ x: a.X, y: a.Y }, { x: b.X, y: b.Y }, far ? col.lines : col.text2, (far ? 0.5 : light ? 0.32 : 0.3) * f, far ? 0.6 : 0.8);
     });
+    // The backbone carries the meaningful traffic, so it is the strongest line.
     backbone.forEach(([i, j]) => {
       const a = mesh[i], b = mesh[j];
       const f = Math.min(fade(a.X, a.Y, a.z), fade(b.X, b.Y, b.z));
-      line({ x: a.X, y: a.Y }, { x: b.X, y: b.Y }, col.text2, 0.38 * f, 0.9);
+      line({ x: a.X, y: a.Y }, { x: b.X, y: b.Y }, col.text2, (light ? 0.62 : 0.45) * f, 1);
     });
     // Nodes, back to front.
     [...mesh].sort((a, b) => b.z - a.z).forEach((n) => {
       const f = fade(n.X, n.Y, n.z);
-      if (n.cube && n.size) cube(n.X, n.Y, n.size * n.s, n.ry, 0.85 * f, col.text2);
-      else if (!n.size) return;
-      else dot({ x: n.X, y: n.Y }, n.size * n.s, col.text2, 0.7 * f);
+      if (n.near) cube(n.X, n.Y, n.size, n.ry, 0.4 * f, col.text2);
+      else if (n.cube && n.size) cube(n.X, n.Y, n.size * n.s, n.ry, 0.85 * f, col.text2);
+      else if (n.size) dot({ x: n.X, y: n.Y }, n.size * n.s, col.text2, 0.7 * f);
     });
 
-    // Ambient packets: a few at a time, only away from the text.
+    // Ambient packets: a few at a time, along the backbone, away from the text.
     if (running && !reduceMq.matches) {
       if (now - lastSpawn > 650 && packets.length < 5) {
         lastSpawn = now;
@@ -291,12 +347,13 @@ if (hero && canvas && ctx) {
       });
     }
 
-    // Service nodes: a box each, accent when active.
-    Object.entries(svc).forEach(([key, p]) => cube(p.x, p.y, 6.5, 0.6, 1, active?.key === key ? col.accent : col.ink));
+    // Service hubs: larger, on a base plate, accent when active.
+    Object.entries(svc).forEach(([key, p]) => hub(p, active?.key === key ? col.accent : col.ink));
     drawActive(now);
+    drawCue(now);
     ctx!.globalAlpha = 1;
 
-    if (running) raf = requestAnimationFrame(frame);
+    if (running || cue) raf = requestAnimationFrame(frame);
   }
 
   function start() { if (!running && visible && !reduceMq.matches && !document.hidden) { running = true; raf = requestAnimationFrame(frame); } }
@@ -306,7 +363,9 @@ if (hero && canvas && ctx) {
   // Services: hover and keyboard focus show a behaviour; on touch the first
   // tap shows it and the second opens the service.
   let touchAt = 0;
+  let interacted = false;
   const show = (key: string) => {
+    interacted = true; cue = null; anchors.forEach((a) => a.classList.remove('cue'));
     if (active?.key === key) return;
     active = { key, t0: performance.now() };
     anchors.forEach((a) => a.setAttribute('aria-current', String(a.dataset.s === key)));
@@ -337,6 +396,15 @@ if (hero && canvas && ctx) {
   reduceMq.addEventListener('change', () => { if (reduceMq.matches) { stop(); still(); } else start(); });
   // The preview's theme switch changes colours without a media change.
   new MutationObserver(() => { readColours(); still(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tw-theme', 'class'] });
+
+  // The hint runs once per visit, only if nobody has touched the services yet.
+  window.setTimeout(() => {
+    let seen = false;
+    try { seen = sessionStorage.getItem('net-cue') === '1'; sessionStorage.setItem('net-cue', '1'); } catch { /* storage blocked */ }
+    if (seen || interacted || reduceMq.matches || !visible) return;
+    cue = { t0: performance.now() };
+    if (!raf) raf = requestAnimationFrame(frame);
+  }, 1600);
 
   readColours();
   document.fonts?.ready.then(() => { measure(); still(); });

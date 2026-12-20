@@ -277,7 +277,7 @@ section h2 { margin-top: 0; }
 .net-hero .facts li { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--lines); }
 .net-stage { position: relative; height: 340px; margin-top: 16px; }
 @media (min-width: 980px) {
-  .net-layout { grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 0 40px; }
+  .net-layout { grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 0 40px; min-height: 560px; }
   .net-hero h1 { font-size: clamp(3rem, 6.2vw, 5rem); }
   .net-stage { height: auto; min-height: 100%; margin: 0; }
 }
@@ -286,7 +286,25 @@ section h2 { margin-top: 0; }
 .net-node::before { content: ""; position: absolute; left: -5px; top: 50%; width: 9px; height: 9px; border: 1px solid var(--text-2); background: var(--paper); transform: translateY(-50%) rotate(45deg); }
 .net-node::after { content: ""; position: absolute; left: -18px; top: 50%; width: 36px; height: 36px; transform: translateY(-50%); }
 .net-on .net-node::before { opacity: 0; }
-.net-node:hover, .net-node:focus-visible, .net-node[aria-current="true"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.net-node:hover, .net-node:focus-visible, .net-node[aria-current="true"], .net-node.cue { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .net-node:focus-visible { outline-offset: 4px; }
 @media (max-width: 979px) { .net-node[data-s="failover"] { padding: 6px 16px 6px 0; transform: translate(-100%, -50%); left: calc(var(--mx) * 100%); }
   .net-node[data-s="failover"]::before { left: auto; right: -5px; } .net-node[data-s="failover"]::after { left: auto; right: -18px; } }
+
+/* Engineering results: one ruled table, client result first, source on every row. */
+.results-table { width: 100%; border-collapse: collapse; margin-top: 20px; border-top: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+.results-table thead th { font: 500 .85rem/1.4 var(--sans); color: var(--text-2); text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--lines); }
+.results-table tbody th, .results-table td { text-align: left; vertical-align: baseline; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--lines); }
+.results-table tbody th { font: 600 1.15rem/1.3 var(--mono); white-space: nowrap; width: 1%; }
+.results-table td:last-child { white-space: nowrap; color: var(--text-2); width: 1%; }
+.results-table tr.is-client th { color: var(--accent-ink); font-size: 1.35rem; }
+.results-table tr.is-client td:last-child { color: var(--ink); font-weight: 600; }
+@media (max-width: 719px) {
+  .results-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .results-table tr { display: grid; grid-template-columns: 1fr; padding: 12px 0; border-bottom: 1px solid var(--lines); }
+  .results-table tbody th, .results-table td { border: 0; padding: 2px 0; white-space: normal; width: auto; }
+}
+section.tight { padding-top: clamp(40px, 6vw, 72px); }
+.net-node { font-size: .9rem; min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px 0 24px; }
+.net-node::after { left: -22px; width: 44px; height: 44px; }
+@media (max-width: 979px) { .net-node[data-s="failover"] { padding: 0 24px 0 4px; } .net-node[data-s="failover"]::after { right: -22px; } }

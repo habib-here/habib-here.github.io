@@ -9,15 +9,15 @@ import { render } from 'astro:content';
 // The five services, placed on the hero network. x and y are fractions of the
 // network area on wide screens; mx and my are the same on phones and tablets.
 const NET = [
-  { key: 'vpn', id: 'networks-vpn', short: 'Zero trust VPN', name: 'VPNs, tunnels and zero trust access', x: .30, y: .22, mx: .14, my: .30,
+  { key: 'vpn', id: 'networks-vpn', short: 'Zero trust VPN', name: 'VPNs, tunnels and zero trust access', x: .28, y: .18, mx: .14, my: .30,
     steps: ['Handshake', 'Key checked', 'Tunnel up'], says: 'A WireGuard tunnel comes up and the key is checked before anything passes.' },
-  { key: 'edge', id: 'servers-hardening', short: 'Cloudflare edge', name: 'Linux servers, Docker and Cloudflare', x: .72, y: .16, mx: .62, my: .16,
+  { key: 'edge', id: 'servers-hardening', short: 'Cloudflare edge', name: 'Linux servers, Docker and Cloudflare', x: .70, y: .10, mx: .62, my: .16,
     steps: ['Through Cloudflare', 'Direct to origin: dropped'], says: 'Traffic reaches the server through Cloudflare only. A direct hit on the origin is dropped.' },
-  { key: 'failover', id: 'monitoring-reliability', short: 'Failover', name: 'Monitoring, alerting and database failover', x: .80, y: .50, mx: .84, my: .52,
+  { key: 'failover', id: 'monitoring-reliability', short: 'Failover', name: 'Monitoring, alerting and database failover', x: .78, y: .46, mx: .84, my: .52,
     steps: ['App 1 not answering', 'Traffic moved to App 2'], says: 'One server stops answering. Monitoring sees it and traffic moves to the standby.' },
-  { key: 'mail', id: 'email-deliverability', short: 'Email auth', name: 'Email deliverability', x: .38, y: .64, mx: .22, my: .78,
-    steps: ['SPF pass', 'DKIM pass', 'DMARC pass'], says: 'Mail leaves signed. SPF, DKIM and DMARC pass, so it lands in the inbox.' },
-  { key: 'review', id: 'security-review', short: 'Security review', name: 'Security reviews of cloud and servers', x: .70, y: .84, mx: .66, my: .86,
+  { key: 'mail', id: 'email-deliverability', short: 'Email auth', name: 'Email deliverability', x: .34, y: .58, mx: .22, my: .70,
+    steps: ['SPF pass', 'DKIM pass', 'DMARC pass'], says: 'Mail leaves signed and SPF, DKIM and DMARC pass, which gives it a much better chance of reaching the inbox.' },
+  { key: 'review', id: 'security-review', short: 'Security review', name: 'Security reviews of cloud and servers', x: .66, y: .80, mx: .62, my: .86,
     steps: ['Scanning', 'Port 8080 open to the internet'], says: 'A scan finds a forgotten box open to the internet, and the fix gets written out.' },
 ];
 
@@ -34,8 +34,8 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
     <div class="wrap net-layout">
       <div class="net-copy">
         <h1>Habib Ahmed</h1>
-        <p class="lead">I build and fix the network and server side of cloud setups.</p>
-        <p class="sub">WireGuard VPNs, firewalls, routing, monitoring, and hardened Linux servers running Docker behind Cloudflare. If traffic isn't going where it should, a server is exposed when it shouldn't be, or you only hear something broke when a customer emails, that's my lane.</p>
+        <p class="lead">I build secure, reliable cloud infrastructure.</p>
+        <p class="sub">WireGuard VPNs, firewalls, monitoring and hardened Linux servers running Docker behind Cloudflare. When traffic goes the wrong way or a server is exposed, that's my lane.</p>
         <div class="actions">
           <a class="btn solid" href={LINKS.upwork} rel="me">Hire me on Upwork</a>
           <a class="btn" href="/projects/">See the projects</a>
@@ -49,8 +49,8 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
       </div>
       <nav class="net-stage" aria-label="My services, shown on the network">
         {NET.map((n) => (
-          <a class="net-node" href={`/services/#${n.id}`} data-s={n.key} data-steps={n.steps.join('|')} data-says={n.says} style={`--x:${n.x};--y:${n.y};--mx:${n.mx};--my:${n.my}`} aria-label={`${n.name}. ${n.says}`}>
-            <span class="net-name">{n.short}</span>
+          <a class="net-node" href={`/services/#${n.id}`} data-s={n.key} data-steps={n.steps.join('|')} data-says={n.says} style={`--x:${n.x};--y:${n.y};--mx:${n.mx};--my:${n.my}`} >
+            <span class="net-name">{n.short}</span><span class="sr-only">: {n.name}. {n.says}</span>
           </a>
         ))}
       </nav>
@@ -58,30 +58,22 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
     </div>
   </div>
 
-  <section aria-labelledby="svc-h">
-    <div class="wrap">
-      <h2 id="svc-h">Networks, servers and the alerts that watch them</h2>
-      <ul class="rows plain">
-        {svc.map((s) => (
-          <li><div><h3><a href={`/services/#${s.id}`}>{s.data.title}</a></h3><p>{s.data.summary}</p></div></li>
-        ))}
-      </ul>
-      <a class="more" href="/services/" style="margin-top:24px">All services</a>
-    </div>
-  </section>
 
-  <section aria-labelledby="feat-h">
+
+
+  <section aria-labelledby="results-h" class="tight">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 id="feat-h">Systems built and tested, with the limits written down</h2>
-        </div>
-        <a class="more" href="/projects/">All {all.length} projects</a>
-      </div>
-      <div class="grid">
-        {featured.map((p) => <ProjectCard project={p} />)}
-      </div>
-      <p class="note">Lab builds are personal projects run in Docker, not client work. Every number on these pages comes from a lab or CI run.</p>
+      <h2 id="results-h">Engineering results</h2>
+      <p class="intro">The first number is from a client job. The rest are from my own lab builds, run in Docker, and each one links to the project that measured it.</p>
+      <table class="results-table">
+        <thead><tr><th scope="col">Result</th><th scope="col">What was measured</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          <tr class="is-client"><th scope="row">71 to 785 req/s</th><td>Throughput of a Next.js app behind Cloudflare, before and after I fixed its PM2 cluster and an nginx conflict</td><td>Client job</td></tr>
+          <tr><th scope="row">5.1 s</th><td>Until reads were back after one of two sites was killed, with 0 acknowledged writes lost</td><td>Lab build, <a href="/projects/exit-ramp/">Exit Ramp</a></td></tr>
+          <tr><th scope="row">0 of 6</th><td>Failure drills that lost an acknowledged write on a three-node Postgres cluster</td><td>Lab build, <a href="/projects/quorum/">Quorum</a></td></tr>
+          <tr><th scope="row">30 / 30</th><td>Access checks allowed or denied exactly as the access policy says</td><td>Lab build, <a href="/projects/meshgate/">Meshgate</a></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -100,6 +92,33 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
         })}
       </ul>
       <a class="more" href="/projects/#client-work" style="margin-top:24px">More client work</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="svc-h">
+    <div class="wrap">
+      <h2 id="svc-h">Networks, servers and the alerts that watch them</h2>
+      <ul class="rows plain">
+        {svc.map((s) => (
+          <li><div><h3><a href={`/services/#${s.id}`}>{s.data.title}</a></h3><p>{s.data.summary}</p></div></li>
+        ))}
+      </ul>
+      <a class="more" href="/services/" style="margin-top:24px">All services</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="feat-h">Lab projects, built and tested with the limits written down</h2>
+        </div>
+        <a class="more" href="/projects/">All {all.length} projects</a>
+      </div>
+      <div class="grid">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <p class="note">Lab builds are personal projects run in Docker, not client work. Every number on these pages comes from a lab or CI run.</p>
     </div>
   </section>
 
