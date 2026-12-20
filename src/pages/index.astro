@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Band from '../components/Band.astro';
-import Mascot from '../components/Mascot.astro';
 import { LINKS } from '../data/site';
 import { projects, work, posts, services, fmtDate } from '../data/content';
 import { render } from 'astro:content';
@@ -17,8 +16,7 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
 <Base>
   <div class="hero">
     <div class="hero-fx" data-hero-fx aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div>
+    <div class="wrap">
       <h1>Habib Ahmed</h1>
       <p class="lead">I build and fix the network and server side of cloud setups.</p>
       <p class="sub">WireGuard VPNs, firewalls, routing, monitoring, and hardened Linux servers running Docker behind Cloudflare. If traffic isn't going where it should, a server is exposed when it shouldn't be, or you only hear something broke when a customer emails, that's my lane.</p>
@@ -32,8 +30,6 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
         <li><span class="label muted">Based in</span><br>Pakistan, UTC+5</li>
         <li><span class="label muted">Replies</span><br>Usually within 4 hours</li>
       </ul>
-      </div>
-      <Mascot size={340} eager />
     </div>
   </div>
 
