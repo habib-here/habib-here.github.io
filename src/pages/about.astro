@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Band from '../components/Band.astro';
+import Mascot from '../components/Mascot.astro';
 import { LINKS, TOOLS } from '../data/site';
 ---
 <Base title="About" description="Habib Ahmed is a cloud and network security engineer in Pakistan and co-founder of VulnFox. Final year cyber security student at FAST-NUCES.">
@@ -15,6 +16,13 @@ import { LINKS, TOOLS } from '../data/site';
         <p>The lab builds on this site are personal projects. I built them to solve problems I kept seeing in job posts, and each one says what I tested and where it stops. I'd rather show you the limits than oversell.</p>
       </div>
       <div>
+        <div class="faces">
+          <figure>
+            <img src="/img/habib-720.webp" srcset="/img/habib-360.webp 360w, /img/habib-720.webp 720w" sizes="280px" width="280" height="350" alt="Habib Ahmed, arms crossed, in a brown shalwar kameez" loading="lazy" decoding="async">
+            <figcaption>Me, in person.</figcaption>
+          </figure>
+          <Mascot size={180} pose="arms" alt="Felt puppet Habib with his arms crossed" />
+        </div>
         <div class="box">
           <h2>How I work</h2>
           <ul>

@@ -255,3 +255,39 @@ a { text-underline-offset: .2em; }
 table, .meta, .when { font-variant-numeric: tabular-nums; }
 section h2 { margin-top: 0; }
 .prose h3 { margin: 32px 0 10px; }
+
+/* Mascot. The one source of colour on the site. One pose; eyes are an overlay. */
+.mascot { width: var(--m); max-width: 100%; flex: none; }
+.m-head { position: relative; transform-origin: 50% 85%; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.m-head img { display: block; width: 100%; height: auto; }
+.m-eyes { position: absolute; inset: 0; pointer-events: none; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-image: url("/img/mascot/eyes-mask.png"); mask-image: url("/img/mascot/eyes-mask.png"); }
+.m-eyes[data-pose="arms"] { -webkit-mask-image: url("/img/mascot/arms-eyes-mask.png"); mask-image: url("/img/mascot/arms-eyes-mask.png"); }
+.m-eyes[data-pose="wave"] { -webkit-mask-image: url("/img/mascot/wave-eyes-mask.png"); mask-image: url("/img/mascot/wave-eyes-mask.png"); }
+.m-pupil { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: url("/img/mascot/pupil.webp") center / contain no-repeat; transition: transform .12s linear; }
+.m-lid { position: absolute; background: #D9844A; border-bottom: 2px solid #4A2A14; transform: scaleY(0); transform-origin: 50% 0; transition: transform 70ms ease-in; }
+.mascot.blink .m-lid { transform: scaleY(1.15); }
+@media (hover: hover) { .mascot.is-live:hover .m-head { transform: rotate(-5deg); } }
+.brand img { width: 40px; height: 40px; display: block; }
+.peek { display: none; }
+@media (min-width: 980px) {
+  .peek { display: block; position: absolute; left: 50%; top: 0; bottom: 0; width: 56px; margin-left: -28px; overflow: hidden; pointer-events: none; }
+  .peek img { position: absolute; left: 0; bottom: 0; width: 56px; height: 56px; transform: translateY(100%); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .peek.on img { transform: translateY(32%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-head, .m-pupil, .m-lid, .peek img { transition: none; }
+  .mascot.is-live:hover .m-head { transform: none; }
+  .peek { display: none; }
+}
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+@media (min-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 340px; } }
+@media (max-width: 979px) { .hero-grid .mascot { --m: 180px; order: -1; } }
+.page-hero .with-aside { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: end; }
+@media (min-width: 760px) { .page-hero .with-aside { grid-template-columns: minmax(0, 1fr) auto; } }
+.faces { display: flex; align-items: flex-end; gap: 16px; margin: 0 0 40px; }
+.faces figure { margin: 0; flex: 1 1 auto; max-width: 280px; }
+.faces figure img { display: block; width: 100%; height: auto; border: 1px solid var(--lines); }
+.faces figcaption { margin-top: 8px; color: var(--text-2); font-size: .9rem; }
+@media print { .m-eyes, .peek { display: none; } }

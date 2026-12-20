@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Mascot from '../components/Mascot.astro';
 ---
 <Base title="Page not found" description="This page doesn't exist." noindex>
   <PageHero title="Nothing here" lead="That page doesn't exist, or it moved.">
+    <Mascot slot="aside" size={250} pose="confused" alt="Felt puppet Habib scratching his head, confused" />
     <div class="actions">
       <a class="btn solid" href="/">Go home</a>
       <a class="btn" href="/projects/">See the projects</a>

@@ -1,0 +1,22 @@
+---
+// Felt puppet mascot. The live poses show blank eye whites with pupils and lids
+// laid on top, clipped to the eye shape, so they can follow the cursor and blink.
+import { POSES, MASCOT_N, type Pose } from '../data/mascot';
+interface Props { size: number; pose?: Pose; live?: boolean; class?: string; eager?: boolean; alt?: string }
+const { size, pose = 'front', live: wantLive = true, class: cls = '', eager = false, alt = 'Felt puppet version of Habib' } = Astro.props;
+const p = POSES[pose] as any;
+const live = wantLive && Boolean(p.eyes);
+const src = `/img/mascot/${live ? p.img : p.still}`;
+const pc = (v: number) => `${((v / MASCOT_N) * 100).toFixed(3)}%`;
+---
+<div class={`mascot ${live ? 'is-live' : ''} ${cls}`} style={`--m:${size}px`} data-mascot={live ? pose : undefined}>
+  <div class="m-head">
+    <img src={`${src}-700.webp`} srcset={`${src}-360.webp 360w, ${src}-700.webp 700w`} sizes={`${size}px`} width={size} height={size} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async">
+    {live && (
+      <div class="m-eyes" aria-hidden="true" data-pose={pose}>
+        {p.eyes.map((e: any) => <span class="m-pupil" style={`left:${pc(e.px)};top:${pc(e.py)};width:${p.pupil}%`}></span>)}
+        {p.eyes.map((e: any) => <span class="m-lid" style={`left:${pc(e.cx - e.ax)};top:${pc(e.cy - e.ay)};width:${pc(2 * e.ax)};height:${pc(2 * e.ay)}`}></span>)}
+      </div>
+    )}
+  </div>
+</div>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Mascot from '../components/Mascot.astro';
 import { LINKS } from '../data/site';
 const WAYS = [
   { label: 'Upwork', href: LINKS.upwork, note: 'The best way to hire me. Contracts, payment and messages all in one place.' },
@@ -10,7 +11,9 @@ const WAYS = [
 ];
 ---
 <Base title="Contact" description="How to reach Habib Ahmed: Upwork for hiring, LinkedIn, GitHub and VulnFox.">
-  <PageHero title="Get in touch" lead="Send me what's broken or what you want built. I usually reply within 4 hours, Pakistan time (UTC+5)." />
+  <PageHero title="Get in touch" lead="Send me what's broken or what you want built. I usually reply within 4 hours, Pakistan time (UTC+5).">
+    <Mascot slot="aside" size={100} pose="wave" alt="Felt puppet Habib waving" />
+  </PageHero>
   <section aria-label="Ways to reach me">
     <div class="wrap">
       <ul class="list">
