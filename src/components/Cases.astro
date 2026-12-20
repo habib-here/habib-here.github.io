@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+interface Props { jobs: CollectionEntry<'work'>[] }
+const { jobs } = Astro.props;
+const bodies = await Promise.all(jobs.map((w) => render(w)));
+---
+<ul class="cases">
+  {jobs.map((w, i) => {
+    const d = w.data; const Content = bodies[i].Content;
+    return (
+      <li class="case" id={`job-${w.id}`}>
+        <span class="num">{d.result}</span>
+        <div>
+          <h3>{d.title}</h3>
+          {d.did ? (
+            <dl>
+              {d.problem && <><dt>Problem</dt><dd>{d.problem}</dd></>}
+              <dt>What I did</dt><dd>{d.did}</dd>
+              {d.outcome && <><dt>Result</dt><dd>{d.outcome}</dd></>}
+            </dl>
+          ) : <Content />}
+          {d.stack.length > 0 && <p class="stackline">{d.stack.join(', ')}</p>}
+        </div>
+      </li>
+    );
+  })}
+</ul>

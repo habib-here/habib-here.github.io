@@ -3,14 +3,13 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Band from '../../components/Band.astro';
+import Cases from '../../components/Cases.astro';
 import { KINDS } from '../../data/site';
 import { projects, work } from '../../data/content';
-import { render } from 'astro:content';
 
 const all = await projects();
 const groups = (['lab', 'learning', 'research', 'open-source'] as const).map((k) => ({ key: k, ...KINDS[k], items: all.filter((p) => p.data.kind === k) }));
 const jobs = await work();
-const rendered = await Promise.all(jobs.map((w) => render(w)));
 const PROD = [
   { host: 'vulnfox.com', href: 'https://vulnfox.com', what: "VulnFox's site" },
   { host: 'dibase.store', href: 'https://dibase.store', what: 'My solo build: Django, Cloudflare R2, Oracle Cloud, NGINX with hardened TLS' },
@@ -30,16 +29,9 @@ const PROD = [
     <div class="wrap">
       <div>
         <h2 id="client-h">Client work</h2>
-        <p class="intro">Freelance jobs, mostly through Upwork. I leave client names out of the stories.</p>
+        <p class="intro">Freelance jobs, mostly through Upwork. I leave client names out, and give a result only where there is one I can point to.</p>
       </div>
-      <ul class="rows">
-        {jobs.map((w, i) => {
-          const Content = rendered[i].Content;
-          return (
-            <li><span class="num">{w.data.result}</span><div><h3>{w.data.title}</h3><Content /><p class="stackline">{w.data.stack.join(', ')}</p></div></li>
-          );
-        })}
-      </ul>
+      <Cases jobs={jobs} />
       <div class="prod">
         <h3>Production I look after</h3>
         <ul>

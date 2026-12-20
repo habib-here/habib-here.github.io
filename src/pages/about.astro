@@ -1,24 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import Band from '../components/Band.astro';
 import { LINKS, TOOLS } from '../data/site';
+
+// Only dates I can stand behind. Years come from the degree and the certificates.
+const TIMELINE = [
+  { yr: '2023', title: 'Started a BS in Computer Science, cyber security track', text: 'At FAST-NUCES in Islamabad. I am in my final year now.' },
+  { yr: '2025', title: 'OCI Foundations Associate', text: 'Oracle Cloud Infrastructure fundamentals. I use Oracle Cloud for dibase.store and in two of my lab builds.' },
+  { yr: '2026', title: 'CJMAP 2.0 and the final year project', text: 'Mobile app penetration testing, then Certus, a continuous trust design for smart home IoT, with Akash Waris and Abdullah Noman.' },
+  { yr: 'Now', title: 'Freelance engineer and co-founder of VulnFox', text: 'Client fixes and builds on Upwork, production servers for vulnfox.com, dibase.store, app.iostorrent.com and Jammu Softwares, and the lab builds on this site.' },
+];
 ---
 <Base title="About" description="Habib Ahmed is a cloud and network security engineer in Pakistan and co-founder of VulnFox. Final year cyber security student at FAST-NUCES.">
-  <PageHero title="I'm Habib" lead="Cloud and network security engineer in Pakistan, co-founder of VulnFox, and a final year cyber security student." />
-  <section>
+  <div class="page-hero">
+    <div class="wrap about-hero">
+      <div>
+        <h1>I'm Habib</h1>
+        <p class="lead">Cloud and network security engineer in Pakistan, co-founder of VulnFox, and a final year cyber security student.</p>
+        <p class="sub">Most of my work sits where networking meets servers: WireGuard tunnels between offices and clouds, firewalls that only let in what should get in, Linux boxes locked down before they go live, and monitoring that tells you something broke before a customer does.</p>
+      </div>
+      <img class="portrait-img" src="/img/habib-720.webp" srcset="/img/habib-360.webp 360w, /img/habib-720.webp 720w" sizes="(min-width: 860px) 400px, 100vw" width="400" height="500" alt="Habib Ahmed, arms crossed, in a brown shalwar kameez" decoding="async" fetchpriority="high">
+    </div>
+  </div>
+
+  <section aria-labelledby="story-h">
     <div class="wrap split">
       <div>
-        <p>Most of my work sits where networking meets servers. WireGuard tunnels between offices and clouds, firewalls that only let in what should get in, Linux boxes that are locked down before they go live, and monitoring that tells you something broke before a customer does.</p>
-        <p>I co-founded <a href={LINKS.vulnfox}>VulnFox</a>. I also run production servers myself, including dibase.store, which I built on my own with Django, Cloudflare R2, Oracle Cloud and NGINX.</p>
+        <h2 id="story-h">How I got here</h2>
+        <p>I co-founded <a href={LINKS.vulnfox}>VulnFox</a> with Akash Waris and Abdullah Noman. I also run production servers myself, including dibase.store, which I built on my own with Django, Cloudflare R2, Oracle Cloud and NGINX.</p>
         <p>On Upwork I take on fixes and builds: a VPN that keeps dropping, a server that's slow or exposed, mail that lands in spam, a router that needs to tunnel out. I'd rather tell you a job isn't a fit than take it and guess.</p>
         <p>The lab builds on this site are personal projects. I built them to solve problems I kept seeing in job posts, and each one says what I tested and where it stops. I'd rather show you the limits than oversell.</p>
       </div>
       <div>
-        <figure class="portrait">
-          <img src="/img/habib-720.webp" srcset="/img/habib-360.webp 360w, /img/habib-720.webp 720w" sizes="280px" width="280" height="350" alt="Habib Ahmed, arms crossed, in a brown shalwar kameez" loading="lazy" decoding="async">
-          <figcaption>Me, in person.</figcaption>
-        </figure>
         <div class="box">
           <h2>How I work</h2>
           <ul>
@@ -28,11 +41,20 @@ import { LINKS, TOOLS } from '../data/site';
             <li>I tell you what I didn't check.</li>
           </ul>
         </div>
-        <div class="box" style="margin-top:40px">
+        <div class="box" style="margin-top:32px">
           <h2>Tools I use most</h2>
           <ul class="chips">{TOOLS.map((t) => <li>{t}</li>)}</ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="time-h">
+    <div class="wrap">
+      <h2 id="time-h">Timeline</h2>
+      <ol class="timeline">
+        {TIMELINE.map((t) => <li><span class="yr">{t.yr}</span><div><h3>{t.title}</h3><p>{t.text}</p></div></li>)}
+      </ol>
     </div>
   </section>
   <Band />

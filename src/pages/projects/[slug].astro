@@ -4,6 +4,8 @@ import PageHero from '../../components/PageHero.astro';
 import Stats from '../../components/Stats.astro';
 import Video from '../../components/Video.astro';
 import Band from '../../components/Band.astro';
+import Diagram from '../../components/Diagram.astro';
+import { PROJECT_DIAGRAMS } from '../../data/diagrams';
 import { KINDS, SITE } from '../../data/site';
 import { projects } from '../../data/content';
 import { render } from 'astro:content';
@@ -15,6 +17,7 @@ export async function getStaticPaths() {
 const { project, prev, next } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
+const arch = PROJECT_DIAGRAMS[project.id];
 const jsonld = [{
   '@type': 'CreativeWork',
   name: d.title,
@@ -38,6 +41,12 @@ const jsonld = [{
   <section aria-label="Results">
     <div class="wrap">
       <Stats stats={d.stats} />
+      {arch && (
+        <div class="arch-block">
+          <h2 class="arch-h">How it fits together</h2>
+          <Diagram d={arch} id={`arch-${project.id}`} />
+        </div>
+      )}
       <div class="layout">
         <div class="prose">
           <Content />
@@ -52,7 +61,7 @@ const jsonld = [{
         </aside>
       </div>
       {d.figure && (
-        <figure>
+        <figure class="shot">
           <picture>
             <source srcset={d.figure.webp} type="image/webp">
             <img src={d.figure.src} width={d.figure.width} height={d.figure.height} alt={d.figure.alt} loading="lazy" decoding="async">

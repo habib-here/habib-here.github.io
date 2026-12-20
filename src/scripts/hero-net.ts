@@ -136,8 +136,20 @@ if (hero && canvas && ctx) {
     let f = 0.28 + 0.72 * (1 - z);
     const inX = X > copyBox.x - 24 && X < copyBox.x + copyBox.w + 24;
     const inY = Y > copyBox.y - 24 && Y < copyBox.y + copyBox.h + 24;
-    if (inX && inY) f *= 0.32;
+    if (inX && inY) f *= 0.16;
     return f;
+  }
+  // A link whose two ends sit outside the text can still cross it, so test points along it.
+  function crosses(a: Pt, b: Pt) {
+    for (let t = 0.1; t < 1; t += 0.1) {
+      const X = a.x + (b.x - a.x) * t, Y = a.y + (b.y - a.y) * t;
+      if (X > copyBox.x - 16 && X < copyBox.x + copyBox.w + 16 && Y > copyBox.y - 16 && Y < copyBox.y + copyBox.h + 16) return true;
+    }
+    return false;
+  }
+  function segFade(a: { X: number; Y: number; z: number }, b: { X: number; Y: number; z: number }) {
+    const f = Math.min(fade(a.X, a.Y, a.z), fade(b.X, b.Y, b.z));
+    return crosses({ x: a.X, y: a.Y }, { x: b.X, y: b.Y }) ? Math.min(f, 0.16) : f;
   }
 
   const lerp = (a: Pt, b: Pt, t: number): Pt => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
@@ -314,22 +326,22 @@ if (hero && canvas && ctx) {
     // Links: fine, fogged by depth. Far links are thinner and lighter.
     links.forEach(([i, j]) => {
       const a = mesh[i], b = mesh[j];
-      const f = Math.min(fade(a.X, a.Y, a.z), fade(b.X, b.Y, b.z));
+      const f = segFade(a, b);
       const far = Math.max(a.z, b.z) > 0.7;
-      line({ x: a.X, y: a.Y }, { x: b.X, y: b.Y }, far ? col.lines : col.text2, (far ? 0.5 : light ? 0.32 : 0.3) * f, far ? 0.6 : 0.8);
+      line({ x: a.X, y: a.Y }, { x: b.X, y: b.Y }, far ? (light ? col.text2 : col.lines) : col.text2, (far ? (light ? 0.34 : 0.5) : light ? 0.44 : 0.3) * f, far ? 0.6 : 0.8);
     });
     // The backbone carries the meaningful traffic, so it is the strongest line.
     backbone.forEach(([i, j]) => {
       const a = mesh[i], b = mesh[j];
-      const f = Math.min(fade(a.X, a.Y, a.z), fade(b.X, b.Y, b.z));
-      line({ x: a.X, y: a.Y }, { x: b.X, y: b.Y }, col.text2, (light ? 0.62 : 0.45) * f, 1);
+      const f = segFade(a, b);
+      line({ x: a.X, y: a.Y }, { x: b.X, y: b.Y }, light ? col.ink : col.text2, (light ? 0.5 : 0.45) * f, 1);
     });
     // Nodes, back to front.
     [...mesh].sort((a, b) => b.z - a.z).forEach((n) => {
       const f = fade(n.X, n.Y, n.z);
       if (n.near) cube(n.X, n.Y, n.size, n.ry, 0.4 * f, col.text2);
       else if (n.cube && n.size) cube(n.X, n.Y, n.size * n.s, n.ry, 0.85 * f, col.text2);
-      else if (n.size) dot({ x: n.X, y: n.Y }, n.size * n.s, col.text2, 0.7 * f);
+      else if (n.size) dot({ x: n.X, y: n.Y }, n.size * n.s, col.text2, (light ? 0.85 : 0.7) * f);
     });
 
     // Ambient packets: a few at a time, along the backbone, away from the text.
@@ -337,7 +349,7 @@ if (hero && canvas && ctx) {
       if (now - lastSpawn > 650 && packets.length < 5) {
         lastSpawn = now;
         const pool = Math.random() < 0.7 ? backbone : links;
-        const cands = pool.filter(([i, j]) => fade(mesh[i].X, mesh[i].Y, 0) > 0.5 && fade(mesh[j].X, mesh[j].Y, 0) > 0.5);
+        const cands = pool.filter(([i, j]) => fade(mesh[i].X, mesh[i].Y, 0) > 0.5 && fade(mesh[j].X, mesh[j].Y, 0) > 0.5 && !crosses({ x: mesh[i].X, y: mesh[i].Y }, { x: mesh[j].X, y: mesh[j].Y }));
         if (cands.length) { const [a, b] = cands[Math.floor(Math.random() * cands.length)]; packets.push({ a, b, t0: now, dur: 1400 + Math.random() * 900 }); }
       }
       packets = packets.filter((k) => now - k.t0 < k.dur);

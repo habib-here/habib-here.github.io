@@ -4,5 +4,10 @@ summary: Monitoring that tells you before a customer does, without paging you fo
 order: 3
 tools: [Prometheus, Alertmanager, Grafana, Loki, Blackbox exporter, PostgreSQL, Patroni, restic]
 proof: [lighthouse, quorum, exit-ramp]
+work: []
+deliverables:
+  - "Metrics, uptime and TLS checks for your servers and sites"
+  - "Alerts routed by severity, so only what needs action wakes you up"
+  - "For Postgres: a failover you have watched happen, with the numbers written down"
 ---
 Good fits: no monitoring at all, monitoring so noisy everyone ignores it, backups nobody has tried to restore, or a database "HA setup" that has never actually failed over.

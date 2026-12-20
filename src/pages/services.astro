@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Band from '../components/Band.astro';
+import Diagram from '../components/Diagram.astro';
+import { SERVICE_DIAGRAMS } from '../data/diagrams';
 import { services } from '../data/content';
 import { getEntry, render } from 'astro:content';
 
@@ -9,27 +11,32 @@ const all = await services();
 const items = await Promise.all(all.map(async (s) => ({
   s,
   Content: (await render(s)).Content,
-  proof: (await Promise.all(s.data.proof.map((id) => getEntry('projects', id)))).filter(Boolean),
+  proof: (await Promise.all(s.data.proof.map((id) => getEntry('projects', id)))).filter((p) => p !== undefined),
+  jobs: (await Promise.all(s.data.work.map((id) => getEntry('work', id)))).filter((w) => w !== undefined),
 })));
 ---
 <Base title="Services" description="What Habib Ahmed does: VPNs and zero trust access, hardened Linux servers, monitoring and failover, email deliverability and technical security reviews.">
-  <PageHero title="What I can take off your plate" lead="Technical work on networks and servers. I don't do compliance paperwork. Each service links to a project where I did the same kind of thing." />
+  <PageHero title="What I can take off your plate" lead="Technical work on networks and servers. I don't do compliance paperwork. Each service shows what you get and where I've done the same kind of thing." />
   <section aria-label="Services">
     <div class="wrap">
       <div class="services-list">
-        {items.map(({ s, Content, proof }) => (
-          <article class="service" id={s.id}>
+        {items.map(({ s, Content, proof, jobs }) => (
+          <article class="service" id={s.id} aria-labelledby={`${s.id}-h`}>
             <div>
-              <h2>{s.data.title}</h2>
+              <h2 id={`${s.id}-h`}>{s.data.title}</h2>
               <p>{s.data.summary}</p>
               <Content />
-              <p class="stackline muted">{s.data.tools.join(', ')}</p>
+              <span class="k">What you get</span>
+              <ul class="deliver">{s.data.deliverables.map((x) => <li>{x}</li>)}</ul>
+              <span class="k">Evidence</span>
+              <ul class="proof">
+                {jobs.map((w) => <li><a href={`/projects/#job-${w.id}`}>{w.data.title}</a> <span class="muted">(client work)</span></li>)}
+                {proof.map((p) => <li><a href={`/projects/${p.id}/`}>{p.data.title}</a> <span class="muted">({p.data.status.toLowerCase()})</span></li>)}
+              </ul>
             </div>
             <div>
-              <h3 class="label">Where I've done it</h3>
-              <ul class="proof">
-                {proof.map((p) => p && <li><a href={`/projects/${p.id}/`}>{p.data.title}</a> <span class="muted">({p.data.status.toLowerCase()})</span></li>)}
-              </ul>
+              {SERVICE_DIAGRAMS[s.id] && <Diagram d={SERVICE_DIAGRAMS[s.id]} id={`svc-${s.id}`} compact />}
+              <p class="stackline muted" style="margin-top:16px">{s.data.tools.join(', ')}</p>
             </div>
           </article>
         ))}

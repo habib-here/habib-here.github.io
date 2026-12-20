@@ -1,7 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import Band from '../../components/Band.astro';
 import { SITE } from '../../data/site';
 import { posts, fmtDate } from '../../data/content';
 import { getEntry, render } from 'astro:content';
@@ -23,24 +21,23 @@ const jsonld = [{
 }];
 ---
 <Base title={d.title} description={d.description} type="article" published={d.date} jsonld={jsonld}>
-  <PageHero title={d.title} lead={d.description} crumbs={[{ href: '/writing/', label: 'Writing' }]}>
-    <p class="muted">{fmtDate(d.date)}{d.tags.length > 0 && <>, on {d.tags.join(', ')}</>}</p>
-  </PageHero>
+  <div class="page-hero">
+    <div class="wrap">
+      <div class="article-hero">
+        <nav aria-label="Breadcrumb"><ol class="crumbs label muted"><li><a href="/">Home</a></li><li><a href="/writing/">Writing</a></li></ol></nav>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.description}</p>
+        <p class="muted label"><time datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date)}</time>{d.tags.length > 0 && <>, on {d.tags.join(', ')}</>}</p>
+      </div>
+    </div>
+  </div>
   <section>
     <div class="wrap">
-      <div class="layout">
-        <article class="prose"><Content /></article>
-        <aside class="aside">
-          {related && (
-            <div class="box">
-              <h2>From the project</h2>
-              <p><a href={`/projects/${related.id}/`}><strong>{related.data.title}</strong></a></p>
-              <p class="muted">{related.data.summary}</p>
-            </div>
-          )}
-        </aside>
+      <article class="article"><div class="prose"><Content /></div></article>
+      <div class="article-foot">
+        {related && <p><span class="muted">From the project:</span> <a href={`/projects/${related.id}/`}>{related.data.title}</a></p>}
+        <p><a href="/writing/">All writing</a></p>
       </div>
     </div>
   </section>
-  <Band />
 </Base>

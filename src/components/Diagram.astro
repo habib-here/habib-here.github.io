@@ -1,0 +1,137 @@
+---
+// A small architecture drawing, built at build time as inline SVG (no script).
+// Tiers run left to right on wide screens and top to bottom on phones, so the
+// labels stay a readable size. Colours come from the site's CSS variables.
+import type { Diagram } from '../data/diagrams';
+interface Props { d: Diagram; id: string; compact?: boolean }
+const { d, id, compact = false } = Astro.props;
+
+type Box = { x: number; y: number; w: number; h: number; lines: string[] };
+const LH = 17;
+const CW = 7.6; // average character width at 14px
+
+function wrap(text: string, max: number) {
+  const out: string[] = []; let cur = '';
+  for (const w of text.split(' ')) {
+    if (!cur) cur = w;
+    else if ((cur + ' ' + w).length <= max) cur += ' ' + w;
+    else { out.push(cur); cur = w; }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+function layout(wide: boolean) {
+  const boxes: Record<string, Box> = {};
+  const tierLabels: { x: number; y: number; text: string }[] = [];
+  const n = d.tiers.length;
+  let W = 0, H = 0;
+  if (wide) {
+    const gap = 64, pad = 2;
+    const colW = Math.min(176, Math.floor((compact ? 720 : 860) - pad * 2 - gap * (n - 1)) / n);
+    W = pad * 2 + n * colW + (n - 1) * gap;
+    const chars = Math.floor((colW - 34) / CW);
+    const cols = d.tiers.map((_, t) => d.nodes.filter((nd) => nd.tier === t));
+    // Leave room between two boxes in a column when a labelled link joins them.
+    const gapAfter = (c: typeof d.nodes, i: number) => (i < c.length - 1 && d.links.some((l) => l.label && ((l.from === c[i].id && l.to === c[i + 1].id) || (l.to === c[i].id && l.from === c[i + 1].id))) ? 34 : 14);
+    const heights = cols.map((c) => c.reduce((s, nd, i) => s + wrap(nd.label, chars).length * LH + 18 + (i < c.length - 1 ? gapAfter(c, i) : 0), 0));
+    const inner = Math.max(...heights);
+    const top = 32;
+    H = top + inner + 8;
+    cols.forEach((c, t) => {
+      const x = pad + t * (colW + gap);
+      tierLabels.push({ x, y: 15, text: d.tiers[t] });
+      let y = top + (inner - heights[t]) / 2;
+      c.forEach((nd, i) => {
+        const lines = wrap(nd.label, chars);
+        const h = lines.length * LH + 18;
+        boxes[nd.id] = { x, y, w: colW, h, lines };
+        y += h + gapAfter(c, i);
+      });
+    });
+  } else {
+    W = 340; const pad = 2, gapX = 12, perRow = 2;
+    let y = 0;
+    d.tiers.forEach((tier, t) => {
+      const c = d.nodes.filter((nd) => nd.tier === t);
+      tierLabels.push({ x: pad, y: y + 12, text: tier });
+      y += 22;
+      for (let r = 0; r < c.length; r += perRow) {
+        const row = c.slice(r, r + perRow);
+        const w = (W - pad * 2 - gapX * (row.length - 1)) / row.length;
+        const chars = Math.floor((w - 34) / CW);
+        const rowLines = row.map((nd) => wrap(nd.label, chars));
+        const h = Math.max(...rowLines.map((l) => l.length)) * LH + 18;
+        row.forEach((nd, i) => { boxes[nd.id] = { x: pad + i * (w + gapX), y, w, h, lines: rowLines[i] }; });
+        y += h + 10;
+      }
+      y += 26;
+    });
+    H = y - 26;
+  }
+  const tierOf = Object.fromEntries(d.nodes.map((nd) => [nd.id, nd.tier]));
+  const links = d.links.map((l) => {
+    const a = boxes[l.from], b = boxes[l.to];
+    let x1, y1, x2, y2, path;
+    const forward = tierOf[l.to] > tierOf[l.from], back = tierOf[l.to] < tierOf[l.from];
+    if (wide && (forward || back)) {
+      x1 = forward ? a.x + a.w : a.x; y1 = a.y + a.h / 2;
+      x2 = forward ? b.x : b.x + b.w; y2 = b.y + b.h / 2;
+      const mx = (x1 + x2) / 2;
+      path = `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
+    } else if (!wide && Math.abs(a.y - b.y) < 2) {
+      const right = b.x > a.x;
+      x1 = right ? a.x + a.w : a.x; y1 = a.y + a.h / 2; x2 = right ? b.x : b.x + b.w; y2 = b.y + b.h / 2;
+      path = `M${x1} ${y1} L${x2} ${y2}`;
+    } else {
+      const down = b.y > a.y;
+      x1 = a.x + a.w / 2; y1 = down ? a.y + a.h : a.y;
+      x2 = b.x + b.w / 2; y2 = down ? b.y : b.y + b.h;
+      if (wide && Math.abs(x1 - x2) < 2) { path = `M${x1} ${y1} L${x2} ${y2}`; }
+      else { const my = (y1 + y2) / 2; path = `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`; }
+    }
+    return { ...l, path, mx: (x1 + x2) / 2, my: (y1 + y2) / 2, x2, y2, vert: wide && !(forward || back) };
+  });
+  return { W, H, boxes, tierLabels, links };
+}
+
+const views = compact ? [{ key: 'n', L: layout(false) }] : [{ key: 'w', L: layout(true) }];
+const nodeById = Object.fromEntries(d.nodes.map((nd) => [nd.id, nd]));
+const plain = d.links.map((l) => `${nodeById[l.from].label} to ${nodeById[l.to].label}${l.label ? ` (${l.label})` : ''}${l.kind === 'blocked' ? ', blocked' : ''}`);
+---
+<figure class={`diagram${compact ? ' compact' : ''}`} aria-labelledby={`${id}-cap`}>
+  <div class="dg-scroll" tabindex={compact ? undefined : 0} role={compact ? undefined : 'region'} aria-label={compact ? undefined : `${d.title} Scroll sideways to see all of it.`}>
+  {views.map(({ key, L }) => (
+    <svg class={`dg dg-${key}`} style={key === 'w' ? `max-width:${Math.round(L.W * 1.15)}px` : undefined} viewBox={`-6 -2 ${L.W + 12} ${L.H + 10}`} role="img" aria-labelledby={`${id}-t-${key}`} focusable="false">
+      <title id={`${id}-t-${key}`}>{d.title}</title>
+      <defs>
+        <marker id={`${id}-${key}-ar`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="dg-head" /></marker>
+        <marker id={`${id}-${key}-aa`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="dg-head-a" /></marker>
+      </defs>
+      {L.links.map((l) => (
+        <path d={l.path} class={`dg-link ${l.kind ?? 'main'}`} marker-end={l.kind === 'blocked' ? undefined : `url(#${id}-${key}-${l.kind === 'accent' ? 'aa' : 'ar'})`} />
+      ))}
+      {L.links.filter((l) => l.kind === 'blocked').map((l) => (
+        <g class="dg-x" transform={`translate(${l.mx} ${l.my})`}><path d="M-5 -5 L5 5 M5 -5 L-5 5" /></g>
+      ))}
+      {Object.entries(L.boxes).map(([nid, b]) => {
+        const nd = nodeById[nid];
+        const cx = b.x + 15, cy = b.y + b.h / 2;
+        return (
+          <g class={`dg-node${nd.accent ? ' accent' : ''}${nd.muted ? ' muted' : ''}`}>
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} />
+            <path class="dg-cube" d={`M${cx} ${cy - 6} L${cx + 6} ${cy - 3} L${cx + 6} ${cy + 4} L${cx} ${cy + 7} L${cx - 6} ${cy + 4} L${cx - 6} ${cy - 3} Z M${cx - 6} ${cy - 3} L${cx} ${cy} L${cx + 6} ${cy - 3} M${cx} ${cy} L${cx} ${cy + 7}`} />
+            <text x={b.x + 28} y={b.y + b.h / 2 - ((b.lines.length - 1) * LH) / 2 + 5} class="dg-label">{b.lines.map((ln, i) => <tspan x={b.x + 28} dy={i === 0 ? 0 : LH}>{ln}</tspan>)}</text>
+          </g>
+        );
+      })}
+      {L.tierLabels.map((t) => <text x={t.x} y={t.y} class="dg-tier">{t.text}</text>)}
+      {key === 'w' && L.links.filter((l) => l.label).map((l) => (
+        <text x={l.mx} y={l.vert ? l.my + 4 : l.my - 5} class={`dg-ll ${l.kind ?? 'main'}`} text-anchor="middle">{l.label}</text>
+      ))}
+    </svg>
+  ))}
+  </div>
+  <figcaption id={`${id}-cap`}>{d.caption}</figcaption>
+  <ul class="sr-only">{plain.map((p) => <li>{p}</li>)}</ul>
+</figure>

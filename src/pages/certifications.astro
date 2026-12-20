@@ -2,15 +2,26 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Band from '../components/Band.astro';
-import { CERTS } from '../data/site';
+import { CERTS, LINKS } from '../data/site';
 ---
-<Base title="Certifications" description="Habib Ahmed's degree and certifications: BS Computer Science in cyber security at FAST-NUCES, CJMAP 2.0 and OCI Foundations Associate.">
-  <PageHero title="Degree and certifications" lead="What I've studied and passed. The projects show what I can do with it." />
-  <section aria-label="Certifications">
+<Base title="Certifications" description="Habib Ahmed's degree and certifications: BS Computer Science in cyber security at FAST-NUCES, OCI Foundations Associate and CJMAP 2.0.">
+  <PageHero title="Degree and certifications" lead="What I've studied and passed, who issued it, and how to check it. The projects show what I can do with it." />
+  <section aria-label="Degree and certifications">
     <div class="wrap">
-      <ul class="list">
+      <ul class="certs">
         {CERTS.map((c) => (
-          <li><div><h2 class="h3">{c.name}</h2><p class="muted">{c.issuer}</p>{c.note && <p>{c.note}</p>}</div><span class="label when">{c.year}</span></li>
+          <li class="cert">
+            <div>
+              <h2>{c.name}</h2>
+              {c.note && <p class="muted">{c.note}</p>}
+            </div>
+            <dl>
+              {c.issuer && <><dt>Issuer</dt><dd>{c.issuer}</dd></>}
+              <dt>Earned</dt><dd>{c.earned}</dd>
+              <dt>Covers</dt><dd>{c.covers}</dd>
+              <dt>Verify</dt><dd>{c.verify ? <a href={c.verify}>Check this credential with the issuer</a> : <span>Ask me for the credential link on <a href={LINKS.linkedin}>LinkedIn</a> or <a href="/contact/">another way</a></span>}</dd>
+            </dl>
+          </li>
         ))}
       </ul>
     </div>

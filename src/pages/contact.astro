@@ -3,25 +3,35 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Mascot from '../components/Mascot.astro';
 import { LINKS } from '../data/site';
+// In order of what to use first.
 const WAYS = [
-  { label: 'Upwork', href: LINKS.upwork, note: 'The best way to hire me. Contracts, payment and messages all in one place.' },
-  { label: 'LinkedIn', href: LINKS.linkedin, note: 'For a chat about work or a role.' },
-  { label: 'GitHub', href: LINKS.github, note: 'Code and open source.' },
-  { label: 'VulnFox', href: LINKS.vulnfox, note: 'For company work with VulnFox.' },
+  { label: 'Upwork', href: LINKS.upwork, for: 'Hiring or a quote', note: 'The best way to hire me. Contract, payment and messages stay in one place.' },
+  { label: 'LinkedIn', href: LINKS.linkedin, for: 'A role or a chat about work', note: 'For roles, introductions and longer conversations.' },
+  { label: 'VulnFox', href: LINKS.vulnfox, for: 'Company work', note: 'For work with the whole VulnFox team.' },
+  { label: 'GitHub', href: LINKS.github, for: 'Code', note: 'Issues and questions about my open source repos.' },
 ];
 ---
-<Base title="Contact" description="How to reach Habib Ahmed: Upwork for hiring, LinkedIn, GitHub and VulnFox.">
+<Base title="Contact" description="How to reach Habib Ahmed: Upwork for hiring, LinkedIn, VulnFox and GitHub.">
   <PageHero title="Get in touch" lead="Send me what's broken or what you want built. I usually reply within 4 hours, Pakistan time (UTC+5).">
     <Mascot slot="aside" size={96} pose="wave" alt="Felt puppet Habib waving" />
   </PageHero>
   <section aria-label="Ways to reach me">
-    <div class="wrap">
-      <ul class="list">
+    <div class="wrap split">
+      <ol class="ways">
         {WAYS.map((w) => (
-          <li><div><h2 class="h3"><a href={w.href} rel="me">{w.label}</a></h2><p class="muted">{w.note}</p></div><span class="label when">{w.href.replace('https://', '').replace('www.', '')}</span></li>
+          <li><div><span class="for">{w.for}</span><h2><a href={w.href} rel="me">{w.label}</a></h2><p>{w.note}</p></div></li>
         ))}
-      </ul>
-      <p class="note">When you write, tell me what you're running, what you expected and what happened instead. A log line or a screenshot saves us both a round trip.</p>
+      </ol>
+      <div class="box">
+        <h2>What helps me answer fast</h2>
+        <ol class="checklist">
+          <li>What you're running, like the OS, the provider and what sits in front of it.</li>
+          <li>What you expected to happen.</li>
+          <li>What happened instead.</li>
+          <li>A log line or a screenshot of the error.</li>
+        </ol>
+        <p class="note">Leave passwords and keys out of the first message. If I need access, we'll set it up properly.</p>
+      </div>
     </div>
   </section>
 </Base>

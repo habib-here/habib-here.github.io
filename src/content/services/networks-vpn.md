@@ -4,5 +4,10 @@ summary: WireGuard site-to-site and remote access, tunnels out of awkward networ
 order: 1
 tools: [WireGuard, Headscale, pfSense, OpenWrt, nftables, SOCKS5, Split DNS, SSH certificates]
 proof: [meshgate, wg-ztna-control-plane, forgeline]
+work: [wireguard-socks5, dual-wan]
+deliverables:
+  - "WireGuard configs for each site or person, with the firewall rules that go with them"
+  - "An access policy written down in one place, with the deny cases tested"
+  - "A short runbook: how to add someone, remove someone and check it worked"
 ---
 Good fits: a VPN box that keeps falling over, offices and clouds that need to reach each other without open ports, a router that needs to tunnel out, or offboarding that currently means hoping someone deleted a file.
