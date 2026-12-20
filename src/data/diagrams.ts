@@ -262,7 +262,7 @@ export const PROJECT_DIAGRAMS: Record<string, Diagram> = {
       { from: 'mk', to: 't', kind: 'accent' },
       { from: 't', to: 'a', kind: 'accent' },
     ],
-    caption: 'Design of a project still in progress. Results go here once they are measured.',
+    caption: 'Design of a project still in progress.',
   },
   securegrant: {
     title: 'SecureGrant: the server stores ciphertext and the browser decrypts.',

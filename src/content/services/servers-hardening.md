@@ -10,5 +10,6 @@ deliverables:
   - "The origin locked so web traffic only comes through Cloudflare"
   - "Written notes of every change, so the next person can follow it"
 short: "server work"
+ask: "Send me the provider, the OS and what sits in front of the server, plus the error you see."
 ---
 Good fits: a new server that needs setting up properly, an app that's slow or timing out behind a proxy, an origin that's reachable when it shouldn't be, or moving off an expensive platform without making things fragile.

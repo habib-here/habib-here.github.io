@@ -11,5 +11,6 @@ deliverables:
   - "A plain reading of your DMARC reports, and what to change next"
 short: "email work"
 scope: "Deliverability depends partly on your sending habits and list quality, which stay with you. No one can promise the inbox."
+ask: "Send me your sending domain and every service that sends mail as it."
 ---
 Good fits: mail going to spam, a store whose order emails don't arrive, a DMARC report you can't read, or a domain that's being spoofed.

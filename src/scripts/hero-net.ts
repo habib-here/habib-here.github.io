@@ -293,12 +293,42 @@ if (hero && canvas && ctx) {
   }
 
   // Service hub: a box on a small base plate, so hubs read as stations.
-  function hub(p: Pt, colour: string, width = 1.3) {
+  // A service hub: the same base plate for all five, and one line symbol each,
+  // so the services read apart without colour.
+  function hub(p: Pt, colour: string, key = '', width = 1.3) {
     const w = 13, h = 6.5;
-    ctx!.globalAlpha = 0.9; ctx!.strokeStyle = colour; ctx!.lineWidth = 1; ctx!.setLineDash([]);
-    ctx!.beginPath(); ctx!.moveTo(p.x - w, p.y + 4); ctx!.lineTo(p.x, p.y + 4 - h); ctx!.lineTo(p.x + w, p.y + 4); ctx!.lineTo(p.x, p.y + 4 + h); ctx!.closePath(); ctx!.stroke();
-    ctx!.lineWidth = width;
-    cube(p.x, p.y, 7.5, 0.785, 1, colour);
+    const c = ctx!;
+    c.globalAlpha = 0.9; c.strokeStyle = colour; c.lineWidth = 1; c.setLineDash([]);
+    c.beginPath(); c.moveTo(p.x - w, p.y + 4); c.lineTo(p.x, p.y + 4 - h); c.lineTo(p.x + w, p.y + 4); c.lineTo(p.x, p.y + 4 + h); c.closePath(); c.stroke();
+    const x = p.x, y = p.y - 4;
+    // A paper tile so the lines behind never run through the symbol.
+    c.globalAlpha = 1; c.fillStyle = col.paper; c.lineWidth = width; c.lineJoin = 'round'; c.lineCap = 'round';
+    c.beginPath(); c.rect(x - 9, y - 9, 18, 18); c.fill(); c.stroke();
+    c.beginPath();
+    switch (key) {
+      case 'vpn': // padlock
+        c.rect(x - 4.5, y - 1, 9, 6.5);
+        c.moveTo(x - 2.8, y - 1); c.lineTo(x - 2.8, y - 3.2); c.arc(x, y - 3.2, 2.8, Math.PI, 0); c.lineTo(x + 2.8, y - 1);
+        break;
+      case 'edge': // shield
+        c.moveTo(x, y - 6); c.lineTo(x + 5, y - 4); c.lineTo(x + 5, y); c.quadraticCurveTo(x + 5, y + 4.5, x, y + 6.5); c.quadraticCurveTo(x - 5, y + 4.5, x - 5, y); c.lineTo(x - 5, y - 4); c.closePath();
+        break;
+      case 'failover': // two servers and a switch-over arrow
+        c.rect(x - 5.5, y - 5.5, 7, 4); c.rect(x - 5.5, y + 1.5, 7, 4);
+        c.moveTo(x + 2.5, y - 3.5); c.quadraticCurveTo(x + 6, y - 3.5, x + 6, y); c.quadraticCurveTo(x + 6, y + 3.5, x + 2.5, y + 3.5);
+        c.moveTo(x + 4.3, y + 2); c.lineTo(x + 2.5, y + 3.5); c.lineTo(x + 4.3, y + 5);
+        break;
+      case 'mail': // envelope
+        c.rect(x - 5.5, y - 4, 11, 8); c.moveTo(x - 5.5, y - 4); c.lineTo(x, y + 0.5); c.lineTo(x + 5.5, y - 4);
+        break;
+      case 'review': // magnifier
+        c.arc(x - 1, y - 1, 3.8, 0, Math.PI * 2); c.moveTo(x + 1.8, y + 1.8); c.lineTo(x + 5.5, y + 5.5);
+        break;
+      default:
+        c.rect(x - 4, y - 4, 8, 8);
+    }
+    c.stroke();
+    c.lineCap = 'butt'; c.lineJoin = 'miter';
   }
 
   // One short, once-a-visit hint that the services can be explored.
@@ -311,7 +341,7 @@ if (hero && canvas && ctx) {
       const a = anchors.find((x) => x.dataset.s === key);
       const on = u > 0 && u < 0.5;
       a?.classList.toggle('cue', on);
-      if (on) hub(svc[key], col.accent);
+      if (on) hub(svc[key], col.accent, key);
     });
     if (t > keys.length * 0.18 + 0.6) { cue = null; anchors.forEach((a) => a.classList.remove('cue')); }
   }
@@ -360,7 +390,7 @@ if (hero && canvas && ctx) {
     }
 
     // Service hubs: larger, on a base plate, accent when active.
-    Object.entries(svc).forEach(([key, p]) => hub(p, active?.key === key ? col.accent : col.ink));
+    Object.entries(svc).forEach(([key, p]) => hub(p, active?.key === key ? col.accent : col.ink, key));
     drawActive(now);
     drawCue(now);
     ctx!.globalAlpha = 1;

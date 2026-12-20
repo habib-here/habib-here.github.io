@@ -39,7 +39,10 @@ const items = await Promise.all(all.map(async (s) => ({
             <div>
               {SERVICE_DIAGRAMS[s.id] && <Diagram d={SERVICE_DIAGRAMS[s.id]} id={`svc-${s.id}`} compact />}
               <p class="stackline muted" style="margin-top:16px">{s.data.tools.join(', ')}</p>
-              <p class="enquire"><a class="btn" href={LINKS.upwork} rel="me">Ask about {s.data.short ?? 'this'} on Upwork</a></p>
+              <div class="enquire">
+                {s.data.ask && <p class="ask">{s.data.ask}</p>}
+                <a class="btn" href={LINKS.upwork} rel="me">Ask about {s.data.short ?? 'this'} on Upwork</a>
+              </div>
             </div>
           </article>
         ))}

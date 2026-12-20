@@ -39,6 +39,7 @@ const work = defineCollection({
     title: z.string(),
     result: z.string(),
     order: z.number(),
+    summary: z.string(),
     problem: z.string().optional(),
     did: z.string().optional(),
     outcome: z.string().optional(),
@@ -72,6 +73,7 @@ const services = defineCollection({
     deliverables: z.array(z.string()).default([]),
     short: z.string().optional(),
     scope: z.string().optional(),
+    ask: z.string().optional(),
   }),
 });
 

@@ -4,7 +4,6 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Band from '../components/Band.astro';
 import { LINKS } from '../data/site';
 import { projects, work, posts, services, fmtDate } from '../data/content';
-import { render } from 'astro:content';
 
 // The five services, placed on the hero network. x and y are fractions of the
 // network area on wide screens; mx and my are the same on phones and tablets.
@@ -27,7 +26,6 @@ const featured = FEATURED.map((id) => all.find((p) => p.id === id)).filter((p) =
 const clientWork = (await work()).slice(0, 3);
 const latest = (await posts()).slice(0, 3);
 const svc = await services();
-const rendered = await Promise.all(clientWork.map((w) => render(w)));
 ---
 <Base>
   <div class="hero net-hero" data-net>
@@ -97,12 +95,16 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
         <a class="more" href="/projects/#client-work">All client work</a>
       </div>
       <ul class="rows">
-        {clientWork.map((w, i) => {
-          const Content = rendered[i].Content;
-          return (
-            <li><span class="num">{w.data.result}</span><div><h3>{w.data.page ? <a href={`/work/${w.id}/`}>{w.data.title}</a> : w.data.title}</h3><Content /></div></li>
-          );
-        })}
+        {clientWork.map((w) => (
+          <li>
+            <span class="num">{w.data.result}</span>
+            <div>
+              <h3>{w.data.page ? <a href={`/work/${w.id}/`}>{w.data.title}</a> : w.data.title}</h3>
+              <p class="summary">{w.data.summary}</p>
+              {w.data.page && <p><a class="more" href={`/work/${w.id}/`}>Read the case study<span class="sr-only">: {w.data.title}</span></a></p>}
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   </section>

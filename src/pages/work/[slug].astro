@@ -16,9 +16,9 @@ const { job } = Astro.props;
 const d = job.data;
 const { Content } = await render(job);
 const arch = CASE_DIAGRAMS[job.id];
-const jsonld = [{ '@type': 'CreativeWork', name: d.title, description: d.outcome ?? d.did, url: `${SITE.url}/work/${job.id}/`, author: { '@type': 'Person', name: SITE.name } }];
+const jsonld = [{ '@type': 'CreativeWork', name: d.title, description: d.summary, url: `${SITE.url}/work/${job.id}/`, author: { '@type': 'Person', name: SITE.name } }];
 ---
-<Base title={`${d.title}, client case study`} description={`${d.problem ?? ''} ${d.outcome ?? ''}`.trim().slice(0, 300)} type="article" jsonld={jsonld}>
+<Base title={`${d.title}, client case study`} description={d.summary} type="article" jsonld={jsonld}>
   <PageHero title={d.title} lead={d.outcome} crumbs={[{ href: '/projects/', label: 'Projects' }, { href: '/projects/#client-work', label: 'Client work' }]}>
     <dl class="meta">
       <dt class="label">Type</dt><dd>Client job, name and domain withheld</dd>
@@ -30,7 +30,7 @@ const jsonld = [{ '@type': 'CreativeWork', name: d.title, description: d.outcome
       <dl class="pio">
         {d.problem && <div><dt>Problem</dt><dd>{d.problem}</dd></div>}
         {d.did && <div><dt>Implementation</dt><dd>{d.did}</dd></div>}
-        <div><dt>Outcome</dt><dd>{d.outcome ?? 'Nothing was measured.'}</dd></div>
+        {d.outcome && <div><dt>Outcome</dt><dd>{d.outcome}</dd></div>}
       </dl>
       {d.figures.length > 0 && (
         <dl class="metrics case-figs">
@@ -44,11 +44,8 @@ const jsonld = [{ '@type': 'CreativeWork', name: d.title, description: d.outcome
         <div class="prose"><Content /></div>
         <aside class="aside">
           <div class="box">
-            <h2>Left out on purpose</h2>
-            <ul>
-              <li>The client's name, domain, server addresses and configuration.</li>
-              <li>A throughput figure that came up during the job. The load test runs behind it aren't on record with their error counts, so it isn't shown as a result.</li>
-            </ul>
+            <h2>Kept private</h2>
+            <p>The client's name, domain, server addresses and configuration.</p>
           </div>
         </aside>
       </div>

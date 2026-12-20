@@ -1,6 +1,6 @@
 // A three line summary for each project page, taken from that page's own text
 // and measured results. Where nothing was measured, the outcome says so.
-export const PIO: Record<string, { problem: string; implementation: string; outcome: string }> = {
+export const PIO: Record<string, { problem: string; implementation: string; outcome?: string }> = {
   meshgate: {
     problem: 'An office, AWS and OCI joined by an old IPsec tunnel, one shared OpenVPN profile and SSH keys copied onto laptops. Nobody could say who reached the database.',
     implementation: 'Headscale with WireGuard peer to peer, site routers that only dial out, one tested policy file that writes all three firewalls, and 8 hour SSH certificates from step-ca.',
@@ -59,12 +59,11 @@ export const PIO: Record<string, { problem: string; implementation: string; outc
   certus: {
     problem: 'Smart home devices are trusted once, when they join, and never checked again.',
     implementation: 'Behaviour scored with Isolation Forest and Markov chain models, with trust following that score over time.',
-    outcome: 'In progress. Results will go here once they are measured.',
+    outcome: 'In progress, being evaluated on a synthetic 12 user dataset and the CASAS Aruba dataset.',
   },
   securegrant: {
     problem: 'Sharing files without the server seeing them, and without access links that can be reused.',
     implementation: 'Encrypted storage, short lived signed grants that cannot be replayed, and a WASM client that decrypts in the browser.',
-    outcome: 'The code is public. No measured results on this page.',
   },
   streamfailoverr: {
     problem: 'An IPTV channel goes dark when its stream drops and nothing is lined up behind it.',
@@ -74,6 +73,5 @@ export const PIO: Record<string, { problem: string; implementation: string; outc
   'wg-ztna-control-plane': {
     problem: 'WireGuard run from a config file and a shared folder of keys, with no record of who changed what.',
     implementation: 'An API with TOTP sign in, a peer state machine, locked IP allocation, live sync with wg set and a hash chained audit log.',
-    outcome: 'The code is public. No measured results on this page.',
   },
 };

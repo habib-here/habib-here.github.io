@@ -10,5 +10,6 @@ deliverables:
   - "An access policy written down in one place, with the deny cases tested"
   - "A short runbook: how to add someone, remove someone and check it worked"
 short: "VPN and access work"
+ask: "Send me your sites or clouds, who needs to reach what, and what you run for VPN today."
 ---
 Good fits: a VPN box that keeps falling over, offices and clouds that need to reach each other without open ports, a router that needs to tunnel out, or offboarding that currently means hoping someone deleted a file.

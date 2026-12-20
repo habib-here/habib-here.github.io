@@ -11,5 +11,6 @@ deliverables:
   - "What I didn't check, said plainly"
 short: "a security review"
 scope: "Technical reviews only. No compliance paperwork, and no standalone penetration tests."
+ask: "Send me what's exposed, which cloud or servers are in scope, and any scanner output you have."
 ---
 Good fits: scanner reports nobody acts on, a server or cloud account set up by someone who has left, or a check before you launch.

@@ -46,7 +46,7 @@ const jsonld = [{
         <dl class="pio">
           <div><dt>Problem</dt><dd>{pio.problem}</dd></div>
           <div><dt>Implementation</dt><dd>{pio.implementation}</dd></div>
-          <div><dt>Outcome</dt><dd>{pio.outcome}</dd></div>
+          {pio.outcome && <div><dt>Outcome</dt><dd>{pio.outcome}</dd></div>}
         </dl>
       )}
       <Stats stats={d.stats} />

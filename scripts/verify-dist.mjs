@@ -83,6 +83,27 @@ for (const u of items) if (!u.startsWith(SITE) || !resolve(u.slice(SITE.length))
 for (const p of ['/favicon-32.png', '/favicon-64.png', '/img/apple-touch-icon.png', '/img/og.png', '/robots.txt', '/sitemap-index.xml', '/404.html']) if (!resolve(p)) say('site', `missing ${p}`);
 if (files.some((f) => rel(f).startsWith('preview-tweaks'))) say('site', 'preview-tweaks folder in build');
 
+// Listings must show a short summary, never a whole article: no article
+// headings inside a listing, and a word cap per item.
+const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+for (const file of ['index.html', 'projects/index.html']) {
+  const html = fs.readFileSync(path.join(DIST, file), 'utf8');
+  for (const m of html.matchAll(/<ul class="(rows|cases)"[^>]*>([\s\S]*?)<\/ul>/g)) {
+    if (/<h[2456][\s>]/.test(m[2])) say(file, `article heading inside the ${m[1]} listing`);
+    for (const li of m[2].split(/<li[\s>]/).slice(1)) {
+      const words = strip(li).split(' ').length;
+      if (words > (m[1] === "rows" ? 80 : 150)) say(file, `${m[1]} item has ${words} words: "${strip(li).slice(0, 60)}..."`);
+    }
+  }
+}
+// Each client job's listing summary stays between 35 and 50 words.
+const workDir = path.resolve('src/content/work');
+for (const f of fs.readdirSync(workDir).filter((x) => x.endsWith('.md'))) {
+  const sum = fs.readFileSync(path.join(workDir, f), 'utf8').match(/^summary: "(.*)"$/m)?.[1];
+  const n = sum ? sum.split(/\s+/).length : 0;
+  if (n < 35 || n > 50) say(`work/${f}`, `summary is ${n} words, needs 35 to 50`);
+}
+
 console.log(`Checked ${pages.length} pages, ${inSitemap.size} sitemap entries, ${items.length} RSS items.`);
 if (problems.length) { console.log(problems.join('\n')); process.exit(1); }
 console.log('No problems found.');

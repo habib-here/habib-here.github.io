@@ -10,5 +10,6 @@ deliverables:
   - "Alerts routed by severity, so only what needs action wakes you up"
   - "For Postgres: a failover you have watched happen, with the numbers written down"
 short: "monitoring work"
+ask: "Send me what you run and the last outage or noisy alert that bothered you."
 ---
 Good fits: no monitoring at all, monitoring so noisy everyone ignores it, backups nobody has tried to restore, or a database "HA setup" that has never actually failed over.

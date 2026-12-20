@@ -11,6 +11,7 @@ figures:
   - { value: "81/81", small: "local app checks healthy", label: "Across 27 logged incidents, checked directly on the server and bypassing Cloudflare" }
   - { value: "21 → 409 ms", small: "latency to Cloudflare", label: "Baseline against the worst spike, with jitter up to 81 ms and 0% end-to-end loss" }
   - { value: "9 / 17", small: "drops / re-registrations", label: "The tunnel lost its edge connection 9 times and registered again 17 times in one day" }
+summary: "A self-hosted Next.js site behind a Cloudflare Tunnel kept returning 520 and 522 errors. Incident logs showed the apps healthy every time and the trouble on the path to Cloudflare, so I moved the tunnel from HTTP/2 to QUIC. The client confirmed the errors stopped."
 ---
 Visitors kept getting Cloudflare origin errors (520, 522, 521 and 525) from a Next.js site the client hosted on their own server behind a Cloudflare Tunnel. The obvious suspect was the server.
 
