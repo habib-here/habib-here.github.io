@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Band from '../components/Band.astro';
+import Topology from '../components/Topology.astro';
 import { LINKS } from '../data/site';
 import { projects, work, posts, services, fmtDate } from '../data/content';
 import { render } from 'astro:content';
@@ -15,21 +16,25 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
 ---
 <Base>
   <div class="hero">
-    <div class="hero-fx" data-hero-fx aria-hidden="true"></div>
     <div class="wrap">
       <h1>Habib Ahmed</h1>
-      <p class="lead">I build and fix the network and server side of cloud setups.</p>
-      <p class="sub">WireGuard VPNs, firewalls, routing, monitoring, and hardened Linux servers running Docker behind Cloudflare. If traffic isn't going where it should, a server is exposed when it shouldn't be, or you only hear something broke when a customer emails, that's my lane.</p>
-      <div class="actions">
-        <a class="btn solid" href={LINKS.upwork} rel="me">Hire me on Upwork</a>
-        <a class="btn" href="/projects/">See the projects</a>
+      <div class="hero-body">
+        <div>
+          <p class="lead">I build and fix the network and server side of cloud setups.</p>
+          <p class="sub">WireGuard VPNs, firewalls, routing, monitoring, and hardened Linux servers running Docker behind Cloudflare. If traffic isn't going where it should, a server is exposed when it shouldn't be, or you only hear something broke when a customer emails, that's my lane.</p>
+          <div class="actions">
+            <a class="btn solid" href={LINKS.upwork} rel="me">Hire me on Upwork</a>
+            <a class="btn" href="/projects/">See the projects</a>
+          </div>
+          <ul class="facts">
+            <li><span class="label muted">Role</span><br>Cloud and network security engineer</li>
+            <li><span class="label muted">Company</span><br>Co-founder, <a href={LINKS.vulnfox}>VulnFox</a></li>
+            <li><span class="label muted">Based in</span><br>Pakistan, UTC+5</li>
+            <li><span class="label muted">Replies</span><br>Usually within 4 hours</li>
+          </ul>
+        </div>
+        <Topology />
       </div>
-      <ul class="facts">
-        <li><span class="label muted">Role</span><br>Cloud and network security engineer</li>
-        <li><span class="label muted">Company</span><br>Co-founder, <a href={LINKS.vulnfox}>VulnFox</a></li>
-        <li><span class="label muted">Based in</span><br>Pakistan, UTC+5</li>
-        <li><span class="label muted">Replies</span><br>Usually within 4 hours</li>
-      </ul>
     </div>
   </div>
 
@@ -99,5 +104,5 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
   <Band />
 </Base>
 <script>
-  import '../scripts/hero-fx';
+  import '../scripts/topology';
 </script>

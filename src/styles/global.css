@@ -71,8 +71,6 @@ code { font: 500 .9em var(--mono); background: var(--tint-1); padding: 1px 5px; 
 
 /* Hero */
 .hero { position: relative; overflow: hidden; padding: clamp(56px, 10vw, 128px) 0 clamp(48px, 8vw, 96px); border-bottom: 1px solid var(--lines); }
-.hero-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.hero-fx canvas { display: block; }
 .hero > .wrap { position: relative; z-index: 1; }
 .hero-panel { display: inline-block; max-width: 100%; }
 .page-hero { padding: clamp(48px, 8vw, 96px) 0 clamp(36px, 6vw, 64px); border-bottom: 1px solid var(--lines); }
@@ -228,7 +226,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0
 
 
 @media print {
-  .bar, .skip, .hero-fx, video, .band { display: none; }
+  .bar, .skip, video, .band, .topo-keys, .topo-cap { display: none; }
   body { background: #fff; color: #000; }
 }
 
@@ -267,3 +265,144 @@ section h2 { margin-top: 0; }
 .portrait { margin: 0 0 40px; max-width: 280px; }
 .portrait img { display: block; width: 100%; height: auto; border: 1px solid var(--lines); }
 .portrait figcaption { margin-top: 8px; color: var(--text-2); font-size: .9rem; }
+
+/* Homepage network map. Fine wireframe, one ochre accent, still until used. */
+.hero-top h1 { margin-bottom: 20px; }
+.hero-body { display: grid; grid-template-columns: 1fr; gap: 40px 56px; align-items: start; }
+@media (min-width: 1040px) { .hero-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+.topo { margin: 0; }
+.topo-map { display: block; width: 100%; height: auto; overflow: visible; }
+.topo .wire { stroke: var(--lines); stroke-width: 1; fill: none; transition: stroke .2s; }
+.topo .tube { stroke: var(--lines); stroke-width: 7; stroke-linecap: round; fill: none; opacity: 0; transition: opacity .2s; }
+.topo .link.tunnel .wire { stroke-dasharray: .02 .015; }
+.topo .link.blocked .wire { stroke-dasharray: .015 .02; opacity: 0; transition: opacity .2s; }
+.topo .node polygon { stroke: var(--text-2); stroke-width: .8; stroke-linejoin: round; transition: stroke .2s, fill .2s; }
+.topo .f-top { fill: var(--paper); }
+.topo .f-left { fill: var(--tint-1); }
+.topo .f-right { fill: var(--tint-2); }
+.topo .slot { stroke: var(--text-2); stroke-width: .8; }
+.topo .nlabel { font: 500 11px var(--sans); fill: var(--text-2); stroke: var(--paper); stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
+.topo .mark { opacity: 0; transition: opacity .2s; }
+.topo .mark text { font: 600 11px var(--sans); fill: var(--accent-ink); stroke: var(--paper); stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
+.topo .mark path { stroke: var(--accent); stroke-width: 2; fill: none; }
+.topo .route { fill: none; stroke: none; }
+.topo .packet { fill: var(--accent); }
+.topo-keys { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+.topo-keys li { border-bottom: 1px solid var(--lines); }
+.topo-keys a { display: block; padding: 11px 0; font-weight: 600; text-decoration: none; }
+.topo-keys a:hover, .topo-keys a[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.topo-cap { margin-top: 12px; color: var(--text-2); min-height: 3em; max-width: 52ch; }
+.topo .node.is-down polygon { stroke-dasharray: 3 3; fill: var(--paper); }
+.topo .node.is-down .nlabel { fill: var(--accent-ink); }
+@media (max-width: 1039px) { .topo-map { max-width: 560px; } }
+@media print { .topo .packets { display: none; } }
+
+.topo[data-active="vpn"] [data-node="user"] polygon,
+.topo[data-active="vpn"] [data-node="gw"] polygon,
+.topo:not([data-active]):has([data-s="vpn"]:hover) [data-node="user"] polygon,
+.topo:not([data-active]):has([data-s="vpn"]:hover) [data-node="gw"] polygon,
+.topo:not([data-active]):has([data-s="vpn"]:focus-visible) [data-node="user"] polygon,
+.topo:not([data-active]):has([data-s="vpn"]:focus-visible) [data-node="gw"] polygon { stroke: var(--accent); stroke-width: 1.2; }
+.topo[data-active="vpn"] [data-label="user"],
+.topo[data-active="vpn"] [data-label="gw"],
+.topo:not([data-active]):has([data-s="vpn"]:hover) [data-label="user"],
+.topo:not([data-active]):has([data-s="vpn"]:hover) [data-label="gw"],
+.topo:not([data-active]):has([data-s="vpn"]:focus-visible) [data-label="user"],
+.topo:not([data-active]):has([data-s="vpn"]:focus-visible) [data-label="gw"] { fill: var(--ink); }
+.topo[data-active="vpn"] [data-link="user-gw"] .wire,
+.topo:not([data-active]):has([data-s="vpn"]:hover) [data-link="user-gw"] .wire,
+.topo:not([data-active]):has([data-s="vpn"]:focus-visible) [data-link="user-gw"] .wire { stroke: var(--accent); stroke-width: 1.6; opacity: 1; }
+.topo[data-active="vpn"] .m-key,
+.topo:not([data-active]):has([data-s="vpn"]:hover) .m-key,
+.topo:not([data-active]):has([data-s="vpn"]:focus-visible) .m-key { opacity: 1; }
+.topo[data-active="vpn"] [data-link="user-gw"] .tube,
+.topo:not([data-active]):has([data-s="vpn"]:hover) [data-link="user-gw"] .tube,
+.topo:not([data-active]):has([data-s="vpn"]:focus-visible) [data-link="user-gw"] .tube { opacity: .35; stroke: var(--accent-tint); }
+.topo[data-active="edge"] [data-node="edge"] polygon,
+.topo[data-active="edge"] [data-node="app1"] polygon,
+.topo:not([data-active]):has([data-s="edge"]:hover) [data-node="edge"] polygon,
+.topo:not([data-active]):has([data-s="edge"]:hover) [data-node="app1"] polygon,
+.topo:not([data-active]):has([data-s="edge"]:focus-visible) [data-node="edge"] polygon,
+.topo:not([data-active]):has([data-s="edge"]:focus-visible) [data-node="app1"] polygon { stroke: var(--accent); stroke-width: 1.2; }
+.topo[data-active="edge"] [data-label="edge"],
+.topo[data-active="edge"] [data-label="app1"],
+.topo:not([data-active]):has([data-s="edge"]:hover) [data-label="edge"],
+.topo:not([data-active]):has([data-s="edge"]:hover) [data-label="app1"],
+.topo:not([data-active]):has([data-s="edge"]:focus-visible) [data-label="edge"],
+.topo:not([data-active]):has([data-s="edge"]:focus-visible) [data-label="app1"] { fill: var(--ink); }
+.topo[data-active="edge"] [data-link="net-edge"] .wire,
+.topo[data-active="edge"] [data-link="edge-gw"] .wire,
+.topo[data-active="edge"] [data-link="gw-app1"] .wire,
+.topo[data-active="edge"] [data-link="net-app1"] .wire,
+.topo:not([data-active]):has([data-s="edge"]:hover) [data-link="net-edge"] .wire,
+.topo:not([data-active]):has([data-s="edge"]:hover) [data-link="edge-gw"] .wire,
+.topo:not([data-active]):has([data-s="edge"]:hover) [data-link="gw-app1"] .wire,
+.topo:not([data-active]):has([data-s="edge"]:hover) [data-link="net-app1"] .wire,
+.topo:not([data-active]):has([data-s="edge"]:focus-visible) [data-link="net-edge"] .wire,
+.topo:not([data-active]):has([data-s="edge"]:focus-visible) [data-link="edge-gw"] .wire,
+.topo:not([data-active]):has([data-s="edge"]:focus-visible) [data-link="gw-app1"] .wire,
+.topo:not([data-active]):has([data-s="edge"]:focus-visible) [data-link="net-app1"] .wire { stroke: var(--accent); stroke-width: 1.6; opacity: 1; }
+.topo[data-active="edge"] .m-blocked,
+.topo:not([data-active]):has([data-s="edge"]:hover) .m-blocked,
+.topo:not([data-active]):has([data-s="edge"]:focus-visible) .m-blocked { opacity: 1; }
+.topo[data-active="edge"] [data-link="net-app1"] .wire,
+.topo:not([data-active]):has([data-s="edge"]:hover) [data-link="net-app1"] .wire,
+.topo:not([data-active]):has([data-s="edge"]:focus-visible) [data-link="net-app1"] .wire { stroke: var(--accent); stroke-width: 1; }
+.topo[data-active="failover"] [data-node="app2"] polygon,
+.topo[data-active="failover"] [data-node="mon"] polygon,
+.topo:not([data-active]):has([data-s="failover"]:hover) [data-node="app2"] polygon,
+.topo:not([data-active]):has([data-s="failover"]:hover) [data-node="mon"] polygon,
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) [data-node="app2"] polygon,
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) [data-node="mon"] polygon { stroke: var(--accent); stroke-width: 1.2; }
+.topo[data-active="failover"] [data-label="app2"],
+.topo[data-active="failover"] [data-label="mon"],
+.topo:not([data-active]):has([data-s="failover"]:hover) [data-label="app2"],
+.topo:not([data-active]):has([data-s="failover"]:hover) [data-label="mon"],
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) [data-label="app2"],
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) [data-label="mon"] { fill: var(--ink); }
+.topo[data-active="failover"] [data-link="mon-app1"] .wire,
+.topo[data-active="failover"] [data-link="mon-app2"] .wire,
+.topo[data-active="failover"] [data-link="edge-gw"] .wire,
+.topo[data-active="failover"] [data-link="gw-app2"] .wire,
+.topo[data-active="failover"] [data-link="net-edge"] .wire,
+.topo:not([data-active]):has([data-s="failover"]:hover) [data-link="mon-app1"] .wire,
+.topo:not([data-active]):has([data-s="failover"]:hover) [data-link="mon-app2"] .wire,
+.topo:not([data-active]):has([data-s="failover"]:hover) [data-link="edge-gw"] .wire,
+.topo:not([data-active]):has([data-s="failover"]:hover) [data-link="gw-app2"] .wire,
+.topo:not([data-active]):has([data-s="failover"]:hover) [data-link="net-edge"] .wire,
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) [data-link="mon-app1"] .wire,
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) [data-link="mon-app2"] .wire,
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) [data-link="edge-gw"] .wire,
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) [data-link="gw-app2"] .wire,
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) [data-link="net-edge"] .wire { stroke: var(--accent); stroke-width: 1.6; opacity: 1; }
+.topo[data-active="failover"] .m-down,
+.topo:not([data-active]):has([data-s="failover"]:hover) .m-down,
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) .m-down { opacity: 1; }
+.topo[data-active="failover"] [data-node="app1"] polygon,
+.topo:not([data-active]):has([data-s="failover"]:hover) [data-node="app1"] polygon,
+.topo:not([data-active]):has([data-s="failover"]:focus-visible) [data-node="app1"] polygon { stroke-dasharray: 3 3; stroke: var(--accent); }
+.topo[data-active="mail"] [data-node="mail"] polygon,
+.topo:not([data-active]):has([data-s="mail"]:hover) [data-node="mail"] polygon,
+.topo:not([data-active]):has([data-s="mail"]:focus-visible) [data-node="mail"] polygon { stroke: var(--accent); stroke-width: 1.2; }
+.topo[data-active="mail"] [data-label="mail"],
+.topo:not([data-active]):has([data-s="mail"]:hover) [data-label="mail"],
+.topo:not([data-active]):has([data-s="mail"]:focus-visible) [data-label="mail"] { fill: var(--ink); }
+.topo[data-active="mail"] [data-link="mail-net"] .wire,
+.topo:not([data-active]):has([data-s="mail"]:hover) [data-link="mail-net"] .wire,
+.topo:not([data-active]):has([data-s="mail"]:focus-visible) [data-link="mail-net"] .wire { stroke: var(--accent); stroke-width: 1.6; opacity: 1; }
+.topo[data-active="mail"] .m-auth,
+.topo:not([data-active]):has([data-s="mail"]:hover) .m-auth,
+.topo:not([data-active]):has([data-s="mail"]:focus-visible) .m-auth { opacity: 1; }
+.topo[data-active="review"] [data-node="stage"] polygon,
+.topo:not([data-active]):has([data-s="review"]:hover) [data-node="stage"] polygon,
+.topo:not([data-active]):has([data-s="review"]:focus-visible) [data-node="stage"] polygon { stroke: var(--accent); stroke-width: 1.2; }
+.topo[data-active="review"] [data-label="stage"],
+.topo:not([data-active]):has([data-s="review"]:hover) [data-label="stage"],
+.topo:not([data-active]):has([data-s="review"]:focus-visible) [data-label="stage"] { fill: var(--ink); }
+.topo[data-active="review"] [data-link="stage-net"] .wire,
+.topo:not([data-active]):has([data-s="review"]:hover) [data-link="stage-net"] .wire,
+.topo:not([data-active]):has([data-s="review"]:focus-visible) [data-link="stage-net"] .wire { stroke: var(--accent); stroke-width: 1.6; opacity: 1; }
+.topo[data-active="review"] .m-found,
+.topo:not([data-active]):has([data-s="review"]:hover) .m-found,
+.topo:not([data-active]):has([data-s="review"]:focus-visible) .m-found { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .topo .wire, .topo .tube, .topo .mark, .topo .node polygon { transition: none; } .topo .packets { display: none; } }

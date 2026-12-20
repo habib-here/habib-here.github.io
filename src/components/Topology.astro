@@ -1,0 +1,124 @@
+---
+// The homepage map: a small isometric network, drawn as fine wireframe.
+// Each service is a behaviour on it. Nothing moves until a service is
+// hovered, focused or tapped. Without JS the highlight still works through
+// :hover and :focus-visible; with reduced motion it shows the end state only.
+const S = 30; // one floor unit in px
+const C = Math.cos(Math.PI / 6), N = Math.sin(Math.PI / 6);
+const iso = (x: number, y: number, z = 0) => [(x - y) * C * S, (x + y) * N * S - z * S] as const;
+const pt = (p: readonly [number, number]) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+
+type Node = { id: string; label: string; x: number; y: number; w: number; d: number; h: number; slots?: number; lx?: number; ly?: number };
+const NODES: Node[] = [
+  { id: 'net', label: 'Internet', x: 0, y: 1.2, w: 1.8, d: 1.8, h: 0.08 },
+  { id: 'stage', label: 'Old staging box', x: 0, y: -2, w: 0.9, d: 0.9, h: 0.7, slots: 1 },
+  { id: 'edge', label: 'Cloudflare', x: 3.6, y: 0.8, w: 1.1, d: 1.1, h: 0.45 },
+  { id: 'gw', label: 'Gateway', x: 3.6, y: 4.2, w: 1.1, d: 1.1, h: 0.8, slots: 2 },
+  { id: 'app1', label: 'App 1', x: 7, y: 1.6, w: 1, d: 1, h: 1.4, slots: 3 },
+  { id: 'app2', label: 'App 2', x: 7, y: 4.6, w: 1, d: 1, h: 1.4, slots: 3 },
+  { id: 'mon', label: 'Monitoring', x: 10, y: 3, w: 0.9, d: 0.9, h: 0.9, slots: 1 },
+  { id: 'mail', label: 'Mail server', x: 0.4, y: 5, w: 0.9, d: 0.9, h: 0.9, slots: 2 },
+  { id: 'user', label: 'Remote laptop', x: 4, y: 8.2, w: 0.9, d: 0.6, h: 0.12 },
+];
+const byId = Object.fromEntries(NODES.map((n) => [n.id, n]));
+const centre = (id: string) => { const n = byId[id]; return [n.x + n.w / 2, n.y + n.d / 2] as const; };
+
+type Link = { id: string; a: string; b: string; kind?: 'tunnel' | 'blocked' };
+const LINKS: Link[] = [
+  { id: 'net-edge', a: 'net', b: 'edge' },
+  { id: 'edge-gw', a: 'edge', b: 'gw' },
+  { id: 'gw-app1', a: 'gw', b: 'app1' },
+  { id: 'gw-app2', a: 'gw', b: 'app2' },
+  { id: 'mon-app1', a: 'mon', b: 'app1' },
+  { id: 'mon-app2', a: 'mon', b: 'app2' },
+  { id: 'user-gw', a: 'user', b: 'gw', kind: 'tunnel' },
+  { id: 'mail-gw', a: 'mail', b: 'gw' },
+  { id: 'mail-net', a: 'mail', b: 'net' },
+  { id: 'stage-net', a: 'stage', b: 'net' },
+  { id: 'net-app1', a: 'net', b: 'app1', kind: 'blocked' },
+];
+const seg = (l: Link) => { const [ax, ay] = centre(l.a), [bx, by] = centre(l.b); return [iso(ax, ay), iso(bx, by)] as const; };
+
+// Which parts each service lights up, and the routes its packets take.
+const SERVICES = [
+  { key: 'vpn', id: 'networks-vpn', name: 'VPN and zero trust', nodes: ['user', 'gw'], links: ['user-gw'], routes: [['user', 'gw']],
+    says: 'A WireGuard tunnel comes up from the laptop to the gateway, and the key is checked before anything passes.' },
+  { key: 'edge', id: 'servers-hardening', name: 'Linux, Docker and Cloudflare', nodes: ['edge', 'app1'], links: ['net-edge', 'edge-gw', 'gw-app1', 'net-app1'], routes: [['net', 'edge', 'gw', 'app1']],
+    says: 'Traffic reaches the app through Cloudflare only. A direct hit on the origin is dropped.' },
+  { key: 'failover', id: 'monitoring-reliability', name: 'Monitoring and failover', nodes: ['app1', 'app2', 'mon'], links: ['mon-app1', 'mon-app2', 'edge-gw', 'gw-app2', 'net-edge'], routes: [['net', 'edge', 'gw', 'app2']],
+    says: 'App 1 stops answering. Monitoring notices, and traffic moves to App 2.' },
+  { key: 'mail', id: 'email-deliverability', name: 'Email deliverability', nodes: ['mail'], links: ['mail-net'], routes: [['mail', 'net']],
+    says: 'Mail leaves signed. SPF, DKIM and DMARC all pass, so it lands in the inbox.' },
+  { key: 'review', id: 'security-review', name: 'Security reviews', nodes: ['stage', 'gw'], links: ['stage-net'], routes: [],
+    says: 'A forgotten staging box is open to the internet. It gets flagged with the fix written out.' },
+] as const;
+
+const routePts = (r: readonly string[]) => r.map((id) => pt(iso(...centre(id)))).join(' ');
+
+// Painter's order: back to front.
+const drawn = [...NODES].sort((p, q) => (p.x + p.y + p.w + p.d) - (q.x + q.y + q.w + q.d));
+const box = (n: Node) => {
+  const { x, y, w, d, h } = n;
+  const top = [iso(x, y, h), iso(x + w, y, h), iso(x + w, y + d, h), iso(x, y + d, h)];
+  const right = [iso(x + w, y, 0), iso(x + w, y + d, 0), iso(x + w, y + d, h), iso(x + w, y, h)];
+  const left = [iso(x, y + d, 0), iso(x + w, y + d, 0), iso(x + w, y + d, h), iso(x, y + d, h)];
+  const slots = Array.from({ length: n.slots ?? 0 }, (_, i) => {
+    const z = h * (i + 1) / ((n.slots ?? 0) + 1);
+    return [iso(x + w, y + d * 0.2, z), iso(x + w, y + d * 0.8, z)];
+  });
+  const label = iso(x + w / 2, y + d / 2, h);
+  return { top: top.map(pt).join(' '), right: right.map(pt).join(' '), left: left.map(pt).join(' '), slots, label };
+};
+
+const all = [...NODES.flatMap((n) => [iso(n.x, n.y, n.h), iso(n.x + n.w, n.y + n.d, 0), iso(n.x + n.w, n.y, 0), iso(n.x, n.y + n.d, 0)])];
+const pad = 34;
+const minX = Math.min(...all.map((p) => p[0])) - pad, maxX = Math.max(...all.map((p) => p[0])) + pad;
+const minY = Math.min(...all.map((p) => p[1])) - pad, maxY = Math.max(...all.map((p) => p[1])) + 14;
+const vb = `${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}`;
+const blockedMid = (() => { const [a, b] = seg(LINKS.find((l) => l.kind === 'blocked')!); return [(a[0] * 0.35 + b[0] * 0.65), (a[1] * 0.35 + b[1] * 0.65)]; })();
+const stageTop = iso(byId.stage.x + byId.stage.w / 2, byId.stage.y + byId.stage.d / 2, byId.stage.h);
+const mailFoot = iso(byId.mail.x + byId.mail.w, byId.mail.y + byId.mail.d, 0);
+const mailTop = iso(byId.mail.x + byId.mail.w / 2, byId.mail.y + byId.mail.d / 2, byId.mail.h);
+const tunMid = (() => { const [a, b] = seg(LINKS.find((l) => l.id === 'user-gw')!); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; })();
+const app1Top = iso(byId.app1.x + byId.app1.w / 2, byId.app1.y + byId.app1.d / 2, byId.app1.h);
+---
+<figure class="topo" data-topo aria-labelledby="topo-cap">
+  <svg class="topo-map" viewBox={vb} role="img" aria-label="Network map: internet, Cloudflare, gateway, two app servers, monitoring, mail server, a remote laptop and an old staging box">
+    <g class="links">
+      {LINKS.map((l) => { const [a, b] = seg(l); return (
+        <g class={`link ${l.kind ?? ''}`} data-link={l.id}>
+          {l.kind === 'tunnel' && <line class="tube" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} />}
+          <line class="wire" x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} pathLength="1" />
+        </g>
+      ); })}
+    </g>
+    <g class="nodes">
+      {drawn.map((n) => { const b = box(n); return (
+        <g class="node" data-node={n.id}>
+          <polygon class="f-left" points={b.left} />
+          <polygon class="f-right" points={b.right} />
+          <polygon class="f-top" points={b.top} />
+          {b.slots.map((s) => <line class="slot" x1={s[0][0]} y1={s[0][1]} x2={s[1][0]} y2={s[1][1]} />)}
+        </g>
+      ); })}
+    </g>
+    <g class="labels">
+      {drawn.map((n) => { const b = box(n); return <text class="nlabel" data-label={n.id} x={b.label[0]} y={b.label[1] - 10} text-anchor="middle">{n.label}</text>; })}
+    </g>
+    <g class="marks" aria-hidden="true">
+      <g class="mark m-blocked"><path d={`M${blockedMid[0] - 5},${blockedMid[1] - 5}l10,10m0,-10l-10,10`} /></g>
+      <g class="mark m-down"><text x={app1Top[0]} y={app1Top[1] - 24} text-anchor="middle">No response</text></g>
+      <g class="mark m-auth"><text x={mailTop[0]} y={mailFoot[1] + 16} text-anchor="middle">SPF, DKIM, DMARC pass</text></g>
+      <g class="mark m-key"><text x={tunMid[0] + 12} y={tunMid[1] + 4}>Key checked</text></g>
+      <g class="mark m-found"><text x={stageTop[0]} y={stageTop[1] - 24} text-anchor="middle">Open to the internet</text></g>
+    </g>
+    <g class="packets" data-packets=""></g>
+    {SERVICES.map((s) => s.routes.map((r) => <polyline class="route" data-route={s.key} points={routePts(r)} />))}
+  </svg>
+  <ul class="topo-keys">
+    {SERVICES.map((s) => (
+      <li><a href={`/services/#${s.id}`} data-s={s.key} data-says={s.says}>{s.name}</a></li>
+    ))}
+  </ul>
+  <figcaption id="topo-cap" class="topo-cap" aria-live="polite">Point at a service, or tap it, to see what it does on the map.</figcaption>
+</figure>
