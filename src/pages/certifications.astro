@@ -3,45 +3,39 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Band from '../components/Band.astro';
 import { CERTS } from '../data/site';
-const main = CERTS.filter((c) => !c.supplementary);
-const extra = CERTS.filter((c) => c.supplementary);
+const GROUPS = [
+  { key: 'main', title: '', note: '' },
+  { key: 'training', title: 'Training badges', note: 'AWS Academy course badges. These are training, not AWS certifications.' },
+  { key: 'supplementary', title: 'Supplementary', note: 'Security testing credentials, earned alongside my degree. My paid work is cloud and network infrastructure.' },
+] as const;
 const anyMissing = CERTS.some((c) => !c.verify && !c.pending);
 ---
-<Base title="Certifications" description="Habib Ahmed's degree and certifications: BS Computer Science in cyber security at FAST-NUCES (in progress), OCI Foundations Associate, and CJMAP 2.0.">
-  <PageHero title="Degree and certifications" lead="What I've studied and passed, and who issued it. The projects show what I can do with it." />
+<Base title="Certifications" description="Habib Ahmed's degree and credentials: BS Computer Science in cyber security at FAST-NUCES (in progress), OCI Foundations Associate, CS50 Python, AWS Academy training badges, CJMAP 2.0 and Cisco Ethical Hacker.">
+  <PageHero title="Degree and certifications" lead="What I've studied and passed, who issued it, and where to check it. The projects show what I can do with it." />
   <section aria-label="Degree and certifications">
     <div class="wrap">
-      <ul class="certs">
-        {main.map((c) => (
-          <li class="cert">
-            <div><h2>{c.name}</h2>{c.note && <p class="muted">{c.note}</p>}</div>
-            <dl>
-              {c.issuer && <><dt>Issuer</dt><dd>{c.issuer}</dd></>}
-              <dt>Status</dt><dd>{c.earned}</dd>
-              <dt>Covers</dt><dd>{c.covers}</dd>
-              {c.verify && <><dt>Verify</dt><dd><a href={c.verify}>Check with the issuer</a></dd></>}
-            </dl>
-          </li>
-        ))}
-      </ul>
-      {extra.length > 0 && (
-        <>
-          <h2 class="arch-h" style="margin-top:40px">Supplementary</h2>
-          <ul class="certs">
-            {extra.map((c) => (
-              <li class="cert">
-                <div><h2>{c.name}</h2><p class="muted">Earned alongside my degree. My paid work is cloud and network infrastructure.</p></div>
-                <dl>
-                  {c.issuer && <><dt>Issuer</dt><dd>{c.issuer}</dd></>}
-                  <dt>Earned</dt><dd>{c.earned}</dd>
-                  <dt>Covers</dt><dd>{c.covers}</dd>
-                  {c.verify && <><dt>Verify</dt><dd><a href={c.verify}>Check with the issuer</a></dd></>}
-                </dl>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      {GROUPS.map((g) => {
+        const list = CERTS.filter((c) => c.group === g.key);
+        return list.length > 0 && (
+          <>
+            {g.title && <h2 class="arch-h" style="margin-top:48px">{g.title}</h2>}
+            {g.note && <p class="muted" style="margin:0 0 14px;max-width:64ch">{g.note}</p>}
+            <ul class="certs">
+              {list.map((c) => (
+                <li class="cert">
+                  <div><h2>{c.name}</h2>{c.note && <p class="muted">{c.note}</p>}</div>
+                  <dl>
+                    {c.issuer && <><dt>Issuer</dt><dd>{c.issuer}</dd></>}
+                    {c.earned && <><dt>{c.pending ? 'Status' : 'Earned'}</dt><dd>{c.earned}</dd></>}
+                    {c.covers && <><dt>Covers</dt><dd>{c.covers}</dd></>}
+                    {c.verify && <><dt>Verify</dt><dd><a href={c.verify}>Check with the issuer<span class="sr-only">: {c.name}</span></a></dd></>}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          </>
+        );
+      })}
       {anyMissing && <p class="note">A credential without a Verify link here can be sent on request.</p>}
     </div>
   </section>
