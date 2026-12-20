@@ -4,7 +4,7 @@ summary: Hardened Ubuntu and Debian servers running Docker behind Cloudflare, wi
 order: 2
 tools: [Ubuntu, Debian, Docker, Coolify, NGINX, TLS, Cloudflare, Hetzner, Oracle Cloud, DigitalOcean]
 proof: [exit-ramp]
-work: [nextjs-throughput, servers]
+work: [cloudflare-tunnel, servers]
 deliverables:
   - "A server set up and hardened before it goes live, or a fix to one that's already running"
   - "The origin locked so web traffic only comes through Cloudflare"

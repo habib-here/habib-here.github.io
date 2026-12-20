@@ -67,9 +67,9 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
       <h2 id="results-h">Engineering results</h2>
       <dl class="metrics">
         <div class="metric client">
-          <dt>Next.js throughput behind Cloudflare, after fixing a PM2 cluster setup and an nginx conflict</dt>
-          <dd class="fig">71 &rarr; 785<small>req/s, about 11&times;</small></dd>
-          <dd class="src"><a href="/work/nextjs-throughput/">Client work, read the case study</a></dd>
+          <dt>Origin errors behind a Cloudflare Tunnel stopped after I traced them to the network path and moved the tunnel to QUIC</dt>
+          <dd class="fig">81/81<small>app checks healthy in 27 incidents</small></dd>
+          <dd class="src"><a href="/work/cloudflare-tunnel/">Client work, read the case study</a></dd>
         </div>
         <div class="metric">
           <dt>Until reads were served again after one of two sites was killed mid traffic</dt>

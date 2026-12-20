@@ -43,6 +43,7 @@ const work = defineCollection({
     did: z.string().optional(),
     outcome: z.string().optional(),
     page: z.boolean().default(false),
+    figures: z.array(z.object({ value: z.string(), small: z.string(), label: z.string() })).default([]),
     stack: z.array(z.string()).default([]),
   }),
 });

@@ -319,21 +319,23 @@ export const PROJECT_DIAGRAMS: Record<string, Diagram> = {
 };
 
 export const CASE_DIAGRAMS: Record<string, Diagram> = {
-  'nextjs-throughput': {
-    title: 'The request path for the Next.js app, with the two layers that were fixed.',
-    tiers: ['Visitors', 'Edge', 'Server', 'App'],
+  'cloudflare-tunnel': {
+    title: 'Request path for the self-hosted site, and where the errors came from.',
+    tiers: ['Visitors', 'Cloudflare', 'Internet path', 'Client server'],
     nodes: [
       { id: 'v', label: 'Visitors', tier: 0 },
-      { id: 'cf', label: 'Cloudflare', tier: 1 },
-      { id: 'ng', label: 'nginx, conflict fixed', tier: 2, accent: true },
-      { id: 'pm', label: 'Next.js on a PM2 cluster, config fixed', tier: 3, accent: true },
+      { id: 'cf', label: 'Cloudflare edge', tier: 1 },
+      { id: 'isp', label: 'Jitter up to 81 ms, tunnel drops', tier: 2, muted: true },
+      { id: 'cd', label: 'cloudflared, HTTP/2 to QUIC', tier: 3, accent: true },
+      { id: 'app', label: 'Next.js apps, healthy', tier: 3 },
     ],
     links: [
       { from: 'v', to: 'cf' },
-      { from: 'cf', to: 'ng' },
-      { from: 'ng', to: 'pm', kind: 'accent' },
+      { from: 'cf', to: 'isp', kind: 'dashed' },
+      { from: 'isp', to: 'cd', kind: 'accent', label: 'tunnel' },
+      { from: 'cd', to: 'app' },
     ],
-    caption: 'Both fixes were on the server behind Cloudflare: the nginx conflict and the PM2 cluster setup.',
+    caption: 'The apps answered locally in every incident. The instability sat on the path between the server and Cloudflare, so the fix went into the tunnel.',
   },
 };
 

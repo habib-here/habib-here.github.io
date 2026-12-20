@@ -6,6 +6,7 @@ import Diagram from '../../components/Diagram.astro';
 import { CASE_DIAGRAMS } from '../../data/diagrams';
 import { work } from '../../data/content';
 import { SITE } from '../../data/site';
+import { render } from 'astro:content';
 
 // Only client jobs with enough written evidence get a page of their own.
 export async function getStaticPaths() {
@@ -13,13 +14,14 @@ export async function getStaticPaths() {
 }
 const { job } = Astro.props;
 const d = job.data;
+const { Content } = await render(job);
 const arch = CASE_DIAGRAMS[job.id];
 const jsonld = [{ '@type': 'CreativeWork', name: d.title, description: d.outcome ?? d.did, url: `${SITE.url}/work/${job.id}/`, author: { '@type': 'Person', name: SITE.name } }];
 ---
-<Base title={`${d.title}, client case study`} description={`${d.problem ?? ''} ${d.outcome ?? ''}`.trim()} type="article" jsonld={jsonld}>
+<Base title={`${d.title}, client case study`} description={`${d.problem ?? ''} ${d.outcome ?? ''}`.trim().slice(0, 300)} type="article" jsonld={jsonld}>
   <PageHero title={d.title} lead={d.outcome} crumbs={[{ href: '/projects/', label: 'Projects' }, { href: '/projects/#client-work', label: 'Client work' }]}>
     <dl class="meta">
-      <dt class="label">Type</dt><dd>Client job through Upwork, name withheld</dd>
+      <dt class="label">Type</dt><dd>Client job, name and domain withheld</dd>
       <dt class="label">Stack</dt><dd>{d.stack.join(', ')}</dd>
     </dl>
   </PageHero>
@@ -30,32 +32,27 @@ const jsonld = [{ '@type': 'CreativeWork', name: d.title, description: d.outcome
         {d.did && <div><dt>Implementation</dt><dd>{d.did}</dd></div>}
         <div><dt>Outcome</dt><dd>{d.outcome ?? 'Nothing was measured.'}</dd></div>
       </dl>
-      <dl class="metrics case-metric">
-        <div class="metric client">
-          <dt>Requests per second before and after the fix</dt>
-          <dd class="fig">71 &rarr; 785<small>req/s, about 11&times;</small></dd>
-          <dd class="src">Client work</dd>
-        </div>
-      </dl>
-      {arch && <div class="arch-block"><h2 class="arch-h">Where the fixes were</h2><Diagram d={arch} id={`case-${job.id}`} /></div>}
+      {d.figures.length > 0 && (
+        <dl class="metrics case-figs">
+          {d.figures.map((f) => (
+            <div class="metric"><dt>{f.label}</dt><dd class="fig">{f.value}<small>{f.small}</small></dd><dd class="src">Measured during the job</dd></div>
+          ))}
+        </dl>
+      )}
+      {arch && <div class="arch-block"><h2 class="arch-h">Where it broke</h2><Diagram d={arch} id={`case-${job.id}`} /></div>}
       <div class="layout">
-        <div class="prose">
-          <h2>How it went</h2>
-          <p>The client's Next.js app sat behind Cloudflare and kept timing out. I worked through it with them in a live debugging session.</p>
-          <p>Two things were wrong on the server. PM2 was set up for cluster mode in a way that didn't work as intended, and nginx had a conflicting configuration in front of the app. I fixed both.</p>
-          <p>After the fix, throughput went from 71 to 785 requests per second. The client also got written notes of every change, so the next person can see what was done and why.</p>
-        </div>
+        <div class="prose"><Content /></div>
         <aside class="aside">
           <div class="box">
             <h2>Left out on purpose</h2>
             <ul>
-              <li>The client's name and their configuration files.</li>
-              <li>How the two figures were measured. I don't have the method written down well enough to publish yet.</li>
+              <li>The client's name, domain, server addresses and configuration.</li>
+              <li>A throughput figure that came up during the job. The load test runs behind it aren't on record with their error counts, so it isn't shown as a result.</li>
             </ul>
           </div>
         </aside>
       </div>
     </div>
   </section>
-  <Band title="Something timing out behind a proxy?" intro="Send me what you're running and what the errors say. I'll tell you straight whether it looks like the same kind of problem." />
+  <Band title="Errors behind Cloudflare?" intro="Send me what you're running and what the errors say. I'll tell you straight whether it looks like the same kind of problem." />
 </Base>

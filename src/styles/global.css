@@ -457,7 +457,6 @@ figure.shot figcaption { background: var(--paper); border-top: 1px solid var(--l
 @media (min-width: 900px) { .pio > div { border-bottom: 0; } .pio > div + div { border-left: 1px solid var(--lines); padding-left: 24px; } }
 .pio dt { font: 500 .8rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin-bottom: 6px; }
 .pio dd { margin: 0; max-width: 60ch; }
-.case-metric { max-width: 420px; grid-template-columns: 1fr !important; margin-bottom: 8px; }
-.case-metric .metric + .metric { border-left: 0; }
+@media (min-width: 1100px) { .case-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .service .scope { margin: 0; color: var(--text-2); max-width: 60ch; }
 .enquire { margin: 20px 0 0; }
