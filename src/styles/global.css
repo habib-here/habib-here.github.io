@@ -331,7 +331,15 @@ figure.shot figcaption { background: var(--paper); border-top: 1px solid var(--l
 .diagram .dg-n { display: block; }
 .dg-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
 .dg-scroll:focus-visible { outline-offset: 2px; }
-@media (max-width: 899px) { .diagram .dg-w { min-width: 720px; } .diagram:not(.compact) figcaption::before { content: "Scroll sideways to see the whole drawing. "; } }
+@media (max-width: 899px) { .diagram .dg-w { min-width: 720px; } }
+.dg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 10px 0 0; font-size: .9rem; color: var(--text-2); }
+.dg-tools[hidden] { display: none; }
+.dg-full { min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 600 .9rem var(--sans); cursor: pointer; }
+.dg-dialog { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; margin: 0; padding: 12px; border: 0; background: var(--paper); color: var(--ink); }
+.dg-dialog::backdrop { background: var(--paper); }
+.dg-dialog form { display: flex; justify-content: flex-end; }
+.dg-dialog-body { height: calc(100% - 60px); display: flex; align-items: center; justify-content: center; overflow: auto; }
+.dg-dialog-body svg { width: 100%; height: 100%; max-width: none !important; min-width: 0 !important; }
 .diagram figcaption { font-size: .92rem; max-width: 70ch; padding-top: 14px; }
 .diagram.compact { border-top: 0; padding-top: 0; }
 .diagram.compact svg { max-width: 440px; }
@@ -443,3 +451,13 @@ figure.shot figcaption { background: var(--paper); border-top: 1px solid var(--l
 .arch-block { margin: 40px 0 48px; }
 .arch-h { font: 500 .8rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin: 0 0 10px; max-width: none; }
 .results { margin-bottom: 0; }
+.pio { display: grid; grid-template-columns: 1fr; margin: 0 0 40px; border-top: 1px solid var(--ink); }
+@media (min-width: 900px) { .pio { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; } }
+.pio > div { padding: 16px 0; border-bottom: 1px solid var(--lines); }
+@media (min-width: 900px) { .pio > div { border-bottom: 0; } .pio > div + div { border-left: 1px solid var(--lines); padding-left: 24px; } }
+.pio dt { font: 500 .8rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin-bottom: 6px; }
+.pio dd { margin: 0; max-width: 60ch; }
+.case-metric { max-width: 420px; grid-template-columns: 1fr !important; margin-bottom: 8px; }
+.case-metric .metric + .metric { border-left: 0; }
+.service .scope { margin: 0; color: var(--text-2); max-width: 60ch; }
+.enquire { margin: 20px 0 0; }

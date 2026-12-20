@@ -65,26 +65,25 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
   <section aria-labelledby="results-h" class="tight">
     <div class="wrap">
       <h2 id="results-h">Engineering results</h2>
-      <p class="intro">The first figure is from a paid client job. The other three come from my own lab builds, run in Docker, and each links to the project that measured it.</p>
       <dl class="metrics">
         <div class="metric client">
-          <dt>Throughput of a Next.js app behind Cloudflare, after I fixed its PM2 cluster and an nginx conflict</dt>
-          <dd class="fig">11&times;<small>71 to 785 req/s</small></dd>
-          <dd class="src">Client work</dd>
+          <dt>Next.js throughput behind Cloudflare, after fixing a PM2 cluster setup and an nginx conflict</dt>
+          <dd class="fig">71 &rarr; 785<small>req/s, about 11&times;</small></dd>
+          <dd class="src"><a href="/work/nextjs-throughput/">Client work, read the case study</a></dd>
         </div>
         <div class="metric">
-          <dt>Until reads were back after one of two sites was killed with SIGKILL</dt>
+          <dt>Until reads were served again after one of two sites was killed mid traffic</dt>
           <dd class="fig">5.1 s<small>read recovery</small></dd>
           <dd class="src">Lab, <a href="/projects/exit-ramp/">Exit Ramp</a></dd>
         </div>
         <div class="metric">
-          <dt>Acknowledged writes lost across six failure drills on a three node Postgres cluster</dt>
-          <dd class="fig">0<small>writes lost</small></dd>
+          <dt>Across six failure drills on a three node Postgres cluster, counted write by write</dt>
+          <dd class="fig">0<small>acknowledged writes lost</small></dd>
           <dd class="src">Lab, <a href="/projects/quorum/">Quorum</a></dd>
         </div>
         <div class="metric">
-          <dt>Access checks that allowed or denied exactly as the policy says</dt>
-          <dd class="fig">30/30<small>checks passed</small></dd>
+          <dt>Allow and deny cases, each tested with an actual TCP connection through the mesh</dt>
+          <dd class="fig">30/30<small>access checks passed</small></dd>
           <dd class="src">Lab, <a href="/projects/meshgate/">Meshgate</a></dd>
         </div>
       </dl>
@@ -101,7 +100,7 @@ const rendered = await Promise.all(clientWork.map((w) => render(w)));
         {clientWork.map((w, i) => {
           const Content = rendered[i].Content;
           return (
-            <li><span class="num">{w.data.result}</span><div><h3>{w.data.title}</h3><Content /></div></li>
+            <li><span class="num">{w.data.result}</span><div><h3>{w.data.page ? <a href={`/work/${w.id}/`}>{w.data.title}</a> : w.data.title}</h3><Content /></div></li>
           );
         })}
       </ul>

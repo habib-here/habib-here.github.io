@@ -9,5 +9,6 @@ deliverables:
   - "Metrics, uptime and TLS checks for your servers and sites"
   - "Alerts routed by severity, so only what needs action wakes you up"
   - "For Postgres: a failover you have watched happen, with the numbers written down"
+short: "monitoring work"
 ---
 Good fits: no monitoring at all, monitoring so noisy everyone ignores it, backups nobody has tried to restore, or a database "HA setup" that has never actually failed over.

@@ -32,10 +32,10 @@ export const KINDS = {
 
 // verify: a public link where anyone can check the credential. Left empty until
 // I have the credential link, so the page never shows a made-up one.
-export const CERTS: { name: string; issuer: string; earned: string; covers: string; note?: string; verify?: string }[] = [
-  { name: 'BS Computer Science, cyber security', issuer: 'National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad', earned: '2023 to now, final year', covers: 'Computer science with a cyber security specialisation', note: 'Final year project: Certus, a continuous trust zero trust architecture for smart home IoT.' },
+export const CERTS: { name: string; issuer: string; earned: string; covers: string; note?: string; verify?: string; supplementary?: boolean }[] = [
+  { name: 'BS Computer Science, cyber security', issuer: 'National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad', earned: 'In progress, final year (started 2023)', covers: 'Computer science with a cyber security specialisation', note: 'Final year project: Certus, a continuous trust zero trust architecture for smart home IoT.' },
   { name: 'OCI Foundations Associate', issuer: 'Oracle', earned: 'October 2025', covers: 'Oracle Cloud Infrastructure fundamentals' },
-  { name: 'CJMAP 2.0', issuer: '', earned: '2026', covers: 'Mobile app penetration testing' },
+  { name: 'CJMAP 2.0', issuer: '', earned: '2026', covers: 'Mobile app penetration testing', supplementary: true },
 ];
 
 export const TOOLS = [

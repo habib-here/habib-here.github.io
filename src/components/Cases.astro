@@ -12,15 +12,16 @@ const bodies = await Promise.all(jobs.map((w) => render(w)));
       <li class="case" id={`job-${w.id}`}>
         <span class="num">{d.result}</span>
         <div>
-          <h3>{d.title}</h3>
+          <h3>{d.page ? <a href={`/work/${w.id}/`}>{d.title}</a> : d.title}</h3>
           {d.did ? (
             <dl>
               {d.problem && <><dt>Problem</dt><dd>{d.problem}</dd></>}
-              <dt>What I did</dt><dd>{d.did}</dd>
-              {d.outcome && <><dt>Result</dt><dd>{d.outcome}</dd></>}
+              <dt>Implementation</dt><dd>{d.did}</dd>
+              <dt>Outcome</dt><dd>{d.outcome ?? <span class="muted">Nothing was measured, so there is no number here.</span>}</dd>
             </dl>
           ) : <Content />}
           {d.stack.length > 0 && <p class="stackline">{d.stack.join(', ')}</p>}
+          {d.page && <p><a class="more" href={`/work/${w.id}/`}>Read the case study</a></p>}
         </div>
       </li>
     );

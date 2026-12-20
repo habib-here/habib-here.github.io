@@ -9,5 +9,7 @@ deliverables:
   - "SPF, DKIM and DMARC records set up and checked against every service that sends as you"
   - "A DMARC policy raised step by step, so legitimate mail isn't caught"
   - "A plain reading of your DMARC reports, and what to change next"
+short: "email work"
+scope: "Deliverability depends partly on your sending habits and list quality, which stay with you. No one can promise the inbox."
 ---
 Good fits: mail going to spam, a store whose order emails don't arrive, a DMARC report you can't read, or a domain that's being spoofed.

@@ -27,7 +27,7 @@ function layout(wide: boolean) {
   const n = d.tiers.length;
   let W = 0, H = 0;
   if (wide) {
-    const gap = 64, pad = 2;
+    const gap = 80, pad = 2;
     const colW = Math.min(176, Math.floor((compact ? 720 : 860) - pad * 2 - gap * (n - 1)) / n);
     W = pad * 2 + n * colW + (n - 1) * gap;
     const chars = Math.floor((colW - 34) / CW);
@@ -70,13 +70,31 @@ function layout(wide: boolean) {
     H = y - 26;
   }
   const tierOf = Object.fromEntries(d.nodes.map((nd) => [nd.id, nd.tier]));
-  const links = d.links.map((l) => {
+  // Spread several links that leave or enter the same side of a box, so their
+  // arrows don't pile onto one point.
+  const port: Record<string, number> = {};
+  if (wide) {
+    const sides: Record<string, { key: string; y: number }[]> = {};
+    d.links.forEach((l, i) => {
+      const fwd = tierOf[l.to] > tierOf[l.from], bck = tierOf[l.to] < tierOf[l.from];
+      if (!fwd && !bck) return;
+      const a = boxes[l.from], b = boxes[l.to];
+      (sides[`${l.from}:${fwd ? 'r' : 'l'}`] ??= []).push({ key: `${i}:s`, y: b.y + b.h / 2 });
+      (sides[`${l.to}:${fwd ? 'l' : 'r'}`] ??= []).push({ key: `${i}:e`, y: a.y + a.h / 2 });
+    });
+    Object.entries(sides).forEach(([k, list]) => {
+      const box = boxes[k.split(':')[0]];
+      const span = Math.min(box.h - 16, (list.length - 1) * 10);
+      list.sort((p, q) => p.y - q.y).forEach((e, j) => { port[e.key] = list.length > 1 ? -span / 2 + (span * j) / (list.length - 1) : 0; });
+    });
+  }
+  const links = d.links.map((l, i) => {
     const a = boxes[l.from], b = boxes[l.to];
     let x1, y1, x2, y2, path;
     const forward = tierOf[l.to] > tierOf[l.from], back = tierOf[l.to] < tierOf[l.from];
     if (wide && (forward || back)) {
-      x1 = forward ? a.x + a.w : a.x; y1 = a.y + a.h / 2;
-      x2 = forward ? b.x : b.x + b.w; y2 = b.y + b.h / 2;
+      x1 = forward ? a.x + a.w : a.x; y1 = a.y + a.h / 2 + (port[`${i}:s`] ?? 0);
+      x2 = forward ? b.x : b.x + b.w; y2 = b.y + b.h / 2 + (port[`${i}:e`] ?? 0);
       const mx = (x1 + x2) / 2;
       path = `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
     } else if (!wide && Math.abs(a.y - b.y) < 2) {
@@ -90,7 +108,8 @@ function layout(wide: boolean) {
       if (wide && Math.abs(x1 - x2) < 2) { path = `M${x1} ${y1} L${x2} ${y2}`; }
       else { const my = (y1 + y2) / 2; path = `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`; }
     }
-    return { ...l, path, mx: (x1 + x2) / 2, my: (y1 + y2) / 2, x2, y2, vert: wide && !(forward || back) };
+    const vert = wide && !(forward || back);
+    return { ...l, path, mx: (x1 + x2) / 2, my: (y1 + y2) / 2, x2, y2, vert, lx: vert ? (x1 + x2) / 2 : forward ? x2 - 10 : x2 + 10, ly: vert ? (y1 + y2) / 2 + 4 : y2 - 8, anchor: vert ? 'middle' : forward ? 'end' : 'start' };
   });
   return { W, H, boxes, tierLabels, links };
 }
@@ -100,7 +119,7 @@ const nodeById = Object.fromEntries(d.nodes.map((nd) => [nd.id, nd]));
 const plain = d.links.map((l) => `${nodeById[l.from].label} to ${nodeById[l.to].label}${l.label ? ` (${l.label})` : ''}${l.kind === 'blocked' ? ', blocked' : ''}`);
 ---
 <figure class={`diagram${compact ? ' compact' : ''}`} aria-labelledby={`${id}-cap`}>
-  <div class="dg-scroll" tabindex={compact ? undefined : 0} role={compact ? undefined : 'region'} aria-label={compact ? undefined : `${d.title} Scroll sideways to see all of it.`}>
+  <div class="dg-scroll" data-dg-scroll={compact ? undefined : ''} data-lenis-prevent data-label={d.title}>
   {views.map(({ key, L }) => (
     <svg class={`dg dg-${key}`} style={key === 'w' ? `max-width:${Math.round(L.W * 1.15)}px` : undefined} viewBox={`-6 -2 ${L.W + 12} ${L.H + 10}`} role="img" aria-labelledby={`${id}-t-${key}`} focusable="false">
       <title id={`${id}-t-${key}`}>{d.title}</title>
@@ -127,11 +146,46 @@ const plain = d.links.map((l) => `${nodeById[l.from].label} to ${nodeById[l.to].
       })}
       {L.tierLabels.map((t) => <text x={t.x} y={t.y} class="dg-tier">{t.text}</text>)}
       {key === 'w' && L.links.filter((l) => l.label).map((l) => (
-        <text x={l.mx} y={l.vert ? l.my + 4 : l.my - 5} class={`dg-ll ${l.kind ?? 'main'}`} text-anchor="middle">{l.label}</text>
+        <text x={l.lx} y={l.ly} class={`dg-ll ${l.kind ?? 'main'}`} text-anchor={l.anchor}>{l.label}</text>
       ))}
     </svg>
   ))}
   </div>
+  {!compact && <p class="dg-tools" hidden><span>Scroll sideways to see the whole drawing.</span> <button type="button" class="dg-full">View full size</button></p>}
   <figcaption id={`${id}-cap`}>{d.caption}</figcaption>
   <ul class="sr-only">{plain.map((p) => <li>{p}</li>)}</ul>
 </figure>
+
+<script>
+  // Only when a drawing is wider than its box: make the box focusable so the
+  // keyboard can scroll it, say so, and offer a full size view.
+  const boxes = document.querySelectorAll<HTMLElement>('[data-dg-scroll]');
+  let dialog: HTMLDialogElement | null = null;
+  function openFull(svg: SVGSVGElement, label: string) {
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.className = 'dg-dialog'; dialog.setAttribute('data-lenis-prevent', '');
+      dialog.innerHTML = '<form method="dialog"><button class="btn">Close</button></form><div class="dg-dialog-body"></div>';
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog!.close(); });
+      document.body.append(dialog);
+    }
+    const body = dialog.querySelector('.dg-dialog-body')!;
+    body.replaceChildren(svg.cloneNode(true));
+    dialog.setAttribute('aria-label', label);
+    dialog.showModal();
+  }
+  function check(box: HTMLElement) {
+    const over = box.scrollWidth > box.clientWidth + 2;
+    const tools = box.parentElement?.querySelector<HTMLElement>('.dg-tools');
+    if (over) { box.tabIndex = 0; box.setAttribute('role', 'region'); box.setAttribute('aria-label', `${box.dataset.label} Scrolls sideways.`); }
+    else { box.removeAttribute('tabindex'); box.removeAttribute('role'); box.removeAttribute('aria-label'); }
+    if (tools) tools.hidden = !over;
+  }
+  boxes.forEach((box) => {
+    check(box);
+    new ResizeObserver(() => check(box)).observe(box);
+    const btn = box.parentElement?.querySelector<HTMLButtonElement>('.dg-full');
+    const svg = box.querySelector('svg');
+    if (btn && svg) btn.addEventListener('click', () => openFull(svg, box.dataset.label ?? 'Drawing'));
+  });
+</script>

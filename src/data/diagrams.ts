@@ -318,6 +318,25 @@ export const PROJECT_DIAGRAMS: Record<string, Diagram> = {
   },
 };
 
+export const CASE_DIAGRAMS: Record<string, Diagram> = {
+  'nextjs-throughput': {
+    title: 'The request path for the Next.js app, with the two layers that were fixed.',
+    tiers: ['Visitors', 'Edge', 'Server', 'App'],
+    nodes: [
+      { id: 'v', label: 'Visitors', tier: 0 },
+      { id: 'cf', label: 'Cloudflare', tier: 1 },
+      { id: 'ng', label: 'nginx, conflict fixed', tier: 2, accent: true },
+      { id: 'pm', label: 'Next.js on a PM2 cluster, config fixed', tier: 3, accent: true },
+    ],
+    links: [
+      { from: 'v', to: 'cf' },
+      { from: 'cf', to: 'ng' },
+      { from: 'ng', to: 'pm', kind: 'accent' },
+    ],
+    caption: 'Both fixes were on the server behind Cloudflare: the nginx conflict and the PM2 cluster setup.',
+  },
+};
+
 export const SERVICE_DIAGRAMS: Record<string, Diagram> = {
   'networks-vpn': {
     title: 'A laptop reaches the app over WireGuard, and the policy refuses the database.',

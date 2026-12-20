@@ -9,5 +9,6 @@ deliverables:
   - "A server set up and hardened before it goes live, or a fix to one that's already running"
   - "The origin locked so web traffic only comes through Cloudflare"
   - "Written notes of every change, so the next person can follow it"
+short: "server work"
 ---
 Good fits: a new server that needs setting up properly, an app that's slow or timing out behind a proxy, an origin that's reachable when it shouldn't be, or moving off an expensive platform without making things fragile.

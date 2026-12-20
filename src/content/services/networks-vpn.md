@@ -9,5 +9,6 @@ deliverables:
   - "WireGuard configs for each site or person, with the firewall rules that go with them"
   - "An access policy written down in one place, with the deny cases tested"
   - "A short runbook: how to add someone, remove someone and check it worked"
+short: "VPN and access work"
 ---
 Good fits: a VPN box that keeps falling over, offices and clouds that need to reach each other without open ports, a router that needs to tunnel out, or offboarding that currently means hoping someone deleted a file.

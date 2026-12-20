@@ -6,6 +6,7 @@ import Video from '../../components/Video.astro';
 import Band from '../../components/Band.astro';
 import Diagram from '../../components/Diagram.astro';
 import { PROJECT_DIAGRAMS } from '../../data/diagrams';
+import { PIO } from '../../data/pio';
 import { KINDS, SITE } from '../../data/site';
 import { projects } from '../../data/content';
 import { render } from 'astro:content';
@@ -18,6 +19,7 @@ const { project, prev, next } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const arch = PROJECT_DIAGRAMS[project.id];
+const pio = PIO[project.id];
 const jsonld = [{
   '@type': 'CreativeWork',
   name: d.title,
@@ -40,6 +42,13 @@ const jsonld = [{
 
   <section aria-label="Results">
     <div class="wrap">
+      {pio && (
+        <dl class="pio">
+          <div><dt>Problem</dt><dd>{pio.problem}</dd></div>
+          <div><dt>Implementation</dt><dd>{pio.implementation}</dd></div>
+          <div><dt>Outcome</dt><dd>{pio.outcome}</dd></div>
+        </dl>
+      )}
       <Stats stats={d.stats} />
       {arch && (
         <div class="arch-block">
