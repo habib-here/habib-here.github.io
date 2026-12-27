@@ -6,50 +6,41 @@ ClickOps Rescue.
 00:00:02.267 --> 00:00:06.533
 Adopt hand-built AWS into Terraform without a rewrite.
 
-00:00:06.533 --> 00:00:09.600
-A personal lab build by Habib Ahmed.
+00:00:06.533 --> 00:00:09.733
+An open source project by Habib Ahmed.
 
-00:00:10.233 --> 00:00:14.433
+00:00:10.367 --> 00:00:14.567
 AWS was built in the console by a previous contractor.
 
-00:00:14.433 --> 00:00:18.267
+00:00:14.567 --> 00:00:18.400
 Nobody knows exactly what is in it, so nobody touches it.
 
-00:00:18.267 --> 00:00:23.267
+00:00:18.400 --> 00:00:23.400
 A full rewrite means downtime and a cutover that never quite matches.
 
-00:00:23.900 --> 00:00:32.467
+00:00:24.033 --> 00:00:32.600
 Inventory the console-built account, adopt it into Terraform as is, fix it as normal code, then guard it against drift.
 
-00:00:35.900 --> 00:00:43.067
+00:00:36.033 --> 00:00:43.200
 Built with Terraform, AWS APIs on LocalStack, Python, Checkov and GitHub Actions.
 
-00:00:43.700 --> 00:00:46.433
-Results from real lab and CI runs.
+00:00:43.833 --> 00:00:46.600
+Results from real test and CI runs.
 
-00:00:46.433 --> 00:00:50.900
+00:00:46.600 --> 00:00:51.100
 25 resources imported, and a re-plan shows no changes.
 
-00:00:50.900 --> 00:00:55.100
+00:00:51.100 --> 00:00:55.267
 Security findings go from 6 to 0 after the fix pass.
 
-00:00:55.100 --> 00:00:57.900
+00:00:55.267 --> 00:00:58.100
 2 of 2 drift checks caught a console change.
 
-00:00:57.900 --> 00:01:02.333
+00:00:58.100 --> 00:01:02.533
 245 Checkov checks passed, 0 failed.
 
-00:01:03.000 --> 00:01:05.533
-Honest limits, straight from the README.
-
-00:01:05.533 --> 00:01:11.100
-Runs against LocalStack in CI. No real AWS account was used.
-
-00:01:11.100 --> 00:01:14.667
-Production modules are validated, not applied.
-
-00:01:15.300 --> 00:01:16.667
+00:01:03.167 --> 00:01:04.533
 Habib Ahmed.
 
-00:01:16.667 --> 00:01:19.200
+00:01:04.533 --> 00:01:07.067
 Cloud and platform engineering.

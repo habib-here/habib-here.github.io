@@ -15,7 +15,7 @@ limits:
   - Runs on LocalStack and kind, not an AWS account.
   - The GCP version passes terraform validate, but the worker has no Pub/Sub handler yet, so it's a design target.
   - Test documents are clean renders, not scanned paper. Actual scans will score lower and cost more.
-videos: { promo: inkflow-promo, promoLength: "1:26", demo: inkflow-demo, demoLength: "1:55" }
+videos: { promo: inkflow-promo, promoLength: "1:11", demo: inkflow-demo, demoLength: "1:40" }
 updated: 2026-12-16
 ---
 

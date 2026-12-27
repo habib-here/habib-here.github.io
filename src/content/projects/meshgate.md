@@ -16,7 +16,7 @@ stats:
 limits:
   - The three sites are Docker networks on one host.
   - The Terraform for AWS, OCI and Cloudflare is formatted and validated in CI, not applied to a paid account.
-videos: { promo: meshgate-promo, promoLength: "1:23", demo: meshgate-demo, demoLength: "2:04" }
+videos: { promo: meshgate-promo, promoLength: "1:30", demo: meshgate-demo, demoLength: "1:55" }
 updated: 2026-12-16
 ---
 

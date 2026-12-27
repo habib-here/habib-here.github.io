@@ -14,7 +14,7 @@ stats:
 limits:
   - The kind end-to-end test is written but hasn't run yet.
   - The OKE cluster Terraform is validated, not applied.
-videos: { promo: paved-road-promo, promoLength: "1:21", demo: paved-road-demo, demoLength: "2:13" }
+videos: { promo: paved-road-promo, promoLength: "1:05", demo: paved-road-demo, demoLength: "1:57" }
 updated: 2026-12-16
 ---
 

@@ -15,7 +15,7 @@ limits:
   - Runs against LocalStack in CI. No AWS account was used.
   - The production modules (ECS, RDS, ALB, WAF, CloudFront) are validated and scanned, never applied.
   - LocalStack's free tier doesn't enforce IAM, so least privilege is checked by reading and by Checkov, not by a denied call.
-videos: { promo: clickops-rescue-promo, promoLength: "1:19", demo: clickops-rescue-demo, demoLength: "1:44" }
+videos: { promo: clickops-rescue-promo, promoLength: "1:07", demo: clickops-rescue-demo, demoLength: "1:32" }
 updated: 2026-12-16
 ---
 

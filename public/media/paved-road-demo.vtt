@@ -3,65 +3,53 @@ WEBVTT
 00:00:00.700 --> 00:00:02.267
 Paved Road demo.
 
-00:00:02.267 --> 00:00:07.233
-Every clip is real output from the lab or from CI, and names its source.
+00:00:02.267 --> 00:00:07.433
+Every clip is real output from a test run or from CI, and names its source.
 
-00:00:07.233 --> 00:00:10.300
-A personal lab build by Habib Ahmed.
+00:00:07.433 --> 00:00:10.633
+An open source project by Habib Ahmed.
 
-00:00:11.433 --> 00:00:19.300
+00:00:11.767 --> 00:00:19.633
 Helm lint for default and prod values, 11 contract tests, and every rendered manifest checked against its schema.
 
-00:00:29.200 --> 00:00:35.367
+00:00:29.533 --> 00:00:35.700
 Good pods pass; root, writable, unlimited, Docker Hub and :latest pods are caught.
 
-00:00:35.367 --> 00:00:37.933
+00:00:35.700 --> 00:00:38.267
 11 of 11 tests pass.
 
-00:00:46.133 --> 00:00:57.333
+00:00:46.467 --> 00:00:57.667
 The service passes go vet and race tests, runs non-root and read-only, and drains cleanly: readyz goes 503 while live requests still get 200.
 
-00:00:58.467 --> 00:01:05.400
+00:00:58.800 --> 00:01:05.733
 Trivy finds 0 HIGH or CRITICAL fixable vulnerabilities in the image or the Go binary.
 
-00:01:09.467 --> 00:01:15.067
+00:01:09.800 --> 00:01:15.400
 Keyless cosign signature and SBOM attestation land in the public Rekor log.
 
-00:01:15.067 --> 00:01:18.200
+00:01:15.400 --> 00:01:18.533
 A promotion branch pins the new digest.
 
-00:01:21.333 --> 00:01:24.167
-Same tests, run live in the lab.
+00:01:21.667 --> 00:01:24.000
+Same tests, run live.
 
-00:01:31.833 --> 00:01:34.567
-Results from real lab and CI runs.
+00:01:32.167 --> 00:01:34.933
+Results from real test and CI runs.
 
-00:01:34.567 --> 00:01:37.900
+00:01:34.933 --> 00:01:38.300
 11 of 11 Kyverno policy tests pass.
 
-00:01:37.900 --> 00:01:40.300
+00:01:38.300 --> 00:01:40.700
 11 chart contract tests pass.
 
-00:01:40.300 --> 00:01:45.300
+00:01:40.700 --> 00:01:45.667
 While draining, readyz returns 503 and requests are still served.
 
-00:01:45.300 --> 00:01:51.933
+00:01:45.667 --> 00:01:52.300
 2 Rekor log entries: the image is signed and the SBOM attested.
 
-00:01:52.567 --> 00:01:55.100
-Honest limits, straight from the README.
-
-00:01:55.100 --> 00:01:58.867
-The kind end-to-end test is written but has not run yet.
-
-00:01:58.867 --> 00:02:02.967
-The OKE cluster Terraform is validated, not applied.
-
-00:02:02.967 --> 00:02:08.433
-The promotion branch was pushed; CI could not open the PR (repo setting).
-
-00:02:09.067 --> 00:02:10.433
+00:01:52.933 --> 00:01:54.300
 Habib Ahmed.
 
-00:02:10.433 --> 00:02:12.967
+00:01:54.300 --> 00:01:56.833
 Cloud and platform engineering.

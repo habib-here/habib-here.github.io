@@ -17,7 +17,7 @@ limits:
   - Runs on one Docker host with a fake Slack receiver.
   - The email receiver fails on purpose in the lab, because the lab has no SMTP server.
   - The Ansible rollout is syntax checked in CI, not run on production servers.
-videos: { promo: lighthouse-promo, promoLength: "1:26", demo: lighthouse-demo, demoLength: "1:52" }
+videos: { promo: lighthouse-promo, promoLength: "1:09", demo: lighthouse-demo, demoLength: "1:36" }
 updated: 2026-12-16
 ---
 

@@ -6,56 +6,44 @@ Lighthouse.
 00:00:01.933 --> 00:00:05.667
 Monitoring and alerting a small team can actually run.
 
-00:00:05.667 --> 00:00:09.400
-A lab build by Habib Ahmed, with VulnFox.
+00:00:05.667 --> 00:00:10.233
+An open source project by Habib Ahmed, with VulnFox.
 
-00:00:10.033 --> 00:00:14.233
+00:00:10.867 --> 00:00:15.067
 Small teams hear about a full disk or a dead site from a customer.
 
-00:00:14.233 --> 00:00:18.200
+00:00:15.067 --> 00:00:19.033
 When they add monitoring, one dead host sends fifteen alerts.
 
-00:00:18.200 --> 00:00:24.500
+00:00:19.033 --> 00:00:25.333
 CPU pages at 3am that need no action teach people to ignore alerts.
 
-00:00:25.133 --> 00:00:28.433
+00:00:25.967 --> 00:00:29.267
 Exporters and probes feed Prometheus and Loki.
 
-00:00:28.433 --> 00:00:34.167
+00:00:29.267 --> 00:00:35.000
 Alertmanager groups and silences the noise, and only real problems reach people.
 
-00:00:37.133 --> 00:00:42.800
+00:00:37.967 --> 00:00:43.633
 Built with Prometheus, Alertmanager, Grafana, Loki, Blackbox and Ansible.
 
-00:00:43.433 --> 00:00:46.167
-Results from real lab and CI runs.
+00:00:44.267 --> 00:00:47.033
+Results from real test and CI runs.
 
-00:00:46.167 --> 00:00:50.467
+00:00:47.033 --> 00:00:51.333
 26 alert and recording rules pass promtool in CI.
 
-00:00:50.467 --> 00:00:53.000
+00:00:51.333 --> 00:00:53.867
 3 of 3 alert routing tests pass.
 
-00:00:53.000 --> 00:00:56.300
+00:00:53.867 --> 00:00:57.167
 Every scrape target is up in the CI smoke run.
 
-00:00:56.300 --> 00:01:00.900
-In the lab chaos run, all 3 alerts cleared after recovery.
+00:00:57.167 --> 00:01:01.733
+In the chaos test run, all 3 alerts cleared after recovery.
 
-00:01:01.533 --> 00:01:04.067
-Honest limits, straight from the README.
-
-00:01:04.067 --> 00:01:07.567
-Runs on one Docker host with a fake Slack receiver.
-
-00:01:07.567 --> 00:01:12.533
-The email receiver fails on purpose in the lab (no real SMTP).
-
-00:01:12.533 --> 00:01:18.267
-Ansible host rollout is syntax-checked in CI, not run on real servers.
-
-00:01:18.900 --> 00:01:22.300
+00:01:02.367 --> 00:01:05.767
 Habib Ahmed, in collaboration with VulnFox.
 
-00:01:22.300 --> 00:01:25.400
+00:01:05.767 --> 00:01:08.867
 Cloud, network and security engineering.

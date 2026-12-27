@@ -86,11 +86,11 @@ const jsonld = [{
       <div class="wrap">
         <div>
           <h2 id="vid-h">Watch it run</h2>
-          <p class="intro">A short overview, then the full demo with the terminal output as it ran. The voice is AI text to speech, and captions are included.</p>
+          <p class="intro">{d.videos.demo ? "A short overview, then the full demo with the terminal output as it ran." : "A short overview of the project."} The voice is AI text to speech, and captions are included.</p>
         </div>
         <div class="videos">
-          <Video name={d.title} file={d.videos.promo} title="Overview" length={d.videos.promoLength} />
-          <Video name={d.title} file={d.videos.demo} title="Full demo" length={d.videos.demoLength} />
+          {d.videos.promo && <Video name={d.title} file={d.videos.promo} title="Overview" length={d.videos.promoLength} />}
+          {d.videos.demo && <Video name={d.title} file={d.videos.demo} title="Full demo" length={d.videos.demoLength} />}
         </div>
       </div>
     </section>

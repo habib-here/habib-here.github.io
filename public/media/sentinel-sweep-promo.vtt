@@ -6,53 +6,44 @@ Sentinel Sweep.
 00:00:02.100 --> 00:00:05.133
 Four scanners in, a short list of fixes out.
 
-00:00:05.133 --> 00:00:08.867
-A lab build by Habib Ahmed, with VulnFox.
+00:00:05.133 --> 00:00:09.700
+An open source project by Habib Ahmed, with VulnFox.
 
-00:00:09.500 --> 00:00:14.600
+00:00:10.333 --> 00:00:15.433
 Prowler, kube-bench, Checkov and Trivy: about 700 results a week.
 
-00:00:14.600 --> 00:00:19.133
+00:00:15.433 --> 00:00:19.967
 Half are the same problem seen twice, sorted by each tool's own label.
 
-00:00:19.133 --> 00:00:23.200
+00:00:19.967 --> 00:00:24.033
 The one chain that matters sits as three unrelated rows.
 
-00:00:23.833 --> 00:00:26.467
+00:00:24.667 --> 00:00:27.300
 Four scanners feed one normaliser.
 
-00:00:26.467 --> 00:00:32.567
+00:00:27.300 --> 00:00:33.400
 Findings become a graph, attack paths are ranked, and the output is a short list of fixes.
 
-00:00:35.833 --> 00:00:40.800
+00:00:36.667 --> 00:00:41.633
 Built with Python, Prowler, kube-bench, Trivy, Checkov and LocalStack.
 
-00:00:41.433 --> 00:00:44.167
-Results from real lab and CI runs.
+00:00:42.267 --> 00:00:45.033
+Results from real test and CI runs.
 
-00:00:44.167 --> 00:00:50.367
+00:00:45.033 --> 00:00:51.233
 726 raw scanner results become 144 real findings.
 
-00:00:50.367 --> 00:00:53.000
+00:00:51.233 --> 00:00:53.867
 5 attack paths from the internet found.
 
-00:00:53.000 --> 00:00:56.367
+00:00:53.867 --> 00:00:57.233
 5 recommended fixes break 5 of 5 paths.
 
-00:00:56.367 --> 00:00:58.867
+00:00:57.233 --> 00:00:59.733
 25 unit tests pass.
 
-00:00:59.500 --> 00:01:02.033
-Honest limits, straight from the README.
-
-00:01:02.033 --> 00:01:07.167
-Scans LocalStack, a throwaway kind cluster and deliberately weak lab code.
-
-00:01:07.167 --> 00:01:11.967
-Path scores use hand-set weights, so they rank paths, not predict odds.
-
-00:01:12.600 --> 00:01:16.000
+00:01:00.400 --> 00:01:03.800
 Habib Ahmed, in collaboration with VulnFox.
 
-00:01:16.000 --> 00:01:19.100
+00:01:03.800 --> 00:01:06.900
 Cloud, network and security engineering.

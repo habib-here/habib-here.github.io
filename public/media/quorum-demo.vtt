@@ -3,50 +3,41 @@ WEBVTT
 00:00:00.700 --> 00:00:01.967
 Quorum demo.
 
-00:00:01.967 --> 00:00:06.933
-Every clip is real output from the lab or from CI, and names its source.
+00:00:01.967 --> 00:00:07.133
+Every clip is real output from a test run or from CI, and names its source.
 
-00:00:06.933 --> 00:00:10.000
-A personal lab build by Habib Ahmed.
+00:00:07.133 --> 00:00:10.333
+An open source project by Habib Ahmed.
 
-00:00:11.133 --> 00:00:15.900
+00:00:11.467 --> 00:00:16.233
 Apps write through the floating IP to the leader and read from replicas.
 
-00:00:22.133 --> 00:00:29.000
+00:00:22.467 --> 00:00:29.333
 Switchover, leader kill, network partition, sync standby kill, VIP failover, Redis master kill.
 
-00:00:29.000 --> 00:00:31.567
+00:00:29.333 --> 00:00:31.900
 Zero acknowledged writes lost.
 
-00:00:39.900 --> 00:00:46.233
+00:00:40.233 --> 00:00:46.567
 Restore to a timestamp: the row written before it is back, the row written after it is not.
 
-00:00:50.400 --> 00:00:53.133
-Results from real lab and CI runs.
+00:00:50.733 --> 00:00:53.500
+Results from real test and CI runs.
 
-00:00:53.133 --> 00:00:57.033
+00:00:53.500 --> 00:00:57.400
 0 acknowledged writes lost across 6 failure drills.
 
-00:00:57.033 --> 00:01:00.100
+00:00:57.400 --> 00:01:00.467
 3.0 second write gap on a planned switchover.
 
-00:01:00.100 --> 00:01:06.533
+00:01:00.467 --> 00:01:06.900
 21.2 second write gap when the leader is killed.
 
-00:01:06.533 --> 00:01:10.800
+00:01:06.900 --> 00:01:11.167
 6 second point-in-time restore, right rows kept.
 
-00:01:11.433 --> 00:01:13.967
-Honest limits, straight from the README.
-
-00:01:13.967 --> 00:01:16.733
-Everything runs in Docker on one machine.
-
-00:01:16.733 --> 00:01:21.733
-WAL archiving uses the repo's own archiver, not a managed service.
-
-00:01:22.367 --> 00:01:23.733
+00:01:11.800 --> 00:01:13.167
 Habib Ahmed.
 
-00:01:23.733 --> 00:01:26.267
+00:01:13.167 --> 00:01:15.700
 Cloud and platform engineering.

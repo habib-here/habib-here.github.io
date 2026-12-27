@@ -16,7 +16,7 @@ limits:
   - Scans LocalStack, a throwaway kind cluster and deliberately weak lab code in the repo. It holds no client data.
   - Path scores use hand-set weights, so they rank paths, they don't predict odds.
   - The path model doesn't cover cross-account trust, VPC peering, Lambda roles or GCP yet.
-videos: { promo: sentinel-sweep-promo, promoLength: "1:19", demo: sentinel-sweep-demo, demoLength: "1:56" }
+videos: { promo: sentinel-sweep-promo, promoLength: "1:07", demo: sentinel-sweep-demo, demoLength: "1:44" }
 updated: 2026-12-16
 ---
 

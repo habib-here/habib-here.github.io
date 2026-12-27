@@ -17,7 +17,7 @@ limits:
   - PII detection is pattern based. Names and street addresses get through.
   - The verifier checks shape, not truth. It can prove a CSV has the promised columns, not that the numbers are right.
   - No streaming yet, and Compose only.
-videos: { promo: agent-control-tower-promo, promoLength: "1:28", demo: agent-control-tower-demo, demoLength: "1:28" }
+videos: { promo: agent-control-tower-promo, promoLength: "1:14", demo: agent-control-tower-demo, demoLength: "1:15" }
 updated: 2026-12-16
 ---
 
