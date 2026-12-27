@@ -1,9 +1,9 @@
 ---
 title: Defense in depth network
 summary: A pfSense network split into four zones, with filtered web traffic, scanned uploads, VPN access and a dashboard of everything that crosses it.
-kind: open-source
-order: 39
-status: Open source
+kind: build
+order: 0
+status: Open source project
 featured: true
 builtWith: Muhammad Akash Waris, my VulnFox co-founder
 stack: [pfSense, OpenVPN, Open vSwitch, Zeek, Elasticsearch, Kibana, NGINX, ClamAV]
@@ -14,7 +14,6 @@ limits:
   - "It ran in GNS3 with virtual machines, not on physical switches."
   - "The web filter matches known patterns in the address, so it's a first layer and not a replacement for a full WAF."
   - "Port 80 only. A live site needs HTTPS in front."
-repo: https://github.com/waris206/Defense-in-Depth-Network-Security-Architecture
 updated: 2026-12-27
 ---
 

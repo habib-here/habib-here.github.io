@@ -35,7 +35,7 @@ export const CARE = { price: '$149', hours: 5, page: 'https://vulnfox.com/servic
 
 export const KINDS = {
   'open-source': { label: 'Code you can read today', tag: 'Open source', blurb: 'Public on GitHub, tests and limits included.' },
-  build: { label: 'Open source projects', tag: 'Open source project', blurb: 'Full systems for problems I kept seeing in cloud and DevOps job posts, run in Docker with their tests and limits written down.' },
+  build: { label: 'Open source projects', tag: 'Open source project', blurb: 'Full systems for problems I kept seeing in network, cloud and DevOps job posts, with their tests and limits written down.' },
   learning: { label: 'Learning builds', tag: 'Learning build', blurb: 'Kubernetes, AWS and GCP. Newer ground for me, so these run against kind and LocalStack, not paid cloud accounts.' },
   research: { label: 'Research and design', tag: 'Research', blurb: 'Longer pieces of work. Each one says plainly how far along it is.' },
 } as const;
