@@ -134,7 +134,7 @@ export const PROJECT_DIAGRAMS: Record<string, Diagram> = {
       { from: 'cp', to: 'fx', kind: 'accent' },
       { from: 'cp', to: 'rp' },
     ],
-    caption: 'The plan picks the smallest set of fixes that breaks every path. In the lab, requiring IMDSv2 breaks a path that closing SSH does not.',
+    caption: 'The plan picks the smallest set of fixes that breaks every path. In the test setup, requiring IMDSv2 breaks a path that closing SSH does not.',
   },
   postmaster: {
     title: 'Postmaster architecture: one YAML file per tenant renders the configuration for a shared mail fleet.',
@@ -420,7 +420,7 @@ export const SERVICE_DIAGRAMS: Record<string, Diagram> = {
       { from: 'b', to: 'c', kind: 'accent' },
       { from: 'c', to: 'f', kind: 'accent', label: 'one line' },
     ],
-    caption: 'From my Sentinel Sweep lab: findings are ranked by what can be chained, not by each tool\'s own severity label.',
+    caption: 'From my Sentinel Sweep test setup: findings are ranked by what can be chained, not by each tool\'s own severity label.',
   },
 };
 

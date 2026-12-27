@@ -8,7 +8,7 @@ import { KINDS } from '../../data/site';
 import { projects, work } from '../../data/content';
 
 const all = await projects();
-const groups = (['lab', 'learning', 'research', 'open-source'] as const).map((k) => ({ key: k, ...KINDS[k], items: all.filter((p) => p.data.kind === k) }));
+const groups = (['build', 'learning', 'research', 'open-source'] as const).map((k) => ({ key: k, ...KINDS[k], items: all.filter((p) => p.data.kind === k) }));
 const jobs = await work();
 const PROD = [
   { host: 'vulnfox.com', href: 'https://vulnfox.com', what: "VulnFox's site" },
@@ -17,8 +17,8 @@ const PROD = [
   { host: 'Jammu Softwares', href: '', what: 'Production infrastructure' },
 ];
 ---
-<Base title="Projects" description="Client work, lab builds, research and open source from Habib Ahmed. Every project says what was tested and what it doesn't cover.">
-  <PageHero title="Work, labs and research" lead="Client fixes first, then the systems I built to show how I work. Each project page says what I tested and where it stops.">
+<Base title="Projects" description="Client work, open source projects and research from Habib Ahmed. Every project says what was tested and what it doesn't cover.">
+  <PageHero title="Work, builds and research" lead="Client fixes first, then the systems I built to show how I work. Each project page says what I tested and where it stops.">
     <ul class="jump">
       <li><a href="#client-work">Client work</a></li>
       {groups.map((g) => <li><a href={`#${g.key}`}>{g.label}</a></li>)}
@@ -53,7 +53,7 @@ const PROD = [
         <div class="grid">
           {g.items.map((p) => <ProjectCard project={p} />)}
         </div>
-        {g.key === 'lab' && <p class="note">The lab videos use an AI text to speech voice, music generated from code, and captions burned in.</p>}
+        {g.key === 'build' && <p class="note">The project videos use an AI text to speech voice, music generated from code, and captions burned in.</p>}
       </div>
     </section>
   ))}

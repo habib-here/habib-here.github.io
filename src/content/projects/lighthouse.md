@@ -1,10 +1,10 @@
 ---
 title: Lighthouse
 summary: Monitoring and alerting a small team can actually run, without fifteen alerts for one dead host.
-kind: lab
+kind: build
 number: "01"
 order: 3
-status: Lab build
+status: Open source project
 featured: true
 withVulnfox: true
 stack: [Prometheus, Alertmanager, Grafana, Loki, Promtail, Blackbox exporter, Two custom exporters, Ansible]
@@ -15,7 +15,7 @@ stats:
   - { value: "3 cleared", label: chaos run alerts resolved after recovery }
 limits:
   - Runs on one Docker host with a fake Slack receiver.
-  - The email receiver fails on purpose in the lab, because the lab has no SMTP server.
+  - The email receiver fails on purpose in the test setup, because the test setup has no SMTP server.
   - The Ansible rollout is syntax checked in CI, not run on production servers.
 videos: { promo: lighthouse-promo, promoLength: "1:09", demo: lighthouse-demo, demoLength: "1:36" }
 updated: 2026-12-16

@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   const all = await posts();
   return rss({
     title: `${SITE.name}, writing`,
-    description: 'Notes from the lab on networking, Linux servers and failover.',
+    description: 'Notes from testing on networking, Linux servers and failover.',
     site: context.site ?? SITE.url,
     items: all.map((p) => ({ title: p.data.title, description: p.data.description, pubDate: p.data.date, link: `/writing/${p.id}/` })),
   });

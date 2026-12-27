@@ -1,10 +1,10 @@
 ---
 title: Agent Control Tower
 summary: One gateway for AI agents, with budgets, PII redaction, and checks that a finished job produced the file it promised.
-kind: lab
+kind: build
 number: "09"
 order: 7
-status: Lab build
+status: Open source project
 withVulnfox: true
 stack: [Python, PostgreSQL, Redis, OpenAI-compatible API, OpenTelemetry, Tempo, Grafana]
 stats:

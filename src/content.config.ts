@@ -9,7 +9,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    kind: z.enum(['lab', 'learning', 'research', 'open-source']),
+    kind: z.enum(['build', 'learning', 'research', 'open-source']),
     number: z.string().optional(),
     order: z.number(),
     status: z.string(),

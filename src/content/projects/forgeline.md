@@ -23,7 +23,7 @@ updated: 2026-12-16
 
 Most OT security write-ups stop at a DMZ. Forgeline is meant to show zero trust working all the way down to the controllers.
 
-The lab models a made-up site that treats water and bottles it. That gives two very different production cells: water treatment on Modbus and OPC UA with a higher security target, and a packaging line on S7comm with a lower one. There's also a remote pump station over a WAN link on DNP3, an IIoT zone with retrofit sensors, and a separate safety controller.
+The test setup models a made-up site that treats water and bottles it. That gives two very different production cells: water treatment on Modbus and OPC UA with a higher security target, and a packaging line on S7comm with a lower one. There's also a remote pump station over a WAN link on DNP3, an IIoT zone with retrofit sensors, and a separate safety controller.
 
 ## How it's laid out
 

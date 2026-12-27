@@ -1,6 +1,6 @@
 ---
 title: Your HA Postgres should be able to count its lost writes
-description: How I measure failover in my Quorum lab, from the client's side, instead of trusting the dashboard.
+description: How I measure failover in my Quorum test setup, from the client's side, instead of trusting the dashboard.
 date: 2026-12-15
 tags: [PostgreSQL, High availability, Testing]
 related: quorum
@@ -12,7 +12,7 @@ The dashboard will tell you a new leader was elected. It won't tell you whether 
 
 ## Count from the client
 
-In my Quorum lab, a probe writes through the front door every 50 ms while a chaos script breaks something. Every write carries a unique sequence number, and the probe keeps a list of every number the database acknowledged.
+In my Quorum test setup, a probe writes through the front door every 50 ms while a chaos script breaks something. Every write carries a unique sequence number, and the probe keeps a list of every number the database acknowledged.
 
 When the drill is over, it reads the table back from the new leader and compares.
 

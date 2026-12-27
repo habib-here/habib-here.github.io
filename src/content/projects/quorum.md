@@ -1,10 +1,10 @@
 ---
 title: Quorum
 summary: HA Postgres that proves it keeps your writes, tested by killing the leader on purpose.
-kind: lab
+kind: build
 number: "05"
 order: 4
-status: Lab build
+status: Open source project
 featured: true
 stack: [PostgreSQL 16, Patroni, etcd, HAProxy, keepalived, Redis Sentinel, WAL archiving with point-in-time restore, Prometheus]
 stats:
@@ -15,7 +15,7 @@ stats:
 limits:
   - Everything runs in Docker on one machine. Production HA needs three hosts in three zones.
   - WAL archiving uses the repo's own small archiver so the backup path is readable end to end. In production I'd use WAL-G or pgBackRest.
-  - No watchdog in containers, etcd without TLS and simple VRRP auth. Fine for a lab, each one listed with its production fix.
+  - No watchdog in containers, etcd without TLS and simple VRRP auth. Fine for a test setup, each one listed with its production fix.
   - Clients see errors during the gap. The fix is retries in the app or PgBouncer, left out here to keep the measurement honest.
 videos: { promo: quorum-promo, promoLength: "1:05", demo: quorum-demo, demoLength: "1:16" }
 updated: 2026-12-16

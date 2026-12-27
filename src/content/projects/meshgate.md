@@ -1,10 +1,10 @@
 ---
 title: Meshgate
 summary: Zero trust access across an office, AWS and OCI, with no VPN box and no public SSH.
-kind: lab
+kind: build
 number: "04"
 order: 1
-status: Lab build
+status: Open source project
 featured: true
 withVulnfox: true
 stack: [WireGuard, Headscale, nftables, SSH certificates (step-ca), Split DNS, CoreDNS, Prometheus, Terraform for AWS and OCI]

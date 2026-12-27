@@ -1,10 +1,10 @@
 ---
 title: Postmaster
 summary: One shared mail platform instead of one VM per customer, with each tenant's reputation kept apart.
-kind: lab
+kind: build
 number: "06"
 order: 6
-status: Lab build
+status: Open source project
 withVulnfox: true
 stack: [Kubernetes (kind), Postfix, Dovecot, Rspamd, Redis, DKIM rotation, Per-tenant sending pools, Prometheus and Grafana]
 stats:
@@ -13,7 +13,7 @@ stats:
   - { value: "33", label: unit tests pass }
   - { value: "0", label: open relay, backscatter or cross-tenant logins }
 limits:
-  - The lab has no internet access. One container plays every receiving mail provider, so no live provider has judged this setup.
+  - The test setup has no internet access. One container plays every receiving mail provider, so no live provider has judged this setup.
   - Pool IPs are documentation addresses. Binding live sending IPs per pool is the main production step, and it's described, not built.
   - Submission trusts the sender address. Production needs per-tenant logins checked against the sender domain.
 videos: { promo: postmaster-promo, promoLength: "1:08", demo: postmaster-demo, demoLength: "1:23" }
