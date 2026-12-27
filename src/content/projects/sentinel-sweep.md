@@ -1,10 +1,10 @@
 ---
 title: Sentinel Sweep
 summary: Four scanners in, a short ranked list of fixes out.
-kind: lab
+kind: build
 number: "07"
 order: 5
-status: Lab build
+status: Open source project
 withVulnfox: true
 stack: [Python, Prowler, kube-bench, Trivy, Checkov, LocalStack, kind]
 stats:
@@ -13,7 +13,7 @@ stats:
   - { value: "5 / 5", label: paths broken by the 5 recommended fixes }
   - { value: "25", label: unit tests pass }
 limits:
-  - Scans LocalStack, a throwaway kind cluster and deliberately weak lab code in the repo. It holds no client data.
+  - Scans LocalStack, a throwaway kind cluster and deliberately weak test code in the repo. It holds no client data.
   - Path scores use hand-set weights, so they rank paths, they don't predict odds.
   - The path model doesn't cover cross-account trust, VPC peering, Lambda roles or GCP yet.
 videos: { promo: sentinel-sweep-promo, promoLength: "1:07", demo: sentinel-sweep-demo, demoLength: "1:44" }
@@ -38,8 +38,8 @@ Sentinel Sweep takes the raw output of all four scanners plus a read-only invent
 6. **A choke-point plan** that picks the smallest set of fixes that breaks every path.
 7. **Fixes**: Terraform patches that keep comments, YAML edits for manifests, CLI runbook steps, and honest manual steps where a scanner can't know the answer.
 8. **A report and weekly diff** with stable finding ids, so new, fixed and still open are exact.
-9. **Least-privilege access** for the scans themselves, including a Kubernetes reader the lab proves can't list Secrets.
+9. **Least-privilege access** for the scans themselves, including a Kubernetes reader the test setup proves can't list Secrets.
 
 ## The part I like most
 
-The "what does fixing only this step do" table. In the lab, closing SSH to the world breaks zero paths on its own, because 443 still reaches the app and the app is where an SSRF bug reads the instance role's keys through IMDSv1. Requiring IMDSv2 breaks that path with a one-line change. A severity-sorted list would have sent you to SSH first.
+The "what does fixing only this step do" table. In the test setup, closing SSH to the world breaks zero paths on its own, because 443 still reaches the app and the app is where an SSRF bug reads the instance role's keys through IMDSv1. Requiring IMDSv2 breaks that path with a one-line change. A severity-sorted list would have sent you to SSH first.

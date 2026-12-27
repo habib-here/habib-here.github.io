@@ -72,17 +72,17 @@ const svc = await services();
         <div class="metric">
           <dt>Until reads were served again after one of two sites was killed mid traffic</dt>
           <dd class="fig">5.1 s<small>read recovery</small></dd>
-          <dd class="src">Lab, <a href="/projects/exit-ramp/">Exit Ramp</a></dd>
+          <dd class="src">Open source project, <a href="/projects/exit-ramp/">Exit Ramp</a></dd>
         </div>
         <div class="metric">
           <dt>Across six failure drills on a three node Postgres cluster, counted write by write</dt>
           <dd class="fig">0<small>acknowledged writes lost</small></dd>
-          <dd class="src">Lab, <a href="/projects/quorum/">Quorum</a></dd>
+          <dd class="src">Open source project, <a href="/projects/quorum/">Quorum</a></dd>
         </div>
         <div class="metric">
           <dt>Allow and deny cases, each tested with an actual TCP connection through the mesh</dt>
           <dd class="fig">30/30<small>access checks passed</small></dd>
-          <dd class="src">Lab, <a href="/projects/meshgate/">Meshgate</a></dd>
+          <dd class="src">Open source project, <a href="/projects/meshgate/">Meshgate</a></dd>
         </div>
       </dl>
     </div>
@@ -126,10 +126,10 @@ const svc = await services();
   <section aria-labelledby="feat-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="feat-h">Lab projects</h2>
+        <h2 id="feat-h">Open source projects</h2>
         <a class="more" href="/projects/">All {all.length} projects</a>
       </div>
-      <p class="intro">Personal builds run in Docker, not client work. Each page says what I tested and where it stops.</p>
+      <p class="intro">Full systems run in Docker. Each page says what I tested and where it stops.</p>
       <div class="grid">
         {featured.map((p) => <ProjectCard project={p} />)}
       </div>
@@ -141,7 +141,7 @@ const svc = await services();
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2 id="writing-h">Notes from the lab</h2>
+            <h2 id="writing-h">Notes from testing</h2>
           </div>
           <a class="more" href="/writing/">All writing</a>
         </div>

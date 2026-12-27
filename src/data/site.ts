@@ -24,10 +24,10 @@ export const NAV = [
 ];
 
 export const KINDS = {
-  lab: { label: 'Lab builds', tag: 'Lab build', blurb: 'Full systems for problems I kept seeing in cloud and DevOps job posts. Personal projects, run in Docker, not client work.' },
+  build: { label: 'Open source projects', tag: 'Open source project', blurb: 'Full systems for problems I kept seeing in cloud and DevOps job posts, run in Docker with their tests and limits written down.' },
   learning: { label: 'Learning builds', tag: 'Learning build', blurb: 'Kubernetes, AWS and GCP. Newer ground for me, so these run against kind and LocalStack, not paid cloud accounts.' },
   research: { label: 'Research and design', tag: 'Research', blurb: 'Longer pieces of work. Each one says plainly how far along it is.' },
-  'open-source': { label: 'Open source', tag: 'Open source', blurb: 'Public repos on GitHub that you can read today.' },
+  'open-source': { label: 'More open source', tag: 'Open source', blurb: 'Public repos on GitHub that you can read today.' },
 } as const;
 
 // verify: a public link where anyone can check the credential. Left empty until
