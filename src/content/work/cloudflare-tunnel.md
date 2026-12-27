@@ -5,7 +5,7 @@ quote: "Now it's all good. Still no errors."
 quoteFrom: "The client, in writing"
 order: 1
 stack: [Cloudflare Tunnel, cloudflared, QUIC, mtr, Next.js, PM2, NGINX]
-problem: "Visitors kept getting Cloudflare origin errors from a Next.js site hosted on the client's own server: 113 × 520, 16 × 522, 6 × 521 and 5 × 525 in one 24 hour window."
+problem: "Visitors kept getting Cloudflare origin errors from a Next.js site hosted on the client's own server: 113 × 520, 16 × 522, 6 × 521 and 5 × 525 in one 24 hour window."
 did: "Logged every incident with the apps checked locally, the network path traced to Cloudflare and the tunnel's own events. The apps were healthy each time, so I switched the tunnel from HTTP/2 to QUIC."
 outcome: "The client confirmed in writing that the errors stopped and their team saw the tunnels as stable."
 page: true

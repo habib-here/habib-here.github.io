@@ -538,7 +538,7 @@ figure.shot figcaption { background: var(--paper); border-top: 1px solid var(--l
 .service h2.next { margin-top: 32px; }
 section .service { border-bottom: 0; padding: 0; }
 .offer h2 { max-width: none; text-wrap: wrap; }
-@media (max-width: 759px) { .page-hero .with-aside { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; } }
+@media (max-width: 759px) { .page-hero .with-aside:not(:has(.lost)) { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; } }
 @media (max-width: 979px) { .net-stage { height: 260px; margin-top: 8px; } }
 .service .scope { margin-top: 24px; }
 .proof-rows .kind { color: var(--text-2); }
