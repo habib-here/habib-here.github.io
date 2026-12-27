@@ -3,62 +3,53 @@ WEBVTT
 00:00:00.700 --> 00:00:02.733
 Agent Control Tower demo.
 
-00:00:02.733 --> 00:00:07.700
-Every clip is real output from the lab or from CI, and names its source.
+00:00:02.733 --> 00:00:07.900
+Every clip is real output from a test run or from CI, and names its source.
 
-00:00:07.700 --> 00:00:11.433
-A lab build by Habib Ahmed, with VulnFox.
+00:00:07.900 --> 00:00:12.467
+An open source project by Habib Ahmed, with VulnFox.
 
-00:00:12.567 --> 00:00:14.467
+00:00:13.600 --> 00:00:15.500
 Bad keys get 401.
 
-00:00:14.467 --> 00:00:17.533
+00:00:15.500 --> 00:00:18.567
 Hard work goes to the cloud model and is billed.
 
-00:00:17.533 --> 00:00:21.300
+00:00:18.567 --> 00:00:22.333
 PII is redacted and keeps the call local.
 
-00:00:25.300 --> 00:00:28.300
+00:00:26.333 --> 00:00:29.333
 A team hits its budget and gets 402.
 
-00:00:28.300 --> 00:00:31.100
+00:00:29.333 --> 00:00:32.133
 40 parallel calls cannot overspend.
 
-00:00:31.100 --> 00:00:33.967
+00:00:32.133 --> 00:00:35.000
 Ledger and budgets agree to the cent.
 
-00:00:36.300 --> 00:00:40.900
+00:00:37.333 --> 00:00:41.933
 Done without a file, or the wrong shape: rejected, and the owner is told.
 
-00:00:40.900 --> 00:00:43.300
+00:00:41.933 --> 00:00:44.333
 Quiet agents are marked stuck.
 
-00:00:47.267 --> 00:00:50.000
-Results from real lab and CI runs.
+00:00:48.300 --> 00:00:51.067
+Results from real test and CI runs.
 
-00:00:50.000 --> 00:00:52.567
+00:00:51.067 --> 00:00:53.667
 30 of 30 end-to-end checks pass.
 
-00:00:52.567 --> 00:00:59.367
+00:00:53.667 --> 00:01:00.433
 40 parallel calls on a small budget: 11 ok, 29 refused, never overspent.
 
-00:00:59.367 --> 00:01:04.567
+00:01:00.433 --> 00:01:05.633
 0 lying agents accepted: no file or wrong shape is rejected.
 
-00:01:04.567 --> 00:01:07.067
+00:01:05.633 --> 00:01:08.133
 27 unit tests pass.
 
-00:01:07.700 --> 00:01:10.233
-Honest limits, straight from the README.
-
-00:01:10.233 --> 00:01:14.667
-Uses stand-in models, never a real Ollama or paid provider.
-
-00:01:14.667 --> 00:01:21.200
-LiteLLM and Langfuse were dropped for its own ~250-line gateway.
-
-00:01:21.833 --> 00:01:25.233
+00:01:08.767 --> 00:01:12.167
 Habib Ahmed, in collaboration with VulnFox.
 
-00:01:25.233 --> 00:01:28.333
+00:01:12.167 --> 00:01:15.267
 Cloud, network and security engineering.

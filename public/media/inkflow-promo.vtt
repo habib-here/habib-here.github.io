@@ -6,53 +6,41 @@ Inkflow.
 00:00:01.867 --> 00:00:04.933
 Event-driven OCR that scales to zero.
 
-00:00:04.933 --> 00:00:08.000
-A personal lab build by Habib Ahmed.
+00:00:04.933 --> 00:00:08.133
+An open source project by Habib Ahmed.
 
-00:00:08.667 --> 00:00:13.467
+00:00:08.800 --> 00:00:13.600
 Scanned invoices arrive in bursts: nothing for hours, then thousands.
 
-00:00:13.467 --> 00:00:18.067
+00:00:13.600 --> 00:00:18.200
 OCR ran inside the web request, so slow pages timed out.
 
-00:00:18.067 --> 00:00:23.000
+00:00:18.200 --> 00:00:23.133
 Users re-uploaded and the same file was processed and billed twice.
 
-00:00:23.633 --> 00:00:32.367
+00:00:23.767 --> 00:00:32.500
 Uploads raise events, workers scale from zero to match the queue, and duplicate and bad files are caught before they are processed.
 
-00:00:35.633 --> 00:00:43.500
+00:00:35.767 --> 00:00:43.633
 Built with S3 + SQS APIs on LocalStack, Kubernetes, kind, KEDA, Calico and Tesseract.
 
-00:00:44.133 --> 00:00:46.867
-Results from real lab and CI runs.
+00:00:44.267 --> 00:00:47.033
+Results from real test and CI runs.
 
-00:00:46.867 --> 00:00:51.800
+00:00:47.033 --> 00:00:52.000
 1,000 docs processed, 0 duplicates, accuracy 1.0.
 
-00:00:51.800 --> 00:00:55.967
+00:00:52.000 --> 00:00:56.167
 Workers scale 0 to 10 and back to 0 on kind.
 
-00:00:55.967 --> 00:00:58.700
+00:00:56.167 --> 00:00:58.867
 7 of 7 failure-mode checks pass.
 
-00:00:58.700 --> 00:01:06.000
+00:00:58.867 --> 00:01:06.167
 About $0.0074 per 1,000 docs, estimated from Cloud Run list prices.
 
-00:01:06.633 --> 00:01:09.167
-Honest limits, straight from the README.
-
-00:01:09.167 --> 00:01:13.533
-Runs on LocalStack and kind, not a real AWS account.
-
-00:01:13.533 --> 00:01:17.400
-The GCP version has no Pub/Sub handler yet.
-
-00:01:17.400 --> 00:01:21.633
-Test documents are clean renders, not real-world scans.
-
-00:01:22.267 --> 00:01:23.633
+00:01:06.800 --> 00:01:08.167
 Habib Ahmed.
 
-00:01:23.633 --> 00:01:26.167
+00:01:08.167 --> 00:01:10.700
 Cloud and platform engineering.

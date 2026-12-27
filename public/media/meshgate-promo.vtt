@@ -1,58 +1,76 @@
 WEBVTT
 
-00:00:00.700 --> 00:00:01.867
+00:00:00.208 --> 00:00:02.042
+Sara left the company on Friday.
+
+00:00:03.375 --> 00:00:03.875
+On Monday...
+
+00:00:03.875 --> 00:00:07.292
+Her VPN profile still opens everything.
+
+00:00:08.458 --> 00:00:14.458
+The office. The app on AWS. The database on OCI.
+
+00:00:14.458 --> 00:00:18.583
+We all share one profile. So who can reach what?
+
+00:00:19.708 --> 00:00:21.250
+Nobody can say.
+
+00:00:22.083 --> 00:00:25.000
+And when that one VPN box goes down...
+
+00:00:25.542 --> 00:00:27.750
+The whole office loses the cloud.
+
+00:00:29.333 --> 00:00:30.833
+Meet Meshgate.
+
+00:00:31.167 --> 00:00:38.542
+Zero trust access across your office, AWS and OCI. With no VPN box at all.
+
+00:00:38.917 --> 00:00:40.208
+No single box to fail.
+
+00:00:40.458 --> 00:00:44.000
+Every laptop and every site connects peer to peer, over WireGuard.
+
+00:00:44.417 --> 00:00:45.875
+And if the control plane goes down?
+
+00:00:46.125 --> 00:00:47.042
+Traffic keeps flowing.
+
+00:00:47.042 --> 00:00:51.417
+Worried about open ports? Each site's subnet router only dials out.
+
+00:00:51.708 --> 00:00:54.125
+No inbound ports. Anywhere.
+
+00:00:54.500 --> 00:00:56.292
+So who reaches what?
+
+00:00:56.750 --> 00:00:58.292
+One policy file decides.
+
+00:00:58.750 --> 00:01:00.333
+Everything else is denied.
+
+00:01:00.333 --> 00:01:07.000
+The firewall generator writes your AWS, OCI and office firewalls from that same file, and CI fails the moment they drift.
+
+00:01:07.167 --> 00:01:09.375
+And when someone leaves? Expire their node.
+
+00:01:10.875 --> 00:01:13.917
+In testing, Sara was locked out in one point two seconds.
+
+00:01:13.917 --> 00:01:18.250
+One file. Every site. No forgotten keys.
+
+00:01:19.083 --> 00:01:19.833
 Meshgate.
 
-00:00:01.867 --> 00:00:08.367
-Zero trust access across office, AWS and OCI with no VPN box.
-
-00:00:08.367 --> 00:00:12.100
-A lab build by Habib Ahmed, with VulnFox.
-
-00:00:12.733 --> 00:00:17.400
-An office NAS, an app on AWS and a database on OCI.
-
-00:00:17.400 --> 00:00:21.333
-One shared VPN gave everyone access to everything.
-
-00:00:21.333 --> 00:00:24.867
-Offboarding someone meant hoping their key was really gone.
-
-00:00:25.500 --> 00:00:28.133
-People sign in through one control plane.
-
-00:00:28.133 --> 00:00:33.333
-A WireGuard mesh joins the sites, and policy decides who reaches what.
-
-00:00:37.500 --> 00:00:44.433
-Built with WireGuard, Headscale, Tailscale, nftables, SSH CA and Prometheus.
-
-00:00:45.067 --> 00:00:47.800
-Results from real lab and CI runs.
-
-00:00:47.800 --> 00:00:52.533
-30 of 30 access checks: allowed and denied as written.
-
-00:00:52.533 --> 00:00:55.167
-8 of 8 split DNS checks pass.
-
-00:00:55.167 --> 00:01:00.533
-6 of 6 SSH certificate checks, expired certs refused.
-
-00:01:00.533 --> 00:01:04.667
-1.1 seconds to lock out an offboarded laptop.
-
-00:01:05.300 --> 00:01:07.833
-Honest limits, straight from the README.
-
-00:01:07.833 --> 00:01:10.933
-The three sites are Docker networks on one host.
-
-00:01:10.933 --> 00:01:15.333
-Cloud Terraform is validated, not applied to a paid account.
-
-00:01:15.967 --> 00:01:19.367
-Habib Ahmed, in collaboration with VulnFox.
-
-00:01:19.367 --> 00:01:22.467
-Cloud, network and security engineering.
+00:01:20.375 --> 00:01:24.167
+It's open source. Scan the code, and try it yourself.

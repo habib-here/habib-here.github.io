@@ -17,7 +17,7 @@ limits:
   - HAProxy stands in for Cloudflare in the lab. Cloudflare's own health checks run less often on lower plans, so failover in production is slower.
   - The provider Terraform is validated in CI, not applied.
   - Replication is asynchronous, so a kill can lose the last moment of writes. This run lost none.
-videos: { promo: exit-ramp-promo, promoLength: "1:24", demo: exit-ramp-demo, demoLength: "1:26" }
+videos: { promo: exit-ramp-promo, promoLength: "1:09", demo: exit-ramp-demo, demoLength: "1:11" }
 updated: 2026-12-16
 ---
 

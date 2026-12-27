@@ -3,62 +3,53 @@ WEBVTT
 00:00:00.700 --> 00:00:02.500
 ClickOps Rescue demo.
 
-00:00:02.500 --> 00:00:07.467
-Every clip is real output from the lab or from CI, and names its source.
+00:00:02.500 --> 00:00:07.667
+Every clip is real output from a test run or from CI, and names its source.
 
-00:00:07.467 --> 00:00:10.533
-A personal lab build by Habib Ahmed.
+00:00:07.667 --> 00:00:10.867
+An open source project by Habib Ahmed.
 
-00:00:11.667 --> 00:00:21.033
+00:00:12.000 --> 00:00:21.367
 The scanner walks the console-built account and lists 6 findings, from a wildcard S3 policy to SSH open to the internet.
 
-00:00:23.133 --> 00:00:28.433
+00:00:23.467 --> 00:00:28.767
 Generated import blocks bring 25 existing resources under Terraform.
 
-00:00:28.433 --> 00:00:31.033
+00:00:28.767 --> 00:00:31.367
 A re-plan shows no changes.
 
-00:00:36.267 --> 00:00:39.967
+00:00:36.600 --> 00:00:40.300
 The fix pass is applied as normal reviewed Terraform.
 
-00:00:39.967 --> 00:00:42.733
+00:00:40.300 --> 00:00:43.067
 The scanner then finds 0 issues.
 
-00:00:47.267 --> 00:00:50.967
+00:00:47.600 --> 00:00:51.300
 Versioning suspended and RDP opened by hand.
 
-00:00:50.967 --> 00:00:55.467
+00:00:51.300 --> 00:00:55.800
 Terraform's plan and the unmanaged-resource scan both catch it.
 
-00:00:58.267 --> 00:01:04.533
+00:00:58.600 --> 00:01:04.867
 Unit tests, terraform validate on every module, and Checkov with 0 failed checks.
 
-00:01:08.767 --> 00:01:11.500
-Results from real lab and CI runs.
+00:01:09.100 --> 00:01:11.867
+Results from real test and CI runs.
 
-00:01:11.500 --> 00:01:15.967
+00:01:11.867 --> 00:01:16.367
 25 resources imported, and a re-plan shows no changes.
 
-00:01:15.967 --> 00:01:20.167
+00:01:16.367 --> 00:01:20.533
 Security findings go from 6 to 0 after the fix pass.
 
-00:01:20.167 --> 00:01:22.967
+00:01:20.533 --> 00:01:23.367
 2 of 2 drift checks caught a console change.
 
-00:01:22.967 --> 00:01:27.400
+00:01:23.367 --> 00:01:27.800
 245 Checkov checks passed, 0 failed.
 
-00:01:28.067 --> 00:01:30.600
-Honest limits, straight from the README.
-
-00:01:30.600 --> 00:01:36.167
-Runs against LocalStack in CI. No real AWS account was used.
-
-00:01:36.167 --> 00:01:39.733
-Production modules are validated, not applied.
-
-00:01:40.367 --> 00:01:41.733
+00:01:28.433 --> 00:01:29.800
 Habib Ahmed.
 
-00:01:41.733 --> 00:01:44.267
+00:01:29.800 --> 00:01:32.333
 Cloud and platform engineering.

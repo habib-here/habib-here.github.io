@@ -7,6 +7,7 @@ status: Open source
 featured: false
 stack: [Python, FastAPI, PostgreSQL, Redis, WireGuard, Rust, QUIC]
 repo: https://github.com/habib-here/Automated-Zero-Trust-WireGuard-VPN-Control-Plane
+videos: { promo: wg-ztna-control-plane-promo, promoLength: "1:27" }
 updated: 2026-12-16
 ---
 

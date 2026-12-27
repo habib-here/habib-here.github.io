@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.375
+It's late, and I'm pasting another WireGuard key into the server config.
+
+00:00:06.292 --> 00:00:07.375
+By hand.
+
+00:00:08.250 --> 00:00:13.833
+Whose laptop is this key? Who added it? Is that address already taken?
+
+00:00:15.417 --> 00:00:16.500
+Nobody knows.
+
+00:00:17.000 --> 00:00:18.542
+And when someone leaves...
+
+00:00:18.708 --> 00:00:20.458
+Their key just stays.
+
+00:00:21.167 --> 00:00:25.625
+One wrong line in this file, and the tunnel can stop for everyone.
+
+00:00:26.208 --> 00:00:30.125
+So we built a zero trust control plane for WireGuard.
+
+00:00:30.625 --> 00:00:33.625
+It decides who may hold a key, and for how long.
+
+00:00:34.125 --> 00:00:37.083
+Before anyone touches a key, they prove who they are.
+
+00:00:37.333 --> 00:00:41.458
+Multi-factor sign-in asks for a password, and a one-time code.
+
+00:00:42.042 --> 00:00:46.833
+Guessing? Five wrong tries, and account lockout shuts them out for thirty minutes.
+
+00:00:47.333 --> 00:00:49.875
+New laptop? Register it by its public key.
+
+00:00:49.958 --> 00:00:52.958
+The built-in address manager gives it the next free address.
+
+00:00:53.375 --> 00:00:54.292
+Never a duplicate.
+
+00:00:54.875 --> 00:00:55.875
+Someone leaves?
+
+00:00:56.333 --> 00:00:59.250
+Zero trust revocation removes their key from WireGuard.
+
+00:01:00.000 --> 00:01:00.708
+At once.
+
+00:01:01.375 --> 00:01:04.042
+And when you need to know who did what?
+
+00:01:04.542 --> 00:01:08.333
+Tamper-evident audit logs sign and chain every action.
+
+00:01:08.875 --> 00:01:11.958
+Change one entry, and the chain gives it away.
+
+00:01:12.583 --> 00:01:16.708
+Every key has an owner. Every change leaves a record.
+
+00:01:17.500 --> 00:01:20.708
+The code is open. Scan it, and see for yourself.

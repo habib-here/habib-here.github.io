@@ -17,7 +17,7 @@ limits:
   - WAL archiving uses the repo's own small archiver so the backup path is readable end to end. In production I'd use WAL-G or pgBackRest.
   - No watchdog in containers, etcd without TLS and simple VRRP auth. Fine for a lab, each one listed with its production fix.
   - Clients see errors during the gap. The fix is retries in the app or PgBouncer, left out here to keep the measurement honest.
-videos: { promo: quorum-promo, promoLength: "1:15", demo: quorum-demo, demoLength: "1:26" }
+videos: { promo: quorum-promo, promoLength: "1:05", demo: quorum-demo, demoLength: "1:16" }
 updated: 2026-12-16
 ---
 

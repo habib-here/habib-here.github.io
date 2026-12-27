@@ -16,7 +16,7 @@ limits:
   - The lab has no internet access. One container plays every receiving mail provider, so no live provider has judged this setup.
   - Pool IPs are documentation addresses. Binding live sending IPs per pool is the main production step, and it's described, not built.
   - Submission trusts the sender address. Production needs per-tenant logins checked against the sender domain.
-videos: { promo: postmaster-promo, promoLength: "1:21", demo: postmaster-demo, demoLength: "1:35" }
+videos: { promo: postmaster-promo, promoLength: "1:08", demo: postmaster-demo, demoLength: "1:23" }
 updated: 2026-12-16
 ---
 
