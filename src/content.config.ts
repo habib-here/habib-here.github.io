@@ -47,6 +47,7 @@ const work = defineCollection({
     page: z.boolean().default(false),
     when: z.string().optional(),
     quote: z.string().optional(),
+    seoTitle: z.string().optional(),
     quoteFrom: z.string().optional(),
     rating: z.number().optional(),
     figures: z.array(z.object({ value: z.string(), small: z.string(), label: z.string() })).default([]),

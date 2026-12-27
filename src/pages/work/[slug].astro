@@ -18,7 +18,7 @@ const { Content } = await render(job);
 const arch = CASE_DIAGRAMS[job.id];
 const jsonld = [{ '@type': 'CreativeWork', name: d.title, description: d.summary, url: `${SITE.url}/work/${job.id}/`, author: { '@type': 'Person', name: SITE.name } }];
 ---
-<Base title={`${d.title}, client case study`} description={d.summary} type="article" jsonld={jsonld}>
+<Base title={d.seoTitle ?? `${d.title}, client case study`} description={d.summary} type="article" jsonld={jsonld}>
   <PageHero title={d.title} lead={d.outcome} crumbs={[{ href: '/work/', label: 'Client work' }]}>
     <dl class="meta">
       <dt class="label">Type</dt><dd>Client job, name and domain withheld</dd>
