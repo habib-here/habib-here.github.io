@@ -1,6 +1,6 @@
 ---
 title: Firewalls, VLANs and dual WAN
-headline: Rules that match what you need, and a description of each one
+headline: Staff, guests and cameras kept apart
 summary: pfSense and OpenWrt set up so staff, guests and devices stay apart, and each internet line carries the traffic you want on it.
 order: 4
 symptom: Two internet lines and no plan for them, or cameras and guests on the same network as staff.

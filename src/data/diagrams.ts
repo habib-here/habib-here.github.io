@@ -403,7 +403,7 @@ export const SERVICE_DIAGRAMS: Record<string, Diagram> = {
   },
   'cloudflare-errors': {
     title: 'The error page can come from any hop between Cloudflare and the app.',
-    tiers: ['Visitor', 'Edge', 'Path', 'Your server'],
+    tiers: ['Visitor', 'Edge', 'Path', 'Server'],
     nodes: [
       { id: 'v', label: 'Visitors', tier: 0 },
       { id: 'cf', label: 'Cloudflare', tier: 1 },
@@ -421,7 +421,7 @@ export const SERVICE_DIAGRAMS: Record<string, Diagram> = {
   },
   'firewalls-routers': {
     title: 'Two internet lines and three groups of devices, with rules between them.',
-    tiers: ['Internet', 'Firewall', 'Your network'],
+    tiers: ['Internet', 'Firewall', 'Inside'],
     nodes: [
       { id: 'a', label: 'Line 1', tier: 0 },
       { id: 'b', label: 'Line 2', tier: 0 },
@@ -440,7 +440,7 @@ export const SERVICE_DIAGRAMS: Record<string, Diagram> = {
   },
   'coolify-docker': {
     title: 'A push to Git becomes a running app on your server, with backups kept elsewhere.',
-    tiers: ['Your team', 'Your server', 'Off the server'],
+    tiers: ['Your team', 'Server', 'Off-site'],
     nodes: [
       { id: 'g', label: 'Push to Git', tier: 0 },
       { id: 'c', label: 'Coolify', tier: 1, accent: true },

@@ -27,4 +27,4 @@ Most WireGuard setups are a config file and a shared folder of keys. This puts a
 
 ## History
 
-I built it with Muhammad Akash Waris and Abdullah Noman, and it's licensed under AGPL-3.0. The newer control channel is written in Rust over QUIC. This control plane is also the policy decision point in my [Forgeline](/projects/forgeline/) design.
+I built it with Muhammad Akash Waris and Abdullah Noman, and it's licensed under AGPL-3.0. A newer control channel in Rust over QUIC isn't in the public repo yet. This control plane is also the policy decision point in my [Forgeline](/projects/forgeline/) design.

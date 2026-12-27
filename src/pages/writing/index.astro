@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import Band from '../../components/Band.astro';
 import { posts, fmtDate } from '../../data/content';
 const all = await posts();
 ---
@@ -17,4 +18,5 @@ const all = await posts();
       </ul>
     </div>
   </section>
+  <Band title="Stuck on something like this?" />
 </Base>

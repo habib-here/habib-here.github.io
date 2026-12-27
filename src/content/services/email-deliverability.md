@@ -1,7 +1,7 @@
 ---
 title: SPF, DKIM and DMARC for your email
-headline: SPF, DKIM and DMARC that agree with each other
-summary: Records set up for every service that sends as your domain, then proven with test emails and the headers that come back.
+headline: Email that proves it came from you
+summary: SPF, DKIM and DMARC set up for every service that sends as your domain, then proven with test emails and the headers that come back.
 order: 7
 symptom: Your invoices and order emails land in spam.
 price: "$60"

@@ -1,12 +1,17 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Quote from './Quote.astro';
+import { services } from '../data/content';
 interface Props { jobs: CollectionEntry<'work'>[] }
 const { jobs } = Astro.props;
+// Each job points at the service that fixes the same problem.
+const svc = await services();
+const serviceFor = (id: string) => svc.find((s) => s.data.work.includes(id));
 ---
 <ul class="cases">
   {jobs.map((w) => {
     const d = w.data;
+    const s = serviceFor(w.id);
     return (
       <li class="case" id={`job-${w.id}`}>
         <div>
@@ -24,7 +29,12 @@ const { jobs } = Astro.props;
           ) : <p>{d.summary}</p>}
           {d.quote && <Quote text={d.quote} from={d.quoteFrom ?? `Client review on Upwork, ${d.rating} out of 5`} />}
           {d.stack.length > 0 && <p class="stackline">{d.stack.join(', ')}</p>}
-          {d.page && <p><a class="more" href={`/work/${w.id}/`}>Read the case study<span class="sr-only">: {d.title}</span></a></p>}
+          {(d.page || s) && (
+            <p class="case-links">
+              {d.page && <a href={`/work/${w.id}/`}>Read the case study<span class="sr-only">: {d.title}</span></a>}
+              {s && <span>Similar problem? <a href={`/services/${s.id}/`}>{s.data.title}</a>{s.data.price && `, from ${s.data.price}`}</span>}
+            </p>
+          )}
         </div>
       </li>
     );
