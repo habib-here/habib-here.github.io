@@ -3,45 +3,19 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Band from '../../components/Band.astro';
-import Cases from '../../components/Cases.astro';
 import { KINDS } from '../../data/site';
-import { projects, work } from '../../data/content';
+import { projects } from '../../data/content';
 
 const all = await projects();
-const groups = (['build', 'learning', 'research', 'open-source'] as const).map((k) => ({ key: k, ...KINDS[k], items: all.filter((p) => p.data.kind === k) }));
-const jobs = await work();
-const PROD = [
-  { host: 'vulnfox.com', href: 'https://vulnfox.com', what: "VulnFox's site" },
-  { host: 'dibase.store', href: 'https://dibase.store', what: 'My solo build: Django, Cloudflare R2, Oracle Cloud, NGINX with hardened TLS' },
-  { host: 'app.iostorrent.com', href: 'https://app.iostorrent.com', what: 'Production server' },
-  { host: 'Jammu Softwares', href: '', what: 'Production infrastructure' },
-];
+const groups = (['open-source', 'build', 'research', 'learning'] as const).map((k) => ({ key: k, ...KINDS[k], items: all.filter((p) => p.data.kind === k) }));
 ---
-<Base title="Projects" description="Client work, open source projects and research from Habib Ahmed. Every project says what was tested and what it doesn't cover.">
-  <PageHero title="Work, builds and research" lead="Client fixes first, then the systems I built to show how I work. Each project page says what I tested and where it stops.">
+<Base title="Projects" description="Networks, VPNs, failover and monitoring built by Habib Ahmed. Every project says what was tested and what it doesn't cover.">
+  <PageHero title="Projects" lead="Systems I built to solve problems I kept seeing in job posts. Each page says what was tested and where it stops.">
     <ul class="jump">
-      <li><a href="#client-work">Client work</a></li>
       {groups.map((g) => <li><a href={`#${g.key}`}>{g.label}</a></li>)}
     </ul>
+    <p class="sub" id="client-work" style="margin-top:20px">Looking for paid jobs and reviews? They're on <a href="/work/">Client work</a>.</p>
   </PageHero>
-
-  <section id="client-work" aria-labelledby="client-h">
-    <div class="wrap">
-      <div>
-        <h2 id="client-h">Client work</h2>
-        <p class="intro">Freelance jobs, mostly through Upwork. I leave client names out, and give a result only where there is one I can point to.</p>
-      </div>
-      <Cases jobs={jobs} />
-      <div class="prod">
-        <h3>Production I look after</h3>
-        <ul>
-          {PROD.map((p) => (
-            <li><strong>{p.href ? <a href={p.href}>{p.host}</a> : p.host}</strong><br><span class="muted">{p.what}</span></li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
 
   {groups.map((g) => g.items.length > 0 && (
     <section id={g.key} aria-labelledby={`${g.key}-h`}>

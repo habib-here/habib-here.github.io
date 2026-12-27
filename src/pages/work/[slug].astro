@@ -19,7 +19,7 @@ const arch = CASE_DIAGRAMS[job.id];
 const jsonld = [{ '@type': 'CreativeWork', name: d.title, description: d.summary, url: `${SITE.url}/work/${job.id}/`, author: { '@type': 'Person', name: SITE.name } }];
 ---
 <Base title={`${d.title}, client case study`} description={d.summary} type="article" jsonld={jsonld}>
-  <PageHero title={d.title} lead={d.outcome} crumbs={[{ href: '/projects/', label: 'Projects' }, { href: '/projects/#client-work', label: 'Client work' }]}>
+  <PageHero title={d.title} lead={d.outcome} crumbs={[{ href: '/work/', label: 'Client work' }]}>
     <dl class="meta">
       <dt class="label">Type</dt><dd>Client job, name and domain withheld</dd>
       <dt class="label">Stack</dt><dd>{d.stack.join(', ')}</dd>
@@ -29,7 +29,7 @@ const jsonld = [{ '@type': 'CreativeWork', name: d.title, description: d.summary
     <div class="wrap">
       <dl class="pio">
         {d.problem && <div><dt>Problem</dt><dd>{d.problem}</dd></div>}
-        {d.did && <div><dt>Implementation</dt><dd>{d.did}</dd></div>}
+        {d.did && <div><dt>What I did</dt><dd>{d.did}</dd></div>}
         {d.outcome && <div><dt>Outcome</dt><dd>{d.outcome}</dd></div>}
       </dl>
       {d.figures.length > 0 && (
@@ -47,9 +47,13 @@ const jsonld = [{ '@type': 'CreativeWork', name: d.title, description: d.summary
             <h2>Kept private</h2>
             <p>The client's name, domain, server addresses and configuration.</p>
           </div>
+          <div class="box">
+            <h2>Same problem?</h2>
+            <p><a href="/services/cloudflare-errors/">What a fix includes and what it starts at</a></p>
+          </div>
         </aside>
       </div>
     </div>
   </section>
-  <Band title="Errors behind Cloudflare?" intro="Send me what you're running and what the errors say. I'll tell you straight whether it looks like the same kind of problem." />
+  <Band title="Errors behind Cloudflare?" intro="Tell me the error code and what sits behind Cloudflare. I'll say whether it looks like the same kind of problem." about="cloudflare-errors" />
 </Base>

@@ -17,8 +17,9 @@ earlier site at habib-portfolio-b2c.pages.dev (look and feel only, never copied,
 ## Intent
 
 The site is for people deciding whether to hire Habib for network, VPN, server and cloud
-security work. Every page should get them to one of two places: a project page that
-shows the work, or the Upwork and contact links. Copy is plain and first person.
+security work. They arrive with something broken, so pages open with
+their problem in their words, then the price, then proof from a client or a project. Every page
+ends at the contact page or Upwork. Copy is plain and first person.
 
 ## Guardrails
 
@@ -28,7 +29,8 @@ Keep:
 - Mono only for code, figures and measurements.
 - Content visible at rest. Motion is limited to Lenis scrolling, the Vanta NET lines in the
   home hero (desktop only, off under reduced motion) and a short fade when leaving a page.
-- Every number on the site comes from a lab run, CI, a public README or a client fact.
+- Every number on the site comes from a test run, CI, a public README or a client fact.
+- Client quotes are copied word for word from the review or message, with the source beside them.
 
 Never add:
 - Gradients, shadows, blur, glows, transparency effects, dithering or rounded cards.

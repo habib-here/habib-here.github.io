@@ -4,6 +4,7 @@ description: How I measure failover in my Quorum test setup, from the client's s
 date: 2026-12-15
 tags: [PostgreSQL, High availability, Testing]
 related: quorum
+service: monitoring-reliability
 ---
 
 A lot of setups are called "HA Postgres". Very few of them can answer the question that matters after a failover: did we lose any orders?

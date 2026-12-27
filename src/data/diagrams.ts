@@ -314,9 +314,54 @@ export const PROJECT_DIAGRAMS: Record<string, Diagram> = {
       { from: 'ip', to: 'au', kind: 'dashed' },
       { from: 'sm', to: 'wg', kind: 'accent', label: 'wg set' },
     ],
-    caption: 'A peer cannot skip from requested to active without approval, and a revoked peer leaves the interface straight away.',
+    caption: 'A peer cannot skip from requested to active without approval, and every step lands in the audit log.',
   },
 };
+
+export const EXTRA_PROJECT_DIAGRAMS: Record<string, Diagram> = {
+  'defense-in-depth': {
+    title: 'Defense in depth network: pfSense separates the zones, the proxy checks web traffic and Zeek sees a copy of everything.',
+    tiers: ['Outside', 'Perimeter', 'Zones', 'Behind the proxy'],
+    nodes: [
+      { id: 'v', label: 'Visitors', tier: 0 },
+      { id: 'r', label: 'Remote staff on OpenVPN', tier: 0 },
+      { id: 'pf', label: 'pfSense, blocked by default', tier: 1, accent: true },
+      { id: 'px', label: 'Public zone: proxy and upload scan', tier: 2, accent: true },
+      { id: 'st', label: 'Staff zone', tier: 2 },
+      { id: 'ad', label: 'Admin zone: Zeek and Kibana', tier: 2 },
+      { id: 'w', label: 'Web server', tier: 3 },
+    ],
+    links: [
+      { from: 'v', to: 'pf', kind: 'accent' },
+      { from: 'r', to: 'pf' },
+      { from: 'pf', to: 'px', kind: 'accent', label: 'web' },
+      { from: 'pf', to: 'st', label: 'VPN' },
+      { from: 'px', to: 'st', kind: 'blocked' },
+      { from: 'pf', to: 'ad', kind: 'dashed', label: 'traffic copy' },
+      { from: 'px', to: 'w', kind: 'accent', label: 'clean' },
+    ],
+    caption: 'A hacked web server has no way into the staff zone, and the VPN never reaches the admin zone.',
+  },
+  'file-integrity-monitor': {
+    title: 'File integrity monitor: a change in a watched folder is fingerprinted and written to an append-only log.',
+    tiers: ['On the server', 'Monitor', 'Record'],
+    nodes: [
+      { id: 'f', label: 'Watched folders', tier: 0 },
+      { id: 's', label: 'Wait until the file is complete', tier: 1 },
+      { id: 'h', label: 'SHA-256 fingerprint', tier: 1, accent: true },
+      { id: 'l', label: 'Dated log, added to only', tier: 2, accent: true },
+      { id: 't', label: 'Your log tool', tier: 2, muted: true },
+    ],
+    links: [
+      { from: 'f', to: 's', kind: 'accent', label: 'change' },
+      { from: 's', to: 'h' },
+      { from: 'h', to: 'l', kind: 'accent' },
+      { from: 'l', to: 't', kind: 'dashed' },
+    ],
+    caption: 'Ship the log off the machine, so an intruder cannot edit their own trail.',
+  },
+};
+Object.assign(PROJECT_DIAGRAMS, EXTRA_PROJECT_DIAGRAMS);
 
 export const CASE_DIAGRAMS: Record<string, Diagram> = {
   'cloudflare-tunnel': {
@@ -355,6 +400,59 @@ export const SERVICE_DIAGRAMS: Record<string, Diagram> = {
       { from: 'p', to: 'd', kind: 'blocked' },
     ],
     caption: 'Who can reach what is decided in one place, and the deny cases are tested too.',
+  },
+  'cloudflare-errors': {
+    title: 'The error page can come from any hop between Cloudflare and the app.',
+    tiers: ['Visitor', 'Edge', 'Path', 'Your server'],
+    nodes: [
+      { id: 'v', label: 'Visitors', tier: 0 },
+      { id: 'cf', label: 'Cloudflare', tier: 1 },
+      { id: 't', label: 'Tunnel or network path', tier: 2, accent: true },
+      { id: 'n', label: 'NGINX', tier: 3 },
+      { id: 'a', label: 'App', tier: 3 },
+    ],
+    links: [
+      { from: 'v', to: 'cf' },
+      { from: 'cf', to: 't', kind: 'accent' },
+      { from: 't', to: 'n', kind: 'accent' },
+      { from: 'n', to: 'a' },
+    ],
+    caption: 'I log each hop while the error happens, so the fix goes where the fault is.',
+  },
+  'firewalls-routers': {
+    title: 'Two internet lines and three groups of devices, with rules between them.',
+    tiers: ['Internet', 'Firewall', 'Your network'],
+    nodes: [
+      { id: 'a', label: 'Line 1', tier: 0 },
+      { id: 'b', label: 'Line 2', tier: 0 },
+      { id: 'f', label: 'pfSense or OpenWrt', tier: 1, accent: true },
+      { id: 's', label: 'Staff', tier: 2 },
+      { id: 'g', label: 'Guests and cameras', tier: 2, muted: true },
+    ],
+    links: [
+      { from: 'a', to: 'f', kind: 'accent' },
+      { from: 'b', to: 'f' },
+      { from: 'f', to: 's', kind: 'accent' },
+      { from: 'f', to: 'g' },
+      { from: 'g', to: 's', kind: 'blocked' },
+    ],
+    caption: 'Guests and cameras get the internet. They get nothing on the staff side.',
+  },
+  'coolify-docker': {
+    title: 'A push to Git becomes a running app on your server, with backups kept elsewhere.',
+    tiers: ['Your team', 'Your server', 'Off the server'],
+    nodes: [
+      { id: 'g', label: 'Push to Git', tier: 0 },
+      { id: 'c', label: 'Coolify', tier: 1, accent: true },
+      { id: 'a', label: 'Your apps, over HTTPS', tier: 1 },
+      { id: 'b', label: 'Backups, restore tested', tier: 2 },
+    ],
+    links: [
+      { from: 'g', to: 'c', kind: 'accent' },
+      { from: 'c', to: 'a', kind: 'accent' },
+      { from: 'a', to: 'b', kind: 'dashed' },
+    ],
+    caption: 'The server and its bill are in your name. I can leave and it keeps working.',
   },
   'servers-hardening': {
     title: 'Visitors reach the origin only through Cloudflare. Direct connections are dropped.',

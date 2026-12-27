@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Band from '../../components/Band.astro';
+import Diagram from '../../components/Diagram.astro';
+import Quote from '../../components/Quote.astro';
+import { SERVICE_DIAGRAMS } from '../../data/diagrams';
+import { services } from '../../data/content';
+import { LINKS, SITE } from '../../data/site';
+import { getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await services()).map((s) => ({ params: { slug: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const d = s.data;
+const proof = (await Promise.all(d.proof.map((id) => getEntry('projects', id)))).filter((p) => p !== undefined);
+const jobs = (await Promise.all(d.work.map((id) => getEntry('work', id)))).filter((w) => w !== undefined);
+const quoted = jobs.find((w) => w.data.quote);
+const url = `${SITE.url}/services/${s.id}/`;
+const jsonld: Record<string, unknown>[] = [
+  {
+    '@type': 'Service', name: d.title, description: d.summary, url, serviceType: d.seoTitle,
+    provider: { '@id': `${SITE.url}/#person` }, areaServed: 'Worldwide',
+    ...(d.price ? { offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: d.price.replace('$', ''), priceCurrency: 'USD' } } } : {}),
+  },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Services', item: `${SITE.url}/services/` },
+    { '@type': 'ListItem', position: 2, name: d.title, item: url },
+  ] },
+];
+---
+<Base title={d.seoTitle} description={d.summary} jsonld={jsonld}>
+  <PageHero title={d.headline} lead={d.summary} crumbs={[{ href: '/services/', label: 'Services' }]}>
+    <div class="actions">
+      <a class="btn solid" href={`/contact/?about=${s.id}`}>Tell me about it</a>
+      <a class="btn" href={LINKS.upwork} rel="me">Hire me on Upwork</a>
+    </div>
+    <p class="terms">
+      {d.price ? <><strong>From {d.price}.</strong> {d.priceFor}</> : <><strong>Priced after a look.</strong> You get the scope and the price in writing before any work starts.</>}
+    </p>
+  </PageHero>
+
+  <section aria-label="What it covers">
+    <div class="wrap"><div class="service">
+      <div>
+        <h2>Good fits</h2>
+        <ul class="deliver">{d.fits.map((x) => <li>{x}</li>)}</ul>
+        <h2 class="next">What you get</h2>
+        <ul class="deliver">{d.deliverables.map((x) => <li>{x}</li>)}</ul>
+        {d.scope && <p class="scope">{d.scope}</p>}
+      </div>
+      <div>
+        {SERVICE_DIAGRAMS[s.id] && <Diagram d={SERVICE_DIAGRAMS[s.id]} id={`svc-${s.id}`} compact />}
+        <p class="stackline muted" style="margin-top:16px">{d.tools.join(', ')}</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section aria-labelledby="proof-h">
+    <div class="wrap">
+      <h2 id="proof-h">Where I've done it</h2>
+      <ul class="rows proof-rows">
+        {jobs.map((w) => (
+          <li>
+            <span class="kind">Client work</span>
+            <div><h3><a href={w.data.page ? `/work/${w.id}/` : `/work/#job-${w.id}`}>{w.data.title}</a></h3><p class="summary">{w.data.outcome ?? w.data.did}</p>{w === quoted && <Quote text={w.data.quote!} from={w.data.quoteFrom ?? `Client review on Upwork, ${w.data.rating} out of 5`} />}</div>
+          </li>
+        ))}
+        {proof.map((p) => (
+          <li>
+            <span class="kind">{p.data.kind === 'research' ? p.data.status : 'Open source'}</span>
+            <div><h3><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3><p class="summary">{p.data.summary}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {d.faq.length > 0 && (
+    <section aria-labelledby="faq-h">
+      <div class="wrap">
+        <h2 id="faq-h">Before you ask</h2>
+        <dl class="faq">
+          {d.faq.map((f) => <div><dt>{f.q}</dt><dd>{f.a}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+  )}
+  <Band title="Does that sound like yours?" intro={d.ask} about={s.id} cta="Tell me about it" />
+</Base>

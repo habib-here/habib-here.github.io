@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Quote from './Quote.astro';
 interface Props { jobs: CollectionEntry<'work'>[] }
 const { jobs } = Astro.props;
 ---
@@ -8,16 +9,20 @@ const { jobs } = Astro.props;
     const d = w.data;
     return (
       <li class="case" id={`job-${w.id}`}>
-        <span class="num">{d.result}</span>
         <div>
-          <h3>{d.page ? <a href={`/work/${w.id}/`}>{d.title}</a> : d.title}</h3>
+          <span class="num">{d.result}</span>
+          {d.when && <p class="when muted">{d.when}</p>}
+        </div>
+        <div>
+          <h2>{d.page ? <a href={`/work/${w.id}/`}>{d.title}</a> : d.title}</h2>
           {d.did ? (
             <dl>
               {d.problem && <><dt>Problem</dt><dd>{d.problem}</dd></>}
-              <dt>Implementation</dt><dd>{d.did}</dd>
+              <dt>What I did</dt><dd>{d.did}</dd>
               {d.outcome && <><dt>Outcome</dt><dd>{d.outcome}</dd></>}
             </dl>
           ) : <p>{d.summary}</p>}
+          {d.quote && <Quote text={d.quote} from={d.quoteFrom ?? `Client review on Upwork, ${d.rating} out of 5`} />}
           {d.stack.length > 0 && <p class="stackline">{d.stack.join(', ')}</p>}
           {d.page && <p><a class="more" href={`/work/${w.id}/`}>Read the case study<span class="sr-only">: {d.title}</span></a></p>}
         </div>

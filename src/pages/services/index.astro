@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Band from '../../components/Band.astro';
+import { services } from '../../data/content';
+import { CARE } from '../../data/site';
+const all = await services();
+---
+<Base title="Services and prices" description="VPN setup, Cloudflare error fixes, Linux server hardening, pfSense firewalls, Coolify, monitoring and email authentication. Starting prices and what each one includes.">
+  <PageHero title="Services and prices" lead="Find the problem that sounds like yours. Each page says what you get, what it starts at and where I've done it." />
+  <section aria-label="Services">
+    <div class="wrap">
+      <ul class="offers">
+        {all.map((s) => (
+          <li class="offer" id={s.id}>
+            <div>
+              <h2><a href={`/services/${s.id}/`}>{s.data.title}</a></h2>
+              <p class="says">{s.data.symptom}</p>
+              <p class="muted">{s.data.summary}</p>
+            </div>
+            <p class="cost">{s.data.price ? <>From <strong>{s.data.price}</strong></> : 'Priced after a look'}</p>
+          </li>
+        ))}
+        <li class="offer">
+          <div>
+            <h2><a href="/care/">Monthly care</a></h2>
+            <p class="says">It works now, and you want it to stay that way.</p>
+            <p class="muted">Security updates, a look at the logs, the changes you ask for and a tested backup, for up to two servers or one office network.</p>
+          </div>
+          <p class="cost">From <strong>{CARE.price}</strong> a month</p>
+        </li>
+      </ul>
+      <p class="note">Prices are in US dollars. You get the scope and the price in writing before any work starts, and they don't change unless the job does.</p>
+    </div>
+  </section>
+  <Band title="Not sure which one it is?" intro="Describe what you see. Working out where the fault sits is my part." />
+</Base>

@@ -1,17 +1,18 @@
 ---
 import { NAV } from '../data/site';
 const path = Astro.url.pathname;
-const current = (href: string) => path === href || path.startsWith(href);
+const links = NAV.filter((n) => n.href !== '/contact/');
 ---
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="/"><img src="/img/mascot/face-80.webp" width="34" height="34" alt="">Habib Ahmed</a>
     <nav aria-label="Main">
       <ul class="nav label">
-        {NAV.map((item) => (
-          <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        {links.map((item) => (
+          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
     </nav>
+    <a class="btn solid bar-cta" href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Contact</a>
   </div>
 </header>

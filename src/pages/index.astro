@@ -2,26 +2,27 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Band from '../components/Band.astro';
-import { LINKS } from '../data/site';
+import Quote from '../components/Quote.astro';
+import { CARE, LINKS } from '../data/site';
 import { projects, work, posts, services, fmtDate } from '../data/content';
 
-// The five services, placed on the hero network. x and y are fractions of the
+// Five of the services, placed on the hero network. x and y are fractions of the
 // network area on wide screens; mx and my are the same on phones and tablets.
 const NET = [
   { key: 'vpn', id: 'networks-vpn', short: 'Zero trust VPN', name: 'VPNs, tunnels and zero trust access', x: .28, y: .18, mx: .14, my: .30,
     steps: ['Handshake', 'Key checked', 'Tunnel up'], says: 'A WireGuard tunnel comes up and the key is checked before anything passes.' },
-  { key: 'edge', id: 'servers-hardening', short: 'Cloudflare edge', name: 'Linux servers, Docker and Cloudflare', x: .70, y: .10, mx: .62, my: .16,
+  { key: 'edge', id: 'cloudflare-errors', short: 'Cloudflare edge', name: 'Cloudflare 520 to 524 errors', x: .70, y: .10, mx: .62, my: .16,
     steps: ['Through Cloudflare', 'Direct to origin: dropped'], says: 'Traffic reaches the server through Cloudflare only. A direct hit on the origin is dropped.' },
   { key: 'failover', id: 'monitoring-reliability', short: 'Failover', name: 'Monitoring, alerting and database failover', x: .78, y: .46, mx: .84, my: .52,
     steps: ['App 1 not answering', 'Traffic moved to App 2'], says: 'One server stops answering. Monitoring sees it and traffic moves to the standby.' },
   { key: 'mail', id: 'email-deliverability', short: 'Email auth', name: 'Email deliverability', x: .34, y: .58, mx: .22, my: .70,
     steps: ['SPF pass', 'DKIM pass', 'DMARC pass'], says: 'Mail leaves signed and SPF, DKIM and DMARC pass, which gives it a much better chance of reaching the inbox.' },
-  { key: 'review', id: 'security-review', short: 'Security review', name: 'Security reviews of cloud and servers', x: .66, y: .80, mx: .62, my: .86,
-    steps: ['Scanning', 'Port 8080 open to the internet'], says: 'A scan finds a forgotten box open to the internet, and the fix gets written out.' },
+  { key: 'review', id: 'firewalls-routers', short: 'Firewalls', name: 'Firewalls, VLANs and dual WAN', x: .66, y: .80, mx: .62, my: .86,
+    steps: ['Scanning', 'Port 8080 open to the internet'], says: 'A scan finds a forgotten box open to the internet, and the firewall closes it.' },
 ];
 
 const all = await projects();
-const FEATURED = ['meshgate', 'exit-ramp', 'lighthouse'];
+const FEATURED = ['wg-ztna-control-plane', 'defense-in-depth', 'meshgate', 'exit-ramp'];
 const featured = FEATURED.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
 const clientWork = (await work()).slice(0, 3);
 const latest = (await posts()).slice(0, 3);
@@ -32,23 +33,22 @@ const svc = await services();
     <canvas class="net-canvas" aria-hidden="true"></canvas>
     <div class="wrap net-layout">
       <div class="net-copy">
-        <h1>Habib Ahmed</h1>
-        <p class="lead">I build secure, reliable cloud infrastructure.</p>
-        <p class="sub">WireGuard VPNs, firewalls, monitoring and hardened Linux servers running Docker behind Cloudflare. When traffic goes the wrong way or a server is exposed, that's my lane.</p>
+        <h1>I fix VPNs, servers and tunnels that keep breaking</h1>
+        <p class="lead">You get the cause in writing, a fix that's been tested, and notes your team can follow.</p>
         <div class="actions">
-          <a class="btn solid" href={LINKS.upwork} rel="me">Hire me on Upwork</a>
-          <a class="btn" href="/projects/">See the projects</a>
+          <a class="btn solid" href="/contact/">Tell me what's broken</a>
+          <a class="btn" href="/services/">See prices</a>
         </div>
         <ul class="facts">
-          <li><span class="label muted">Role</span><br>Cloud and network security engineer</li>
-          <li><span class="label muted">Company</span><br>Co-founder, <a href={LINKS.vulnfox}>VulnFox</a></li>
-          <li><span class="label muted">Based in</span><br>Pakistan, UTC+5</li>
+          <li><span class="label muted">Upwork reviews</span><br><a href={LINKS.upwork} rel="me">5 out of 5 on all six rated jobs</a></li>
           <li><span class="label muted">Replies</span><br>Usually within 4 hours</li>
+          <li><span class="label muted">Who you get</span><br><a href="/about/">Habib Ahmed</a>, co-founder of <a href={LINKS.vulnfox}>VulnFox</a></li>
+          <li><span class="label muted">Before work starts</span><br>Scope and price in writing</li>
         </ul>
       </div>
       <nav class="net-stage" aria-label="My services, shown on the network">
         {NET.map((n) => (
-          <a class="net-node" href={`/services/#${n.id}`} data-s={n.key} data-steps={n.steps.join('|')} data-says={n.says} style={`--x:${n.x};--y:${n.y};--mx:${n.mx};--my:${n.my}`} >
+          <a class="net-node" href={`/services/${n.id}/`} data-s={n.key} data-steps={n.steps.join('|')} data-says={n.says} style={`--x:${n.x};--y:${n.y};--mx:${n.mx};--my:${n.my}`} >
             <span class="net-name">{n.short}</span><span class="sr-only">: {n.name}. {n.says}</span>
           </a>
         ))}
@@ -57,34 +57,24 @@ const svc = await services();
     </div>
   </div>
 
-
-
-
-  <section aria-labelledby="results-h" class="tight">
+  <section aria-labelledby="svc-h" class="tight">
     <div class="wrap">
-      <h2 id="results-h">Engineering results</h2>
-      <dl class="metrics">
-        <div class="metric client">
-          <dt>Origin errors behind a Cloudflare Tunnel stopped after I traced them to the network path and moved the tunnel to QUIC</dt>
-          <dd class="fig">81/81<small>app checks healthy in 27 incidents</small></dd>
-          <dd class="src"><a href="/work/cloudflare-tunnel/">Client work, read the case study</a></dd>
-        </div>
-        <div class="metric">
-          <dt>Until reads were served again after one of two sites was killed mid traffic</dt>
-          <dd class="fig">5.1 s<small>read recovery</small></dd>
-          <dd class="src">Open source project, <a href="/projects/exit-ramp/">Exit Ramp</a></dd>
-        </div>
-        <div class="metric">
-          <dt>Across six failure drills on a three node Postgres cluster, counted write by write</dt>
-          <dd class="fig">0<small>acknowledged writes lost</small></dd>
-          <dd class="src">Open source project, <a href="/projects/quorum/">Quorum</a></dd>
-        </div>
-        <div class="metric">
-          <dt>Allow and deny cases, each tested with an actual TCP connection through the mesh</dt>
-          <dd class="fig">30/30<small>access checks passed</small></dd>
-          <dd class="src">Open source project, <a href="/projects/meshgate/">Meshgate</a></dd>
-        </div>
-      </dl>
+      <div class="section-head">
+        <h2 id="svc-h">What's going wrong?</h2>
+        <a class="more" href="/services/">All services and prices</a>
+      </div>
+      <ul class="symptoms">
+        {svc.filter((s) => s.id !== 'security-review').map((s) => (
+          <li>
+            <a href={`/services/${s.id}/`}>
+              <span class="says">{s.data.symptom}</span>
+              <span class="what muted">{s.data.title}</span>
+              <span class="cost">{s.data.price ? <>from <strong>{s.data.price}</strong></> : 'priced after a look'}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="note">Something else? <a href="/contact/">Describe it in a sentence</a> and I'll tell you if I'm the right person.</p>
     </div>
   </section>
 
@@ -92,16 +82,16 @@ const svc = await services();
     <div class="wrap">
       <div class="section-head">
         <h2 id="client-h">Recent client work</h2>
-        <a class="more" href="/projects/#client-work">All client work</a>
+        <a class="more" href="/work/">All client work</a>
       </div>
       <ul class="rows">
         {clientWork.map((w) => (
           <li>
             <span class="num">{w.data.result}</span>
             <div>
-              <h3>{w.data.page ? <a href={`/work/${w.id}/`}>{w.data.title}</a> : w.data.title}</h3>
+              <h3><a href={w.data.page ? `/work/${w.id}/` : `/work/#job-${w.id}`}>{w.data.title}</a></h3>
               <p class="summary">{w.data.summary}</p>
-              {w.data.page && <p><a class="more" href={`/work/${w.id}/`}>Read the case study<span class="sr-only">: {w.data.title}</span></a></p>}
+              {w.data.quote && <Quote text={w.data.quote} from={w.data.quoteFrom ?? `Client review on Upwork, ${w.data.rating} out of 5`} />}
             </div>
           </li>
         ))}
@@ -109,27 +99,25 @@ const svc = await services();
     </div>
   </section>
 
-  <section aria-labelledby="svc-h">
+  <section aria-labelledby="how-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="svc-h">What I take on</h2>
-        <a class="more" href="/services/">All services</a>
-      </div>
-      <ul class="svc-grid">
-        {svc.map((s) => (
-          <li><h3><a href={`/services/#${s.id}`}>{s.data.title}</a></h3><p>{s.data.summary}</p></li>
-        ))}
-      </ul>
+      <h2 id="how-h">How a job runs</h2>
+      <ol class="steps">
+        <li><h3>You describe it</h3><p>A sentence and an error message will do. I reply with questions, or with the answer if it's a quick one.</p></li>
+        <li><h3>We agree the price</h3><p>You get the scope and the price in writing. Nothing is touched before you say yes.</p></li>
+        <li><h3>I fix it and prove it</h3><p>I read the setup first, change one thing at a time and test the failure, not only the happy path.</p></li>
+        <li><h3>You keep the notes</h3><p>What changed, why, and how to undo it. Want me to look after it? <a href="/care/">Monthly care</a> starts at {CARE.price}.</p></li>
+      </ol>
     </div>
   </section>
 
   <section aria-labelledby="feat-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="feat-h">Open source projects</h2>
+        <h2 id="feat-h">Systems I've built</h2>
         <a class="more" href="/projects/">All {all.length} projects</a>
       </div>
-      <p class="intro">Full systems run in Docker. Each page says what I tested and where it stops.</p>
+      <p class="intro">Open source projects, each with what was tested and where it stops.</p>
       <div class="grid">
         {featured.map((p) => <ProjectCard project={p} />)}
       </div>
@@ -140,9 +128,7 @@ const svc = await services();
     <section aria-labelledby="writing-h">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <h2 id="writing-h">Notes from testing</h2>
-          </div>
+          <h2 id="writing-h">Notes from testing</h2>
           <a class="more" href="/writing/">All writing</a>
         </div>
         <ul class="list posts">
