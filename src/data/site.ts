@@ -1,9 +1,9 @@
 export const SITE = {
   url: 'https://habib-here.github.io',
   name: 'Habib Ahmed',
-  title: 'Habib Ahmed, cloud and network security engineer',
+  title: 'VPN, Linux server and Cloudflare fixes | Habib Ahmed',
   description:
-    'Habib Ahmed is a cloud and network security engineer in Pakistan. WireGuard and zero trust networking, hardened Linux servers, Docker behind Cloudflare, monitoring and HA Postgres.',
+    'Broken VPN, exposed server or Cloudflare errors? Habib Ahmed finds the cause, fixes it and writes down what changed. WireGuard, Linux, Docker, pfSense and monitoring.',
   role: 'Cloud and network security engineer',
 };
 
@@ -14,20 +14,30 @@ export const LINKS = {
   vulnfox: 'https://vulnfox.com',
 };
 
+// Used only in links the visitor clicks. Nothing on this site sends mail by itself.
+export const EMAIL = 'habib@vulnfox.com';
+
 export const NAV = [
-  { href: '/projects/', label: 'Projects' },
   { href: '/services/', label: 'Services' },
-  { href: '/writing/', label: 'Writing' },
+  { href: '/work/', label: 'Client work' },
+  { href: '/projects/', label: 'Projects' },
   { href: '/about/', label: 'About' },
-  { href: '/certifications/', label: 'Certifications' },
   { href: '/contact/', label: 'Contact' },
 ];
+export const MORE = [
+  { href: '/care/', label: 'After the fix' },
+  { href: '/writing/', label: 'Writing' },
+  { href: '/certifications/', label: 'Certifications' },
+];
+
+// Monthly care is sold through VulnFox, at the price and scope on vulnfox.com.
+export const CARE = { price: '$149', hours: 5, page: 'https://vulnfox.com/services/ongoing-management' };
 
 export const KINDS = {
-  build: { label: 'Open source projects', tag: 'Open source project', blurb: 'Full systems for problems I kept seeing in cloud and DevOps job posts, run in Docker with their tests and limits written down.' },
+  'open-source': { label: 'Code you can read today', tag: 'Open source', blurb: 'Public on GitHub, tests and limits included.' },
+  build: { label: 'Open source projects', tag: 'Open source project', blurb: 'Full systems for problems I kept seeing in network, cloud and DevOps job posts, with their tests and limits written down.' },
   learning: { label: 'Learning builds', tag: 'Learning build', blurb: 'Kubernetes, AWS and GCP. Newer ground for me, so these run against kind and LocalStack, not paid cloud accounts.' },
   research: { label: 'Research and design', tag: 'Research', blurb: 'Longer pieces of work. Each one says plainly how far along it is.' },
-  'open-source': { label: 'More open source', tag: 'Open source', blurb: 'Public repos on GitHub that you can read today.' },
 } as const;
 
 // verify: a public link where anyone can check the credential. Left empty until

@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Band from '../components/Band.astro';
+import Quote from '../components/Quote.astro';
+import { CARE, SITE } from '../data/site';
+const jsonld = [{
+  '@type': 'Service', name: 'Monthly care for servers and office networks', url: `${SITE.url}/care/`, serviceType: 'Server and network maintenance',
+  description: 'Security updates, log review, requested changes and a tested backup for up to two servers or one office network.',
+  provider: { '@id': `${SITE.url}/#person` },
+  offers: { '@type': 'Offer', priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: CARE.price.replace('$', ''), priceCurrency: 'USD', unitText: 'MONTH' } },
+}];
+---
+<Base title="After the fix: handover and monthly care" description="What you keep when a job ends, and monthly care from $149 for up to two servers or one office network: updates, logs, changes and a tested backup." jsonld={jsonld}>
+  <PageHero title="After the fix" lead="You keep everything you need to run it without me. If you'd rather not run it yourself, there's a monthly plan.">
+    <div class="actions">
+      <a class="btn solid" href="/contact/?about=care">Ask about monthly care</a>
+      <a class="btn" href="/contact/?about=returning">We've worked together before</a>
+    </div>
+  </PageHero>
+
+  <section aria-labelledby="keep-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="keep-h">What you keep</h2>
+        <ul class="deliver">
+          <li>A list of what changed, why, and how to undo it</li>
+          <li>A short guide for the jobs that come up again, like adding or removing a person</li>
+          <li>The server, the accounts and the bills, all in your name</li>
+          <li>What to check first if the same problem comes back</li>
+        </ul>
+      </div>
+      <Quote text="I have been and will continue to work with Habib. He is excellent!" from="Returning client, review on Upwork, 5 out of 5" />
+    </div>
+  </section>
+
+  <section aria-labelledby="care-h">
+    <div class="wrap">
+      <h2 id="care-h">Monthly care, from {CARE.price} a month</h2>
+      <p class="intro">For up to two servers or one office network, with up to {CARE.hours} hours of work a month. It runs through <a href={CARE.page}>VulnFox</a>, the company I co-founded, so there are three of us behind it.</p>
+      <div class="two-lists">
+        <div>
+          <h3>Included</h3>
+          <ul class="deliver">
+            <li>Security updates, and a look at the logs and failed sign-ins</li>
+            <li>The firewall, VPN and account changes you ask for</li>
+            <li>A written report each month: what changed, what we found and what needs your decision</li>
+            <li>Every three months, a check of who has access and a test that a backup restores</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not included</h3>
+          <ul class="deliver">
+            <li>Watching your systems day and night, or emergency call-outs</li>
+            <li>New projects and moves, which get their own quote</li>
+            <li>Hardware, licences and hosting costs</li>
+          </ul>
+          <p class="note">If a month needs more than {CARE.hours} hours, we stop and ask first. If someone else built your setup, we review it before we take it on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Band title="Something came up again?" intro="If I've worked on your setup before, say which job it was and what's different now. You won't have to explain it from the start." about="returning" cta="Pick up where we left off" />
+</Base>

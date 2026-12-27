@@ -15,6 +15,7 @@ const projects = defineCollection({
     status: z.string(),
     featured: z.boolean().default(false),
     withVulnfox: z.boolean().default(false),
+    builtWith: z.string().optional(),
     stack: z.array(z.string()),
     stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     limits: z.array(z.string()).default([]),
@@ -44,6 +45,11 @@ const work = defineCollection({
     did: z.string().optional(),
     outcome: z.string().optional(),
     page: z.boolean().default(false),
+    when: z.string().optional(),
+    quote: z.string().optional(),
+    seoTitle: z.string().optional(),
+    quoteFrom: z.string().optional(),
+    rating: z.number().optional(),
     figures: z.array(z.object({ value: z.string(), small: z.string(), label: z.string() })).default([]),
     stack: z.array(z.string()).default([]),
   }),
@@ -58,6 +64,7 @@ const writing = defineCollection({
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
     related: z.string().optional(),
+    service: z.string().optional(),
   }),
 });
 
@@ -65,15 +72,24 @@ const services = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
   schema: z.object({
     title: z.string(),
+    headline: z.string(),
+    seoTitle: z.string(),
     summary: z.string(),
     order: z.number(),
+    // What the client sees going wrong, in their words. Shown on the home page.
+    symptom: z.string(),
+    // Prices match vulnfox.com and the Upwork catalog. Leave out when not agreed.
+    price: z.string().optional(),
+    priceFor: z.string().optional(),
+    fits: z.array(z.string()).default([]),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     tools: z.array(z.string()).default([]),
     proof: z.array(z.string()).default([]),
     work: z.array(z.string()).default([]),
     deliverables: z.array(z.string()).default([]),
-    short: z.string().optional(),
+    short: z.string(),
     scope: z.string().optional(),
-    ask: z.string().optional(),
+    ask: z.string(),
   }),
 });
 

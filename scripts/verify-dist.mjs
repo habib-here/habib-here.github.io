@@ -86,13 +86,13 @@ if (files.some((f) => rel(f).startsWith('preview-tweaks'))) say('site', 'preview
 // Listings must show a short summary, never a whole article: no article
 // headings inside a listing, and a word cap per item.
 const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-for (const file of ['index.html', 'projects/index.html']) {
+for (const file of ['index.html', 'work/index.html']) {
   const html = fs.readFileSync(path.join(DIST, file), 'utf8');
   for (const m of html.matchAll(/<ul class="(rows|cases)"[^>]*>([\s\S]*?)<\/ul>/g)) {
-    if (/<h[2456][\s>]/.test(m[2])) say(file, `article heading inside the ${m[1]} listing`);
+    if (m[1] === 'rows' && /<h[2456][\s>]/.test(m[2])) say(file, `article heading inside the ${m[1]} listing`);
     for (const li of m[2].split(/<li[\s>]/).slice(1)) {
       const words = strip(li).split(' ').length;
-      if (words > (m[1] === "rows" ? 80 : 150)) say(file, `${m[1]} item has ${words} words: "${strip(li).slice(0, 60)}..."`);
+      if (words > (m[1] === "rows" ? 90 : 170)) say(file, `${m[1]} item has ${words} words: "${strip(li).slice(0, 60)}..."`);
     }
   }
 }

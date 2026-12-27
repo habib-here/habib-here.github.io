@@ -8,7 +8,7 @@ import Diagram from '../../components/Diagram.astro';
 import { PROJECT_DIAGRAMS } from '../../data/diagrams';
 import { PIO } from '../../data/pio';
 import { KINDS, SITE } from '../../data/site';
-import { projects } from '../../data/content';
+import { projects, services } from '../../data/content';
 import { render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -20,6 +20,9 @@ const d = project.data;
 const { Content } = await render(project);
 const arch = PROJECT_DIAGRAMS[project.id];
 const pio = PIO[project.id];
+// The service this project is evidence for, so a reader with the same problem has somewhere to go.
+const svc = await services();
+const service = svc.find((s) => s.data.proof[0] === project.id) ?? svc.find((s) => s.data.proof.includes(project.id));
 const jsonld = [{
   '@type': 'CreativeWork',
   name: d.title,
@@ -35,7 +38,7 @@ const jsonld = [{
     <dl class="meta">
       <dt class="label">Status</dt><dd>{d.kind === 'research' ? <span class="tag status">{d.status}</span> : d.status}</dd>
       <dt class="label">Stack</dt><dd>{d.stack.join(', ')}</dd>
-      {d.withVulnfox && (<><dt class="label">Built with</dt><dd>VulnFox</dd></>)}
+      {(d.builtWith || d.withVulnfox) && (<><dt class="label">Built with</dt><dd>{d.builtWith ?? 'VulnFox'}</dd></>)}
       {d.repo && (<><dt class="label">Code</dt><dd><a href={d.repo}>{d.repo.replace('https://', '')}</a></dd></>)}
     </dl>
   </PageHero>
@@ -65,6 +68,12 @@ const jsonld = [{
             <div class="box">
               <h2>What this doesn't cover</h2>
               <ul>{d.limits.map((l) => <li>{l}</li>)}</ul>
+            </div>
+          )}
+          {service && (
+            <div class="box">
+              <h2>Need this for your own setup?</h2>
+              <p><a href={`/services/${service.id}/`}>{service.data.title}</a>{service.data.price ? `, from ${service.data.price}` : ''}</p>
             </div>
           )}
         </aside>
@@ -103,5 +112,5 @@ const jsonld = [{
     </div>
   </nav>
 
-  <Band title="Want something like this?" intro="Tell me what you're running and what keeps breaking. I'll say plainly whether this fits." />
+  <Band title="Want something like this?" intro={service ? service.data.ask : "Tell me what you're running and what keeps breaking. I'll say plainly whether this fits."} about={service?.id} />
 </Base>

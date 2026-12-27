@@ -464,3 +464,108 @@ figure.shot figcaption { background: var(--paper); border-top: 1px solid var(--l
 .rows .summary { margin: 0; max-width: 64ch; }
 .rows .more { margin: 8px 0 0; }
 .enquire .ask { margin: 0 0 10px; color: var(--text-2); max-width: 52ch; }
+
+/* ---------- Leads, prices and proof (Dec 27) ---------- */
+.bar .wrap { flex-wrap: nowrap; }
+.bar nav { margin-left: auto; }
+.bar-cta { min-height: 44px; padding: 0 16px; font-size: .9rem; }
+.bar-cta[aria-current="page"] { text-decoration: underline; }
+@media (max-width: 760px) {
+  .bar .wrap { flex-wrap: wrap; gap: 4px 14px; padding-top: 8px; padding-bottom: 4px; }
+  .bar .brand { order: 1; margin-right: auto; }
+  .bar .bar-cta { order: 2; }
+  .bar nav { order: 3; width: 100%; margin: 0; }
+  .bar .nav { justify-content: space-between; gap: 0 12px; }
+  .bar .nav a { padding: 10px 0 8px; }
+}
+.net-hero h1 { font-size: clamp(2.35rem, 9.4vw, 3.6rem); line-height: 1; text-wrap: balance; }
+@media (min-width: 980px) { .net-hero h1 { font-size: clamp(3rem, 4.7vw, 4.1rem); } }
+.net-hero .lead { max-width: 40ch; }
+
+/* The problem list: the visitor's words first, the service and price beside them. */
+.symptoms, .offers { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.symptoms li { border-bottom: 1px solid var(--lines); }
+.symptoms a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; padding: 18px 0; text-decoration: none; align-items: baseline; }
+.symptoms .says { font-weight: 600; font-size: 1.1rem; line-height: 1.4; max-width: 46ch; }
+.symptoms .what { grid-column: 1; }
+.symptoms .cost { grid-column: 2; grid-row: 1; white-space: nowrap; color: var(--text-2); }
+.symptoms .cost strong { color: var(--ink); font-size: 1.1rem; }
+.symptoms a:hover .says { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (min-width: 900px) {
+  .symptoms a { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 150px; }
+  .symptoms .what { grid-column: 2; grid-row: 1; }
+  .symptoms .cost { grid-column: 3; text-align: right; }
+}
+@media (max-width: 560px) {
+  .symptoms a { grid-template-columns: 1fr; }
+  .symptoms .cost { grid-column: 1; grid-row: auto; }
+}
+.offer { display: grid; grid-template-columns: 1fr; gap: 8px 40px; padding: 24px 0; border-bottom: 1px solid var(--lines); }
+@media (min-width: 760px) { .offer { grid-template-columns: minmax(0, 1fr) 190px; } .offer .cost { text-align: right; } }
+.offer h2 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); margin: 0 0 8px; }
+.offer h2 a { text-decoration: none; }
+.offer h2 a:hover { text-decoration: underline; }
+.offer p { margin: 0 0 6px; max-width: 62ch; }
+.offer .says { font-weight: 600; }
+.offer .cost { color: var(--text-2); }
+.offer .cost strong { color: var(--ink); font-size: 1.35rem; }
+
+.quote { margin: 18px 0 0; }
+.quote blockquote { margin: 0; font-weight: 600; font-size: 1.1rem; line-height: 1.45; max-width: 52ch; }
+.quote blockquote::before { content: "\201C"; }
+.quote blockquote::after { content: "\201D"; }
+.quote figcaption { padding: 4px 0 0; font-size: .9rem; }
+.rows .quote blockquote { font-size: 1rem; }
+
+.steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--ink); counter-reset: step; }
+.steps li { padding: 18px 0; border-bottom: 1px solid var(--lines); }
+.steps h3 { font: 600 1.1rem/1.35 var(--sans); margin: 0 0 6px; }
+.steps p { margin: 0; color: var(--text-2); max-width: 48ch; }
+@media (min-width: 720px) { .steps { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+@media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; } .steps li { border-bottom: 0; } }
+
+.case-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 12px 0 0; }
+.case-links > a { font-weight: 600; }
+.page-hero h1 { text-wrap: balance; }
+.box ul.chips { padding-left: 0; }
+.card > :not(.side) { grid-column: 1; }
+.code-mark { display: inline-block; margin-left: 14px; color: var(--ink); font-weight: 600; }
+@media (max-width: 560px) { .code-mark { display: block; margin: 4px 0 0; } }
+.terms { margin: 20px 0 0; max-width: 60ch; }
+.deliver { margin: 0; padding: 0; list-style: none; }
+.deliver li { padding: 6px 0 6px 18px; position: relative; max-width: 60ch; }
+.deliver li::before { content: ""; position: absolute; left: 0; top: .95em; width: 7px; height: 7px; border: 1px solid var(--text-2); transform: rotate(45deg); }
+.service h2.next { margin-top: 32px; }
+section .service { border-bottom: 0; padding: 0; }
+.offer h2 { max-width: none; text-wrap: wrap; }
+@media (max-width: 759px) { .page-hero .with-aside:not(:has(.lost)) { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; } }
+@media (max-width: 979px) { .net-stage { height: 260px; margin-top: 8px; } }
+.service .scope { margin-top: 24px; }
+.proof-rows .kind { color: var(--text-2); }
+.faq { margin: 0; border-top: 1px solid var(--ink); }
+.faq > div { display: grid; grid-template-columns: 1fr; gap: 4px 40px; padding: 18px 0; border-bottom: 1px solid var(--lines); }
+@media (min-width: 820px) { .faq > div { grid-template-columns: 1fr 1.4fr; } }
+.faq dt { font-weight: 600; }
+.faq dd { margin: 0; max-width: 64ch; }
+
+.case h2 { font: 600 1.2rem/1.4 var(--sans); margin: 0 0 10px; max-width: none; }
+.case .when { margin: 6px 0 0; font-size: .92rem; }
+.prod h2 { font-size: 1.35rem; margin-bottom: 4px; }
+.two-lists { display: grid; grid-template-columns: 1fr; gap: 32px 56px; }
+@media (min-width: 820px) { .two-lists { grid-template-columns: 1fr 1fr; } }
+.two-lists h3 { font: 600 1.1rem/1.35 var(--sans); margin: 0 0 6px; }
+
+/* Contact: a message the visitor sends from their own mail app. */
+.compose { border-top: 1px solid var(--ink); padding-top: 18px; }
+.compose label { display: block; font-weight: 600; margin: 0 0 6px; }
+.compose select, .compose textarea { width: 100%; font: 400 1rem/1.5 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--ink); border-radius: 0; padding: 11px 12px; margin: 0 0 20px; min-height: 48px; }
+.compose textarea { resize: vertical; margin-bottom: 6px; }
+.compose .hint { margin: 0 0 8px; color: var(--text-2); font-size: .95rem; }
+.compose #c-safe { margin-bottom: 20px; }
+.compose .btn { cursor: pointer; color: var(--ink); }
+.compose .btn.solid { color: var(--on-ink); }
+.contact .box + .box { margin-top: 32px; }
+.contact .ways { padding-left: 0; border-top: 0; }
+.contact .ways li { display: block; padding: 12px 0; }
+.contact .ways li::before { content: none; }
+.contact .ways h3 { font: 600 1.05rem/1.4 var(--sans); overflow-wrap: anywhere; }

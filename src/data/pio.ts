@@ -62,8 +62,9 @@ export const PIO: Record<string, { problem: string; implementation: string; outc
     outcome: 'In progress, being evaluated on a synthetic 12 user dataset and the CASAS Aruba dataset.',
   },
   securegrant: {
-    problem: 'Sharing files without the server seeing them, and without access links that can be reused.',
+    problem: 'A download link gets forwarded or leaks, and it still works for whoever finds it.',
     implementation: 'Encrypted storage, short lived signed grants that cannot be replayed, and a WASM client that decrypts in the browser.',
+    outcome: 'A used link gets a 409, a link from the wrong session gets a 401, and all 26 tests pass.',
   },
   streamfailoverr: {
     problem: 'An IPTV channel goes dark when its stream drops and nothing is lined up behind it.',
@@ -72,6 +73,17 @@ export const PIO: Record<string, { problem: string; implementation: string; outc
   },
   'wg-ztna-control-plane': {
     problem: 'WireGuard run from a config file and a shared folder of keys, with no record of who changed what.',
-    implementation: 'An API with TOTP sign in, a peer state machine, locked IP allocation, live sync with wg set and a hash chained audit log.',
+    implementation: 'An API with one-time code sign in, an approval step for every device, locked IP allocation, live sync with wg set and a signed audit log.',
+    outcome: 'Open source under AGPL-3.0, with more than 200 automated tests that run on every push.',
+  },
+  'defense-in-depth': {
+    problem: 'A flat network where one hacked web server can reach every desk, and nobody can see the traffic.',
+    implementation: 'pfSense in front with everything blocked by default, four separate zones, a proxy that filters requests and scans uploads, and a copy of all traffic sent to Zeek.',
+    outcome: 'An SQL injection got a 403, a test virus was deleted before it reached the web server, and a remote client connected over the VPN.',
+  },
+  'file-integrity-monitor': {
+    problem: 'Someone changes a config file or drops a script on a server, and nobody notices for weeks.',
+    implementation: 'A small Python agent that watches folders, waits for each file to finish writing, then records its SHA-256 fingerprint with the time.',
+    outcome: 'All 24 tests pass, including half-written files, locked files and files deleted while being read.',
   },
 };

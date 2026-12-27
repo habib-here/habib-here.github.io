@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../data/site';
 import { posts, fmtDate } from '../../data/content';
+import Band from '../../components/Band.astro';
 import { getEntry, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -11,6 +12,7 @@ const { post } = Astro.props;
 const d = post.data;
 const { Content } = await render(post);
 const related = d.related ? await getEntry('projects', d.related) : undefined;
+const service = d.service ? await getEntry('services', d.service) : undefined;
 const jsonld = [{
   '@type': 'BlogPosting',
   headline: d.title,
@@ -40,4 +42,5 @@ const jsonld = [{
       </div>
     </div>
   </section>
+  <Band title={service ? 'Still stuck on it?' : undefined} intro={service ? service.data.ask : undefined} about={service?.id} />
 </Base>

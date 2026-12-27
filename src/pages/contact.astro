@@ -2,36 +2,96 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Mascot from '../components/Mascot.astro';
-import { LINKS } from '../data/site';
-// In order of what to use first.
-const WAYS = [
-  { label: 'Upwork', href: LINKS.upwork, for: 'Hiring or a quote', note: 'The best way to hire me. Contract, payment and messages stay in one place.' },
-  { label: 'LinkedIn', href: LINKS.linkedin, for: 'A role or a chat about work', note: 'For roles, introductions and longer conversations.' },
-  { label: 'VulnFox', href: LINKS.vulnfox, for: 'Company work', note: 'For work with the whole VulnFox team.' },
-  { label: 'GitHub', href: LINKS.github, for: 'Code', note: 'Issues and questions about my open source repos.' },
+import { EMAIL, LINKS } from '../data/site';
+import { services } from '../data/content';
+const topics = [
+  ...(await services()).map((s) => ({ id: s.id, label: s.data.title, subject: s.data.title, hint: s.data.ask })),
+  { id: 'care', label: 'Monthly care', subject: 'Monthly care', hint: 'Tell me how many servers or offices, and who looks after them today.' },
+  { id: 'returning', label: "We've worked together before", subject: 'Returning client', hint: "Say which job it was and what's different now." },
+  { id: 'other', label: 'Something else', subject: 'New problem', hint: "What did you expect to happen, and what happened instead?" },
 ];
 ---
-<Base title="Contact" description="How to reach Habib Ahmed: Upwork for hiring, LinkedIn, VulnFox and GitHub.">
-  <PageHero title="Get in touch" lead="Send me what's broken or what you want built. I usually reply within 4 hours, Pakistan time (UTC+5).">
+<Base title="Contact" description="Describe a broken VPN, server, tunnel or email problem in a sentence. Email Habib Ahmed or hire him on Upwork. Replies usually come within 4 hours.">
+  <PageHero title="Tell me what's broken" lead="One sentence is enough to start. I usually reply within 4 hours, Pakistan time (UTC+5).">
     <Mascot slot="aside" size={96} pose="wave" alt="Felt puppet Habib waving" />
   </PageHero>
-  <section aria-label="Ways to reach me">
-    <div class="wrap split">
-      <ol class="ways">
-        {WAYS.map((w) => (
-          <li><div><span class="for">{w.for}</span><h2><a href={w.href} rel="me">{w.label}</a></h2><p>{w.note}</p></div></li>
-        ))}
-      </ol>
-      <div class="box">
-        <h2>What helps me answer fast</h2>
-        <ol class="checklist">
-          <li>What you're running, like the OS, the provider and what sits in front of it.</li>
-          <li>What you expected to happen.</li>
-          <li>What happened instead.</li>
-          <li>A log line or a screenshot of the error.</li>
-        </ol>
-        <p class="note">Leave passwords and keys out of the first message. If I need access, we'll set it up properly.</p>
+  <section aria-label="Write to me">
+    <div class="wrap split contact">
+      <div>
+        <form class="compose" data-compose data-to={EMAIL} hidden>
+          <label for="c-about">What is it about?</label>
+          <select id="c-about">
+            {topics.map((t) => <option value={t.id} data-subject={t.subject} data-hint={t.hint} selected={t.id === 'other'}>{t.label}</option>)}
+          </select>
+          <label for="c-what">What's happening?</label>
+          <p class="hint" id="c-hint"></p>
+          <textarea id="c-what" rows="6" aria-describedby="c-hint c-safe"></textarea>
+          <p class="hint" id="c-safe">Paste the error if you have it. Leave out passwords and keys.</p>
+          <div class="actions">
+            <a class="btn solid" data-mail href={`mailto:${EMAIL}`}>Open in your email app</a>
+            <button class="btn" type="button" data-copy>Copy the message</button>
+          </div>
+          <p class="note" role="status" data-said>This page sends nothing by itself. The message goes from your own email to {EMAIL}.</p>
+        </form>
+        <noscript>
+          <p>Write to <a href={`mailto:${EMAIL}?subject=%5Bsite%5D%20New%20problem`}>{EMAIL}</a>. Say what you expected, what happened instead, and paste the error if you have one.</p>
+        </noscript>
+      </div>
+      <div>
+        <div class="box">
+          <h2>Other ways to reach me</h2>
+          <ul class="ways">
+            <li><h3><a href={LINKS.upwork} rel="me">Upwork</a></h3><p>Contract, payment and messages in one place. If we met on Upwork, let's keep the job there.</p></li>
+            <li><h3><a href={`mailto:${EMAIL}?subject=%5Bsite%5D%20Hello`}>{EMAIL}</a></h3><p>Straight to my inbox.</p></li>
+            <li><h3><a href={LINKS.linkedin} rel="me">LinkedIn</a></h3><p>For a role or an introduction.</p></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h2>What happens next</h2>
+          <ol class="checklist">
+            <li>I reply with questions, or tell you I'm not the right person.</li>
+            <li>You get the scope and the price in writing.</li>
+            <li>Work starts when you say yes.</li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
 </Base>
+<script>
+  // Builds an email from the form and hands it to the visitor's own mail app.
+  // Nothing is sent, stored or measured here.
+  const form = document.querySelector<HTMLFormElement>('[data-compose]');
+  if (form) {
+    const about = form.querySelector<HTMLSelectElement>('#c-about')!;
+    const what = form.querySelector<HTMLTextAreaElement>('#c-what')!;
+    const hint = form.querySelector<HTMLElement>('#c-hint')!;
+    const mail = form.querySelector<HTMLAnchorElement>('[data-mail]')!;
+    const copy = form.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const said = form.querySelector<HTMLElement>('[data-said]')!;
+    const to = form.dataset.to!;
+    const asked = new URLSearchParams(location.search).get('about');
+    if (asked && Array.from(about.options).some((o) => o.value === asked)) about.value = asked;
+    const update = () => {
+      const o = about.selectedOptions[0];
+      hint.textContent = o.dataset.hint ?? '';
+      mail.href = `mailto:${to}?subject=${encodeURIComponent(`[site] ${o.dataset.subject}`)}&body=${encodeURIComponent(what.value.trim() || `${o.dataset.hint}\n\n`)}`;
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    copy.addEventListener('click', async () => {
+      const o = about.selectedOptions[0];
+      const text = `To: ${to}\nSubject: [site] ${o.dataset.subject}\n\n${what.value.trim()}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        said.textContent = `Copied. Paste it into an email to ${to}, or into a message on Upwork.`;
+      } catch {
+        what.focus(); what.select();
+        said.textContent = `Your browser blocked the copy. Your text is selected, so press copy, then send it to ${to}.`;
+      }
+    });
+    mail.addEventListener('click', () => { said.textContent = `Your email app should open. If nothing happens, copy the message and send it to ${to}.`; });
+    update();
+    form.hidden = false;
+  }
+</script>
